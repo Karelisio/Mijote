@@ -6,4 +6,11 @@
     <string name="nav_shopping">Courses</string>
     <string name="nav_settings">Réglages</string>
     <string name="placeholder_coming_soon">Bientôt disponible</string>
+    <string name="startup_failed_title">Transfert de vos recettes impossible</string>
+    <string name="startup_failed_body">Mijote n’a pas pu transférer vos données vers la nouvelle version. Rien n’a été effacé : elles sont intactes. Réessayez, ou exportez-les dans un fichier de sauvegarde que Mijote saura restaurer.</string>
+    <string name="startup_retry">Réessayer</string>
+    <string name="startup_export">Exporter mes données</string>
+    <string name="startup_export_done">Données exportées.</string>
+    <string name="startup_export_failed">Export impossible : %1$s</string>
+    <string name="startup_failed_detail">Détail : %1$s</string>
 </resources>

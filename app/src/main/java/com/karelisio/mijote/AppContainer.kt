@@ -1,6 +1,80 @@
 package com.karelisio.mijote
 
 import android.content.Context
+import android.util.Log
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.preferencesDataStoreFile
+import com.karelisio.mijote.data.backup.BackupManager
+import com.karelisio.mijote.data.db.MijoteDatabase
+import com.karelisio.mijote.data.db.Seeder
+import com.karelisio.mijote.data.legacy.LegacyMigrator
+import com.karelisio.mijote.data.legacy.MigrationResult
+import com.karelisio.mijote.data.settings.SettingsRepository
+import com.karelisio.mijote.domain.resolveLang
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.OutputStream
+import java.util.Locale
 
-/** Manual dependency container; repositories and services are added in later milestones. */
-class AppContainer(@Suppress("unused") private val context: Context)
+sealed interface StartupState {
+    data object Migrating : StartupState
+
+    /** [migration] is null when there was no v1 data to bring over. */
+    data class Ready(val migration: MigrationResult?) : StartupState
+
+    data class Failed(val error: Throwable) : StartupState
+}
+
+/** Manual dependency container, created once by [MijoteApp]. */
+class AppContainer(private val context: Context) {
+    val database: MijoteDatabase by lazy { MijoteDatabase.build(context) }
+    val settings: SettingsRepository by lazy {
+        SettingsRepository(PreferenceDataStoreFactory.create { context.preferencesDataStoreFile("settings") })
+    }
+    val backups: BackupManager by lazy { BackupManager(context, database) }
+    private val migrator by lazy { LegacyMigrator(context, database, settings) }
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val _startup = MutableStateFlow<StartupState>(StartupState.Migrating)
+    val startup: StateFlow<StartupState> = _startup
+    private var job: Job? = null
+
+    /** v1 migration then sample recipes; called at launch, and again by "Retry" after a failure. */
+    @Synchronized
+    fun start() {
+        if (job?.isActive == true || _startup.value is StartupState.Ready) return
+        _startup.value = StartupState.Migrating
+        job = scope.launch {
+            _startup.value = try {
+                val migration = migrator.migrateIfNeeded()
+                seedIfNeeded()
+                StartupState.Ready(migration)
+            } catch (e: Exception) {
+                Log.e(TAG, "startup failed", e)
+                StartupState.Failed(e)
+            }
+        }
+    }
+
+    /** "Export my data" on the failure screen: a v1 zip built from the v1 database. */
+    suspend fun exportLegacyData(out: OutputStream) = withContext(Dispatchers.IO) { migrator.exportLegacy(out) }
+
+    /** Not fatal: without samples the app still works, and the next launch tries again (as v1). */
+    private suspend fun seedIfNeeded() {
+        try {
+            Seeder(context, database).seedIfNeeded(resolveLang(settings.current().language.key, Locale.getDefault().language))
+        } catch (e: Exception) {
+            Log.e(TAG, "sample recipes not added", e)
+        }
+    }
+
+    private companion object {
+        const val TAG = "Mijote"
+    }
+}

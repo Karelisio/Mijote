@@ -5,4 +5,11 @@
     <string name="nav_shopping">Shopping</string>
     <string name="nav_settings">Settings</string>
     <string name="placeholder_coming_soon">Coming soon</string>
+    <string name="startup_failed_title">Your recipes could not be moved</string>
+    <string name="startup_failed_body">Mijote could not move your data to the new version. Nothing was erased: it is intact. Try again, or export it to a backup file that Mijote can restore.</string>
+    <string name="startup_retry">Try again</string>
+    <string name="startup_export">Export my data</string>
+    <string name="startup_export_done">Data exported.</string>
+    <string name="startup_export_failed">Export failed: %1$s</string>
+    <string name="startup_failed_detail">Details: %1$s</string>
 </resources>

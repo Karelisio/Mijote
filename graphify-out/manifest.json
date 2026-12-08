@@ -12,21 +12,21 @@
     "semantic_hash": ""
   },
   "app/build.gradle.kts": {
-    "mtime": 1796717357.771971,
-    "seen": 1796717660.5561976,
-    "ast_hash": "3aec875615d014d5d24587ae7681f8f0",
+    "mtime": 1796718165.1923468,
+    "seen": 1796720017.9335823,
+    "ast_hash": "72b4c91cf0abe156ba278dc40e3243c0",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/AppContainer.kt": {
-    "mtime": 1796716816.1101415,
-    "seen": 1796717660.5561988,
-    "ast_hash": "1f6d82b36da7284bf7d4c44bf4bb77bd",
+    "mtime": 1796718912.7720864,
+    "seen": 1796720017.9335864,
+    "ast_hash": "9e1f825f6e47489f36867ed19b99991a",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/MainActivity.kt": {
-    "mtime": 1796716816.113167,
-    "seen": 1796717660.5562003,
-    "ast_hash": "819e85c62474394e021d17926d6c2010",
+    "mtime": 1796718988.1720908,
+    "seen": 1796720017.9335883,
+    "ast_hash": "72636e99fb3792b4cfeded76e22a720d",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/MijoteApp.kt": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/theme/Theme.kt": {
-    "mtime": 1796716830.0345027,
-    "seen": 1796717660.5562036,
-    "ast_hash": "c42446fb662ab4fa1542d6e2a022c58a",
+    "mtime": 1796718937.8152635,
+    "seen": 1796720017.9336097,
+    "ast_hash": "a0affeb18849492767d51d747953d32d",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/theme/Type.kt": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "build.gradle.kts": {
-    "mtime": 1796716174.3897667,
-    "seen": 1796717660.5562072,
-    "ast_hash": "098609a3c3c06353a9d8e4649bbfce1c",
+    "mtime": 1796718165.191749,
+    "seen": 1796720017.9336221,
+    "ast_hash": "bb59b33c4a6f4513f483d3a22025b49a",
     "semantic_hash": ""
   },
   "capacitor.config.ts": {
@@ -1002,15 +1002,15 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796716852.579964,
-    "seen": 1796717660.5563548,
-    "ast_hash": "fd29eb98c7cb9afad3d2f82bd848eb9a",
+    "mtime": 1796717695.7760003,
+    "seen": 1796720017.9338014,
+    "ast_hash": "e51256da71d9915a61b91bcd709db63d",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796715709.0610137,
-    "seen": 1796717660.556356,
-    "ast_hash": "8a4fc1f70dacae3f8ce2f2d8221f681e",
+    "mtime": 1796719900.5371697,
+    "seen": 1796720017.9338028,
+    "ast_hash": "7b3b125873dc650c456394f1c589b69d",
     "semantic_hash": ""
   },
   "index.html": {
@@ -1167,6 +1167,156 @@
     "mtime": 1796715709.0683265,
     "seen": 1796717660.5563948,
     "ast_hash": "baa76d353ee640005816c910ef2500cc",
+    "semantic_hash": ""
+  },
+  ".claude/settings.json": {
+    "mtime": 1796717682.4664905,
+    "seen": 1796720017.9335642,
+    "ast_hash": "5d5e99cfe22355c8244802f11a3ac879",
+    "semantic_hash": ""
+  },
+  "app/schemas/com.karelisio.mijote.data.db.MijoteDatabase/1.json": {
+    "mtime": 1796718481.828928,
+    "seen": 1796720017.9335847,
+    "ast_hash": "0755b970d9373e8cc64250a674a35a28",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/backup/BackupData.kt": {
+    "mtime": 1796719403.3160074,
+    "seen": 1796720017.9335916,
+    "ast_hash": "d3366f86e445a630267db75ede4c4f1b",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/backup/BackupManager.kt": {
+    "mtime": 1796718809.5520802,
+    "seen": 1796720017.9335933,
+    "ast_hash": "333841da293923b085db2bb855323fb4",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/db/Entities.kt": {
+    "mtime": 1796719403.3150742,
+    "seen": 1796720017.9335952,
+    "ast_hash": "3a5309c82390c244d9c8e79090494c79",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/db/MijoteDao.kt": {
+    "mtime": 1796719403.314454,
+    "seen": 1796720017.9335961,
+    "ast_hash": "bd582c04fef987e6d8fba21c08d46681",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/db/MijoteDatabase.kt": {
+    "mtime": 1796718433.780058,
+    "seen": 1796720017.933597,
+    "ast_hash": "0a3598d184c4a434051bcfb55c7e76dd",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/db/Recipes.kt": {
+    "mtime": 1796719403.3155236,
+    "seen": 1796720017.9335988,
+    "ast_hash": "9ddb29a43c72716486f09e1d06f340a4",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/db/Seeder.kt": {
+    "mtime": 1796718901.3880856,
+    "seen": 1796720017.9335995,
+    "ast_hash": "bfd180122c08f4410abde25bb88952d2",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/legacy/LegacyMigrator.kt": {
+    "mtime": 1796719403.3166008,
+    "seen": 1796720017.9336004,
+    "ast_hash": "e95f005e5e7410dfdddeef37fdfc1f94",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/settings/Settings.kt": {
+    "mtime": 1796718712.0120745,
+    "seen": 1796720017.9336016,
+    "ast_hash": "8093691321148b007eedbe8d2fb405f6",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/domain/Model.kt": {
+    "mtime": 1796718278.6400487,
+    "seen": 1796720017.9336026,
+    "ast_hash": "a420dff7894651ad8b7cca0898cbb055",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/domain/SampleRecipes.kt": {
+    "mtime": 1796718740.6600761,
+    "seen": 1796720017.9336033,
+    "ast_hash": "fdc3586802aa370016e6e1052bd446df",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/domain/Text.kt": {
+    "mtime": 1796718265.908224,
+    "seen": 1796720017.933605,
+    "ast_hash": "683a9c3ef9d5304feeb7ab3389a9bcea",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/StartupFailedScreen.kt": {
+    "mtime": 1796718988.1785576,
+    "seen": 1796720017.933608,
+    "ast_hash": "cb91a22dae9391437ba0993e94af556e",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/StartupTest.kt": {
+    "mtime": 1796719716.9211957,
+    "seen": 1796720017.9336143,
+    "ast_hash": "febd5a65176c965b601de23964398a62",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/data/TestSupport.kt": {
+    "mtime": 1796719564.9592564,
+    "seen": 1796720017.9336154,
+    "ast_hash": "f656465319a7edb8ec3115012cb2a341",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/data/backup/BackupTest.kt": {
+    "mtime": 1796719618.8521283,
+    "seen": 1796720017.9336164,
+    "ast_hash": "125704708a500935f8d071249b3094d7",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/data/db/MijoteDaoTest.kt": {
+    "mtime": 1796719661.8961308,
+    "seen": 1796720017.9336174,
+    "ast_hash": "b633929ace9bdf4dc291f79dd035c292",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/data/legacy/LegacyMigrationTest.kt": {
+    "mtime": 1796719564.9606478,
+    "seen": 1796720017.9336185,
+    "ast_hash": "3af0669f304dcf04146c5d6d5264dad9",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/data/settings/SettingsTest.kt": {
+    "mtime": 1796719684.2401323,
+    "seen": 1796720017.9336193,
+    "ast_hash": "2b26f480dc291ec7be61fcd8185f2be5",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/domain/TextTest.kt": {
+    "mtime": 1796719716.916228,
+    "seen": 1796720017.9336202,
+    "ast_hash": "6e24120c695146398481c1e867743aee",
+    "semantic_hash": ""
+  },
+  "app/src/main/assets/samples/crepes.jpg": {
+    "mtime": 1796719021.7482965,
+    "seen": 1796720017.9338114,
+    "ast_hash": "408768d8a1b6e7bca08754c618aa9621",
+    "semantic_hash": ""
+  },
+  "app/src/main/assets/samples/curry.jpg": {
+    "mtime": 1796719021.8320928,
+    "seen": 1796720017.9338126,
+    "ast_hash": "14ccecfbfce7499b05c950fbba763bdd",
+    "semantic_hash": ""
+  },
+  "app/src/main/assets/samples/quiche.jpg": {
+    "mtime": 1796719021.804093,
+    "seen": 1796720017.9338138,
+    "ast_hash": "b6e2c137b28baaf065ef3c62d04bd490",
     "semantic_hash": ""
   },
   "package-lock.json": {

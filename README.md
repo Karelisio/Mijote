@@ -124,3 +124,15 @@ git tag v1.0.0 && git push --tags
 Le workflow `release.yml` lance lint, format et tests, construit l'APK et l'AAB signés et crée la GitHub Release avec le changelog des commits depuis la version précédente. Il peut aussi être lancé manuellement (Actions → Release → Run workflow) avec une version `vX.Y.Z` obligatoire : si le tag existe, c'est ce tag qui est reconstruit ; sinon la branche choisie est construite et le tag est créé sur ce commit par la release (pas besoin de pousser le tag). Les fichiers d'une release déjà publiée ne sont jamais remplacés.
 
 `ci.yml` tourne sur chaque push/PR : lint, format, typecheck, tests, build web et build Android debug.
+
+## Choix de la v2
+
+- Base Room : Room 3 (`androidx.room3` 3.0.3, dernière stable) avec le pilote SQLite embarqué ; fichier `mijote.db`, schéma v1 colonne pour colonne (exporté dans `app/schemas/`). Seules différences imposées par Room : clés primaires `NOT NULL` et `UNIQUE` des tags sous forme d'index unique nommé `idx_tags_name` (même collation NOCASE).
+- Recherche : FTS4 (unicode61, `remove_diacritics=2`) sur le texte normalisé, requête `mot1* mot2*` ; le classement bm25 de v1 (poids 10/3/5) est recalculé à partir de `matchinfo`. L'index n'est jamais migré, il est reconstruit.
+- Migration v1 : la transaction de copie écrit aussi `legacyMigratedAt` dans `app_meta` ; si l'appli est tuée avant le drapeau, la copie n'est jamais refaite (des données modifiées depuis ne peuvent pas être écrasées par l'ancien fichier).
+- Migration v1 : les clés étrangères sont désactivées pendant la copie (copie exacte, même avec une ligne orpheline) ; `sqlite_sequence` n'est pas copiée (SQLite la recalcule à l'insertion).
+- Migration v1 : `user_version` 0 ou supérieur à 3 est un échec explicite ; si un `.bak` existe déjà, le fichier est renommé `.bak.1`, `.bak.2`…
+- Réglages : couleur de base par défaut `#9A4A1C` pour une nouvelle installation ; une valeur migrée de v1 est gardée telle quelle (y compris l'ancien défaut `#B5562A`). Un champ illisible prend sa valeur par défaut, les autres sont gardés.
+- Première installation : les recettes d'exemple sont créées au démarrage si `seeded` est absent (échec non bloquant, comme v1) ; leurs photos sont des JPEG 800×600 pré-rendus dans les assets.
+- Échec de migration : l'export s'appelle `mijote-export-AAAA-MM-JJ.zip`.
+- Sauvegardes : les zips v2 portent `schemaVersion` 3 (lisibles par v1) ; à la lecture, un champ absent prend sa valeur par défaut ; à la restauration, un article de courses en double remplace le précédent (v1 échouait).
