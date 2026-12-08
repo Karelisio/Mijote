@@ -1,5 +1,7 @@
 package com.karelisio.mijote
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -8,9 +10,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.core.content.IntentCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.karelisio.mijote.data.settings.Settings
+import com.karelisio.mijote.domain.PendingImport
+import com.karelisio.mijote.domain.incomingOf
 import com.karelisio.mijote.ui.MijoteNavHost
 import com.karelisio.mijote.ui.StartupFailedScreen
 import com.karelisio.mijote.ui.theme.MijoteTheme
@@ -24,6 +29,9 @@ class MainActivity : ComponentActivity() {
         container.start()
         // The animated migration screen comes later: meanwhile the splash stays up.
         splash.setKeepOnScreenCondition { container.startup.value is StartupState.Migrating }
+        // A recreated activity (rotation, process restore) or a launch from Recents brings back an
+        // intent already handled.
+        if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) receive(intent)
         enableEdgeToEdge()
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(Settings())
@@ -36,5 +44,24 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        receive(intent)
+    }
+
+    /** A share or a mijote:// link waits in [PendingImport] until the navigation host takes it. */
+    private fun receive(intent: Intent) {
+        val stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+        val incoming = incomingOf(
+            intent.action,
+            intent.type,
+            intent.getStringExtra(Intent.EXTRA_TEXT),
+            intent.getStringExtra(Intent.EXTRA_SUBJECT),
+            stream?.toString(),
+            intent.dataString,
+        ) ?: return
+        (application as MijoteApp).container.pending.offer(incoming)
     }
 }

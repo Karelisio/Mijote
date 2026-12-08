@@ -46,6 +46,8 @@ android {
     defaultConfig {
         applicationId = "com.karelisio.mijote"
         minSdk = 24
+        // Phones are ARM: x86 native code (ML Kit OCR) would only add ~10 MB for emulators.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersionName
@@ -71,6 +73,12 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    // Native libraries compressed in the APK (ML Kit's text recognition alone is ~40 MB
+    // uncompressed for the four ABIs): a much smaller download, the device ABI extracted at install.
+    packaging {
+        jniLibs.useLegacyPackaging = true
     }
 
     testOptions {
@@ -101,12 +109,16 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.jsoup)
+    implementation(libs.okhttp)
+    implementation(libs.mlkit.text.recognition)
 
     testImplementation(libs.junit)
     testImplementation(libs.androidx.sqlite.bundled.jvm)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.okhttp.tls)
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

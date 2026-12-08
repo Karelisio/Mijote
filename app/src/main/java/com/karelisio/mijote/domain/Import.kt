@@ -25,11 +25,11 @@ data class ImportedRecipe(
 
 /**
  * An import failure the UI explains: `no_recipe`, `insecure_http` (an http:// page not available
- * over https: Android blocks clear-text traffic), `timeout`, `http_<status>`.
+ * over https: Android blocks clear-text traffic), `timeout`, `http_<status>`, `too_large`.
  */
 class ImportException(val code: String) : Exception(code)
 
-/** Network side of an import (OkHttp, milestone 5), with the request settings of v1. */
+/** Network side of an import (`OkHttpPageFetcher`), with the request settings of v1. */
 fun interface PageFetcher {
     /**
      * The page as text (see [decodeHtml]). Throws [ImportException] `http_<status>` on a non-2xx

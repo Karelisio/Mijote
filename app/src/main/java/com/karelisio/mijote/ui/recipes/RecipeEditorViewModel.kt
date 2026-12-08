@@ -8,12 +8,14 @@ import com.karelisio.mijote.data.ImageStore
 import com.karelisio.mijote.data.RecipeRepository
 import com.karelisio.mijote.domain.EditSection
 import com.karelisio.mijote.domain.EditState
+import com.karelisio.mijote.domain.ImportedRecipe
 import com.karelisio.mijote.domain.Recipe
 import com.karelisio.mijote.domain.Step
 import com.karelisio.mijote.domain.emptyState
 import com.karelisio.mijote.domain.ingredientFromText
 import com.karelisio.mijote.domain.newId
 import com.karelisio.mijote.domain.recipeFromState
+import com.karelisio.mijote.domain.stateFromImported
 import com.karelisio.mijote.domain.stateFromRecipe
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -23,6 +25,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.coroutines.cancellation.CancellationException
 
 data class RecipeEditorUiState(
     val loaded: Boolean = false,
@@ -35,18 +38,29 @@ data class RecipeEditorUiState(
     val saving: Boolean = false,
     /** Id of the ingredient or step just added, to focus it. */
     val focusId: String? = null,
+    /** Reviewing an imported recipe before its first save. */
+    val review: Boolean = false,
+    /** The photo of the imported page could not be downloaded (shown once). */
+    val photoFailed: Boolean = false,
 )
 
-/** Recipe editor (v1 `RecipeEditor` + `RecipeForm`): [id] null creates a recipe. */
+/**
+ * Recipe editor (v1 `RecipeEditor` + `RecipeForm`): [id] null creates a recipe, pre-filled from
+ * [imported] on the import review screen, whose photo [downloadPhoto] stores locally (v1
+ * `ImportReviewPage`); that photo is deleted again when the recipe is not saved with it.
+ */
 class RecipeEditorViewModel(
     private val repo: RecipeRepository,
     private val images: ImageStore,
     private val id: String?,
     private val lang: String,
+    private val imported: ImportedRecipe? = null,
+    private val downloadPhoto: suspend (url: String) -> String? = { null },
 ) : ViewModel() {
     private var base: Recipe? = null
     private var baseline: EditState? = null
-    private val _state = MutableStateFlow(RecipeEditorUiState(isNew = id == null))
+    private var downloaded: String? = null
+    private val _state = MutableStateFlow(RecipeEditorUiState(isNew = id == null, review = imported != null))
     val state: StateFlow<RecipeEditorUiState> = _state.asStateFlow()
 
     /** Tags already used, most frequent first, for the suggestions. */
@@ -56,7 +70,11 @@ class RecipeEditorViewModel(
 
     init {
         viewModelScope.launch {
-            val initial = if (id == null) emptyState() else repo.get(id)?.also { base = it }?.let { stateFromRecipe(it, lang) }
+            val initial = when {
+                imported != null -> stateFromImported(imported).copy(photo = imported.imageUrl?.let { importPhoto(it) })
+                id == null -> emptyState()
+                else -> repo.get(id)?.also { base = it }?.let { stateFromRecipe(it, lang) }
+            }
             if (initial == null) {
                 _state.update { it.copy(loaded = true, notFound = true) }
             } else {
@@ -126,6 +144,23 @@ class RecipeEditorViewModel(
     fun moveStep(stepId: String, delta: Int) = update { s -> s.copy(steps = s.steps.moved(s.steps.indexOfFirst { it.id == stepId }, delta)) }
 
     // --- photo
+
+    private suspend fun importPhoto(url: String): String? = try {
+        downloadPhoto(url).also { downloaded = it }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w("Mijote", "imported photo not downloaded", e)
+        _state.update { it.copy(photoFailed = true) }
+        null
+    }
+
+    fun photoFailedShown() = _state.update { it.copy(photoFailed = false) }
+
+    /** Review left without saving the downloaded photo: it goes (v1 left it to the orphan sweep). */
+    override fun onCleared() {
+        downloaded?.takeIf { it != base?.photo }?.let { images.file(it).delete() }
+    }
 
     /** Compresses and stores the picked / taken picture; [onError] when it cannot be read. */
     fun setPhoto(uri: Uri, onError: () -> Unit) {

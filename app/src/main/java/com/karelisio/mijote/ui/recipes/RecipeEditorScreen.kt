@@ -109,12 +109,26 @@ fun RecipeEditorScreen(vm: RecipeEditorViewModel, onClose: () -> Unit, onSaved: 
         }, onError = { snackbar.show(error) })
     }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    val photoFailed = stringResource(R.string.import_image_failed)
+    LaunchedEffect(state.photoFailed) {
+        if (state.photoFailed) {
+            snackbar.show(photoFailed)
+            vm.photoFailedShown()
+        }
+    }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(if (state.isNew) R.string.editor_new_title else R.string.editor_edit_title)) },
+                title = {
+                    val title = when {
+                        state.review -> R.string.import_review_title
+                        state.isNew -> R.string.editor_new_title
+                        else -> R.string.editor_edit_title
+                    }
+                    Text(stringResource(title))
+                },
                 navigationIcon = { IconButton(onClick = leave) { MIcon(R.drawable.ic_close, stringResource(R.string.common_close)) } },
                 actions = {
                     TextButton(onClick = save, enabled = state.loaded && !state.notFound && !state.saving) {
@@ -272,8 +286,8 @@ private fun MinutesField(value: String, label: Int, modifier: Modifier, onChange
 private fun PhotoField(photo: String?, category: String, onPhoto: (Uri) -> Unit, onRemove: () -> Unit) {
     val images = appContainer().images
     var sheet by remember { mutableStateOf(false) }
-    val cameraUri = remember { images.cameraUri() }
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) onPhoto(cameraUri) }
+    // The capture file (always the same URI) is only resolved when the camera is used.
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) onPhoto(images.cameraUri()) }
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> uri?.let(onPhoto) }
     val shape = RoundedCornerShape(28.dp)
     val label = stringResource(if (photo == null) R.string.editor_photo else R.string.editor_change_photo)
@@ -306,7 +320,7 @@ private fun PhotoField(photo: String?, category: String, onPhoto: (Uri) -> Unit,
                     onClick = {
                         sheet = false
                         try {
-                            camera.launch(cameraUri)
+                            camera.launch(images.cameraUri())
                         } catch (_: ActivityNotFoundException) {
                             // No camera app: the gallery remains.
                         }

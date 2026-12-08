@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -31,7 +32,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -42,13 +45,18 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.karelisio.mijote.R
+import com.karelisio.mijote.domain.Incoming
 import com.karelisio.mijote.ui.common.AppSnackbar
 import com.karelisio.mijote.ui.common.LocalAppSnackbar
 import com.karelisio.mijote.ui.common.LocalNavAnimatedVisibilityScope
 import com.karelisio.mijote.ui.common.LocalSharedTransitionScope
 import com.karelisio.mijote.ui.common.MIcon
+import com.karelisio.mijote.ui.common.appContainer
 import com.karelisio.mijote.ui.common.containerViewModel
 import com.karelisio.mijote.ui.common.currentLang
+import com.karelisio.mijote.ui.importer.BrowserScreen
+import com.karelisio.mijote.ui.importer.ImportScreen
+import com.karelisio.mijote.ui.importer.ImportViewModel
 import com.karelisio.mijote.ui.recipes.CookWithScreen
 import com.karelisio.mijote.ui.recipes.CookWithViewModel
 import com.karelisio.mijote.ui.recipes.RecipeDetailScreen
@@ -57,6 +65,7 @@ import com.karelisio.mijote.ui.recipes.RecipeEditorScreen
 import com.karelisio.mijote.ui.recipes.RecipeEditorViewModel
 import com.karelisio.mijote.ui.recipes.RecipesScreen
 import com.karelisio.mijote.ui.recipes.RecipesViewModel
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.serialization.Serializable
 
 @Serializable data object RecipesRoute
@@ -71,8 +80,13 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object CookWithRoute
 
-/** Import (milestone 5). */
 @Serializable data object ImportRoute
+
+/** In-app recipe browser, opened from [ImportRoute] (it shares its ViewModel). */
+@Serializable data class BrowserRoute(val url: String)
+
+/** The imported recipe ([com.karelisio.mijote.domain.PendingImport.draft]) in the editor. */
+@Serializable data object ImportReviewRoute
 
 /** Cooking mode (milestone 6). */
 @Serializable data class CookingRoute(val id: String, val servings: Int)
@@ -93,6 +107,30 @@ fun MijoteNavHost() {
     val topLevel = destination == null || TopLevel.entries.any { item -> destination.hierarchy.any { it.hasRoute(item.route::class) } }
     val scope = rememberCoroutineScope()
     val snackbar = remember { AppSnackbar(SnackbarHostState(), scope) }
+    val navigateTopLevel: (Any) -> Unit = { route ->
+        navController.navigate(route) {
+            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    // Shares and mijote:// links, received before the app was ready or while it runs: a link
+    // opens its screen, a share the import screen, which takes it from there.
+    val pending = appContainer().pending
+    LaunchedEffect(navController) {
+        pending.incoming.filterNotNull().collect { item ->
+            when (item) {
+                is Incoming.Link -> if (pending.take(item)) {
+                    when (val route = routeForPath(item.path)) {
+                        is TopLevel -> navigateTopLevel(route.route)
+                        else -> navController.navigate(route) { launchSingleTop = true }
+                    }
+                }
+                is Incoming.SharedText, is Incoming.SharedImage -> navController.navigate(ImportRoute) { launchSingleTop = true }
+            }
+        }
+    }
 
     // Screens draw their own top bars (edge-to-edge); this scaffold only holds the navigation bar.
     Scaffold(
@@ -104,13 +142,7 @@ fun MijoteNavHost() {
                         val selected = destination?.hierarchy?.any { it.hasRoute(item.route::class) } == true
                         NavigationBarItem(
                             selected = selected,
-                            onClick = {
-                                navController.navigate(item.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onClick = { navigateTopLevel(item.route) },
                             icon = { Icon(painterResource(item.icon), contentDescription = null) },
                             label = { Text(stringResource(item.label)) },
                         )
@@ -176,7 +208,45 @@ fun MijoteNavHost() {
                                 onOpen = { id -> navController.navigate(RecipeDetailRoute(id)) },
                             )
                         }
-                        screen<ImportRoute> { ComingSoonScreen(R.string.import_title) { navController.popBackStack() } }
+                        screen<ImportRoute> { entry ->
+                            ImportScreen(
+                                vm = importViewModel(entry),
+                                onBack = { navController.popBackStack() },
+                                onBrowse = { url -> navController.navigate(BrowserRoute(url)) },
+                                // The review replaces the import screen, as v1.
+                                onReview = { navController.navigate(ImportReviewRoute) { popUpTo<ImportRoute> { inclusive = true } } },
+                            )
+                        }
+                        screen<BrowserRoute> { entry ->
+                            val importEntry = remember(entry) { navController.getBackStackEntry<ImportRoute>() }
+                            val vm = importViewModel(importEntry)
+                            BrowserScreen(
+                                startUrl = entry.toRoute<BrowserRoute>().url,
+                                onClose = { navController.popBackStack() },
+                                onImport = { url, html ->
+                                    navController.popBackStack()
+                                    vm.importPage(url, html)
+                                },
+                            )
+                        }
+                        screen<ImportReviewRoute> {
+                            val draft = appContainer().pending.draft
+                            if (draft == null) {
+                                // Nothing to review (the process was restarted): back where it came from.
+                                LaunchedEffect(Unit) { navController.popBackStack() }
+                            } else {
+                                val lang = currentLang()
+                                RecipeEditorScreen(
+                                    vm = containerViewModel("review") { c ->
+                                        RecipeEditorViewModel(c.recipes, c.images, null, lang, draft) { url -> c.images.download(url, c.fetcher) }
+                                    },
+                                    onClose = { navController.popBackStack() },
+                                    onSaved = { savedId, _ ->
+                                        navController.navigate(RecipeDetailRoute(savedId)) { popUpTo<ImportReviewRoute> { inclusive = true } }
+                                    },
+                                )
+                            }
+                        }
                         screen<CookingRoute> { ComingSoonScreen(R.string.cooking_title) { navController.popBackStack() } }
                         screen<PlanningRoute> { PlaceholderScreen(TopLevel.Planning) }
                         screen<ShoppingRoute> { PlaceholderScreen(TopLevel.Shopping) }
@@ -186,6 +256,24 @@ fun MijoteNavHost() {
             }
         }
     }
+}
+
+/** The import screen's ViewModel, also used by the browser it opens (owner: the import entry). */
+@Composable
+private fun importViewModel(owner: ViewModelStoreOwner): ImportViewModel {
+    val c = appContainer()
+    return viewModel(viewModelStoreOwner = owner) { ImportViewModel(c.fetcher, c.textRecognizer, c.pending) }
+}
+
+/** In-app path of a mijote:// link (v1 routes) → destination; a [TopLevel] for the bottom bar screens. */
+private fun routeForPath(path: String): Any = when (path.substringBefore('?')) {
+    "/recipes/new" -> RecipeEditorRoute()
+    "/import" -> ImportRoute
+    "/cook-with" -> CookWithRoute
+    "/planner" -> TopLevel.Planning
+    "/shopping" -> TopLevel.Shopping
+    "/settings" -> TopLevel.Settings
+    else -> TopLevel.Recipes
 }
 
 /** A destination that exposes its AnimatedVisibilityScope to shared elements. */
@@ -217,7 +305,7 @@ private fun PlaceholderScreen(item: TopLevel) {
     }
 }
 
-/** Routes whose screens come in later milestones (import, cooking mode). */
+/** Routes whose screens come in later milestones (cooking mode). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ComingSoonScreen(@StringRes title: Int, onBack: () -> Unit) {

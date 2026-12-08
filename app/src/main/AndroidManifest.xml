@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Network is only used to import recipes from a web page (and its photo). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".MijoteApp"
         android:allowBackup="true"
@@ -24,6 +27,22 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- "Share to Mijote": a link or a recipe text, or a photo of a recipe (read offline). -->
+            <intent-filter android:label="@string/share_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+
+            <!-- Internal links and app shortcuts: mijote://recipes/new, mijote://shopping -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mijote" />
             </intent-filter>
         </activity>
 

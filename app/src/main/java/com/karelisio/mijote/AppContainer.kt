@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.karelisio.mijote.data.ImageStore
+import com.karelisio.mijote.data.OkHttpPageFetcher
 import com.karelisio.mijote.data.RecipeRepository
 import com.karelisio.mijote.data.backup.BackupManager
 import com.karelisio.mijote.data.db.MijoteDatabase
@@ -12,7 +13,10 @@ import com.karelisio.mijote.data.db.Seeder
 import com.karelisio.mijote.data.legacy.LegacyMigrator
 import com.karelisio.mijote.data.legacy.MigrationResult
 import com.karelisio.mijote.data.settings.SettingsRepository
+import com.karelisio.mijote.domain.PendingImport
 import com.karelisio.mijote.domain.resolveLang
+import com.karelisio.mijote.platform.MlKitTextRecognizer
+import com.karelisio.mijote.platform.TextRecognizer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -42,6 +46,12 @@ class AppContainer(private val context: Context) {
     val backups: BackupManager by lazy { BackupManager(context, database) }
     val images: ImageStore by lazy { ImageStore(context) }
     val recipes: RecipeRepository by lazy { RecipeRepository(database, images) }
+    val fetcher: OkHttpPageFetcher by lazy { OkHttpPageFetcher() }
+    /** Replaced by a fake in tests (no ML Kit model on the JVM). */
+    var textRecognizer: TextRecognizer = MlKitTextRecognizer(images)
+
+    /** Shares and links waiting for the app to be ready, and the recipe waiting for review. */
+    val pending = PendingImport()
     private val migrator by lazy { LegacyMigrator(context, database, settings) }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)

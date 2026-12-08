@@ -12,6 +12,7 @@ import com.karelisio.mijote.domain.IMAGE_JPEG_QUALITY
 import com.karelisio.mijote.domain.IMAGE_MAX_SIZE
 import com.karelisio.mijote.domain.StoredImage
 import com.karelisio.mijote.domain.newId
+import com.karelisio.mijote.domain.safeHttpUrl
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -29,13 +30,44 @@ class ImageStore(private val context: Context) {
      * re-encodes it as JPEG and stores it; returns its relative path (v1 `saveImage`).
      */
     suspend fun importImage(uri: Uri): String = withContext(Dispatchers.IO) {
+        val bitmap = loadBitmap(uri, IMAGE_MAX_SIZE)
+        val path = "$IMAGE_DIR/${newId()}.jpg"
+        val target = file(path)
+        target.parentFile?.mkdirs()
+        target.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, IMAGE_JPEG_QUALITY, it) }
+        bitmap.recycle()
+        path
+    }
+
+    /** A downloaded picture (import review), stored like [importImage]. */
+    suspend fun importBytes(bytes: ByteArray): String = withContext(Dispatchers.IO) {
+        val temp = File.createTempFile("download", ".img", context.cacheDir)
+        try {
+            temp.writeBytes(bytes)
+            importImage(Uri.fromFile(temp))
+        } finally {
+            temp.delete()
+        }
+    }
+
+    /**
+     * The photo of an imported page (og:image, JSON-LD image), downloaded then stored like
+     * [importImage]; null when its URL is not https.
+     */
+    suspend fun download(url: String, fetcher: OkHttpPageFetcher): String? {
+        val safe = safeHttpUrl(url)?.takeIf { it.startsWith("https://", ignoreCase = true) } ?: return null
+        return importBytes(fetcher.fetchBytes(safe))
+    }
+
+    /** [uri] decoded upright, its longest side at most [maxSize] px (also used for text recognition). */
+    suspend fun loadBitmap(uri: Uri, maxSize: Int): Bitmap = withContext(Dispatchers.IO) {
         val resolver = context.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
         val longest = max(bounds.outWidth, bounds.outHeight)
         if (longest <= 0) throw IOException("not an image: $uri")
         var sample = 1
-        while (longest / (sample * 2) >= IMAGE_MAX_SIZE) sample *= 2
+        while (longest / (sample * 2) >= maxSize) sample *= 2
         val decoded = resolver.openInputStream(uri)?.use {
             BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
         } ?: throw IOException("unreadable image: $uri")
@@ -44,16 +76,11 @@ class ImageStore(private val context: Context) {
         } catch (_: IOException) {
             0
         }
-        val scale = minOf(1f, IMAGE_MAX_SIZE.toFloat() / max(decoded.width, decoded.height))
+        val scale = minOf(1f, maxSize.toFloat() / max(decoded.width, decoded.height))
         val matrix = orientationMatrix(orientation).apply { postScale(scale, scale) }
         val bitmap = Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
-        val path = "$IMAGE_DIR/${newId()}.jpg"
-        val target = file(path)
-        target.parentFile?.mkdirs()
-        target.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, IMAGE_JPEG_QUALITY, it) }
-        if (bitmap !== decoded) bitmap.recycle()
-        decoded.recycle()
-        path
+        if (bitmap !== decoded) decoded.recycle()
+        bitmap
     }
 
     /** A content:// URI the camera app writes its picture to (`TakePicture`). */
