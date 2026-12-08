@@ -5,8 +5,7 @@ mise à jour par-dessus la v1 Capacitor (même `com.karelisio.mijote`, même key
 (`src/`, `tests/`, `package.json`) est la référence de la v1 à porter ; il est retiré au jalon final.
 
 ## Commandes
-- Build + vérifs : `./gradlew assembleRelease lint testDebugUnitTest` (SDK : `ANDROID_HOME=/opt/android-sdk`)
-- Un test : `./gradlew testDebugUnitTest --tests '*MigrationTest*'`
+- `./gradlew assembleRelease lint testDebugUnitTest` (un test : `--tests '*MigrationTest*'`)
 - Version : fichier `VERSION` (X.Y.Z ou X.Y.Z-rc.N) ; versionCode = X·10000+Y·100+Z (rc : −100+N).
 
 ## Standards
@@ -46,14 +45,16 @@ mise à jour par-dessus la v1 Capacitor (même `com.karelisio.mijote`, même key
 - Après commit : l'ancien fichier devient `mijoteSQLite.db.bak` (jamais supprimé automatiquement),
   puis drapeau « migré » dans DataStore en dernier.
 - Échec : écran « Réessayer » / « Exporter mes données » (zip v1 depuis l'ancienne base), rien effacé.
-- Pas de base v1 : nouvelle installation → données d'exemple.
-- Zip : `BACKUP_FORMAT = 1` (JSON + photos), compatible import/export avec la v1.
-
-## Mago
-`mago://import?data=<base64url JSON>`, payload inchangé (README) : `{version:1, source:"Mijote",
+- Pas de base v1 → données d'exemple. Zip `BACKUP_FORMAT = 1` (JSON + photos), compatible v1.
+- Mago : `mago://import?data=<base64url JSON>`, payload inchangé (README) : `{version:1, source:"Mijote",
 listName?, items:[{name, quantity, unit, category, note, recipeTitle}]}` ; repli partage texte.
 
 ## Releases
 - Push sur `main` : si le tag `v$VERSION` n'existe pas → APK signé, tag, Release avec un seul
   `mijote-vX.Y.Z.apk`. Branche `natif` : prereleases `vX.Y.Z-rc.N`.
 - Le certificat de l'APK doit être identique à celui de `mijote-v1.2.0.apk` (vérifié en CI).
+
+## graphify (graphe du code, `pip install graphifyy` si absent)
+- Avant toute recherche dans le code : `graphify def|callers|callees|importers|outline|tests NAME`,
+  `graphify query "<question>"` ; GRAPH_REPORT.md seulement pour l'architecture ; mettre cette règle
+  dans chaque brief de sous-agent qui explore le code. Après modification : `graphify update .`.
