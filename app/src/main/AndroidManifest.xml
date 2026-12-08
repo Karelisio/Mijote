@@ -36,7 +36,8 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
-        <!-- "Send to Mago": is an app (Mago) handling mago://import links installed? -->
+        <!-- "Send to Mago": Mago itself (as v1), and any app handling mago:// links. -->
+        <package android:name="com.karelisio.mago" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="mago" />

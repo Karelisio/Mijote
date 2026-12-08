@@ -40,7 +40,6 @@ fun shareCacheFile(context: Context, name: String): File = File(context.cacheDir
 fun openMago(context: Context, drafts: List<ShoppingDraft>, listName: String?, lang: String): Boolean {
     val url = buildMagoUrl(buildMagoPayload(drafts, listName, lang))
     val intent = Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    if (intent.resolveActivity(context.packageManager) == null) return false
     return try {
         context.startActivity(intent)
         true

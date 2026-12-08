@@ -978,9 +978,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/platform/Share.kt": {
-    "mtime": 1796733428.3008492,
-    "seen": 1796734773.4144366,
-    "ast_hash": "a6ae4c8e49958f6fc4265b8ced2cbd65",
+    "mtime": 1796753075.857381,
+    "seen": 1796753177.2975843,
+    "ast_hash": "15a963d8ccc4673e41ca06519283ae1f",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/platform/ShoppingTileService.kt": {

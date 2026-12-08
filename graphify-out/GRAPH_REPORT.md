@@ -1,7 +1,7 @@
 # Graph Report - Mijote  (2026-12-08)
 
 ## Corpus Check
-- 187 files · ~102,358 words
+- 187 files · ~102,352 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 132 file(s) not represented in the graph (top: .xml 123, (none) 2, .properties 2)
 - WARNING: 132 of 346 files seen (38%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d983585c`
+- Built from commit: `07a59db0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -150,16 +150,16 @@
 10. `AppContainer` - 40 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Écrans recettes` --references--> `AppContainer`  [INFERRED]
-  README.md → app/src/main/java/com/karelisio/mijote/AppContainer.kt
 - `Minuteurs, mode cuisine, voix` --references--> `MijoteApp`  [INFERRED]
   README.md → app/src/main/java/com/karelisio/mijote/MijoteApp.kt
+- `Écrans recettes` --references--> `AppContainer`  [INFERRED]
+  README.md → app/src/main/java/com/karelisio/mijote/AppContainer.kt
 - `Logique métier et import` --references--> `textContent()`  [INFERRED]
   README.md → app/src/main/java/com/karelisio/mijote/domain/HtmlUtil.kt
+- `Logique métier et import` --references--> `PendingImport`  [INFERRED]
+  README.md → app/src/main/java/com/karelisio/mijote/domain/Incoming.kt
 - `Architecture (`app/src/main/java/com/karelisio/mijote/`)` --references--> `AppContainer`  [INFERRED]
   CLAUDE.md → app/src/main/java/com/karelisio/mijote/AppContainer.kt
-- `Réglages, langue, première installation` --references--> `MainActivity`  [INFERRED]
-  README.md → app/src/main/java/com/karelisio/mijote/MainActivity.kt
 
 ## Import Cycles
 - None detected.
@@ -491,7 +491,7 @@ Cohesion: 0.83
 Nodes (3): I, SeedRecipe, SeedSection
 
 ## Knowledge Gaps
-- **65 isolated node(s):** `Migrating`, `Corrupted`, `Invalid`, `Newer`, `SafetyFailed` (+60 more)
+- **65 isolated node(s):** `UpToDate`, `Empty`, `Migrating`, `Grid`, `RATING` (+60 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 445 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **52 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -499,15 +499,15 @@ Nodes (3): I, SeedRecipe, SeedSection
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Recipe` connect `Recipe` to `PrepKind`, `PrepReminderTest.kt`, `ShoppingDraft`, `IntroScreen.kt`, `Common.kt`, `PlanShoppingTest`, `MijoteDao`, `RecipeRepository`, `Transaction`, `BackupData.kt`, `CookingScreen.kt`, `LegacyMigrationTest.kt`, `recipeToText`, `CookingContent`, `sampleRecipes`, `PlanRepository`, `RecipeEditorViewModel`, `RecipeCard.kt`, `normalizeText`, `RecipeEditorViewModelTest.kt`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `MIcon()` (e.g. with `rememberSendToMago()` and `SwipeToDelete()`) actually correct?**
   _`MIcon()` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Migrating`, `Corrupted`, `Invalid` to the rest of the system?**
+- **What connects `UpToDate`, `Empty`, `Migrating` to the rest of the system?**
   _65 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `PlannerSheets.kt` be split into smaller, more focused modules?**
   _Cohesion score 0.07816091954022988 - nodes in this community are weakly interconnected._
-- **Why does `TimerController` connect `TimerController` to `TimerAlarms.kt`, `CookingScreen.kt`, `AlarmRinger.kt`, `TimerState`, `TimerServiceTest.kt`, `MIcon`, `CookingContent`, `RecipeRepository`, `AppContainer.kt`, `Recipe`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **Why does `RecipeEditorViewModel` connect `RecipeEditorViewModel` to `ImportEndToEndTest.kt`, `PrepKind`, `ImportEndToEndTest`, `RecipeEditorViewModelTest.kt`, `MijoteNavHost.kt`, `Js.kt`, `Heuristics.kt`, `MIcon`, `RecipeRepository`, `Recipe`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Are the 78 inferred relationships involving `Text` (e.g. with `ConfirmDialog()` and `EmptyState()`) actually correct?**
   _`Text` has 78 INFERRED edges - model-reasoned connections that need verification._
 - **Should `ImportEndToEndTest.kt` be split into smaller, more focused modules?**
