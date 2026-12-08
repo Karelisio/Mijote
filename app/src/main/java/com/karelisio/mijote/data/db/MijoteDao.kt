@@ -289,6 +289,35 @@ abstract class MijoteDao {
     @Query("SELECT * FROM meal_plan WHERE recipe_id = :recipeId")
     abstract suspend fun mealRowsForRecipe(recipeId: String): List<MealPlanEntity>
 
+    @Query("SELECT * FROM meal_plan WHERE id = :id")
+    abstract suspend fun mealRow(id: String): MealPlanEntity?
+
+    @Query("UPDATE meal_plan SET position = :position WHERE id = :id")
+    protected abstract suspend fun setMealPosition(id: String, position: Int)
+
+    /** Gives the meals of one day and slot the positions 1, 2, 3… in the order of [ids]. */
+    @Transaction
+    open suspend fun reorderMeals(ids: List<String>) {
+        ids.forEachIndexed { i, id -> setMealPosition(id, i + 1) }
+    }
+
+    // --- preparation reminders (v2 only)
+
+    @Query("SELECT * FROM prep_reminders ORDER BY at")
+    abstract suspend fun reminders(): List<PrepReminderEntity>
+
+    @Query("SELECT * FROM prep_reminders WHERE id = :id")
+    abstract suspend fun reminder(id: Long): PrepReminderEntity?
+
+    @Query("SELECT * FROM prep_reminders WHERE meal_id = :mealId")
+    abstract suspend fun reminderForMeal(mealId: String): PrepReminderEntity?
+
+    @Insert
+    abstract suspend fun insertReminder(row: PrepReminderEntity): Long
+
+    @Query("DELETE FROM prep_reminders WHERE id = :id")
+    abstract suspend fun deleteReminder(id: Long)
+
     // --- shopping list
 
     @Query("SELECT * FROM shopping_items ORDER BY position, created_at")

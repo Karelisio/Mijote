@@ -1,6 +1,7 @@
 package com.karelisio.mijote.data.db
 
 import android.content.Context
+import androidx.room3.AutoMigration
 import androidx.room3.Database
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
@@ -11,8 +12,11 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
         AppMetaEntity::class, RecipeEntity::class, SectionEntity::class, IngredientEntity::class,
         StepEntity::class, TagEntity::class, RecipeTagEntity::class, CollectionEntity::class,
         CollectionRecipeEntity::class, MealPlanEntity::class, ShoppingItemEntity::class, RecipeFtsEntity::class,
+        PrepReminderEntity::class,
     ],
-    version = 1,
+    // 2: prep_reminders added (v2 only); the v1 tables are unchanged.
+    version = 2,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class MijoteDatabase : RoomDatabase() {
     abstract fun dao(): MijoteDao

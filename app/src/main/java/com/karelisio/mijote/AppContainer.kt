@@ -6,7 +6,9 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.karelisio.mijote.data.ImageStore
 import com.karelisio.mijote.data.OkHttpPageFetcher
+import com.karelisio.mijote.data.PlanRepository
 import com.karelisio.mijote.data.RecipeRepository
+import com.karelisio.mijote.data.ShoppingRepository
 import com.karelisio.mijote.data.TimerStore
 import com.karelisio.mijote.data.backup.BackupManager
 import com.karelisio.mijote.data.db.MijoteDatabase
@@ -16,7 +18,10 @@ import com.karelisio.mijote.data.legacy.MigrationResult
 import com.karelisio.mijote.data.settings.SettingsRepository
 import com.karelisio.mijote.domain.PendingImport
 import com.karelisio.mijote.domain.resolveLang
+import com.karelisio.mijote.platform.BackupWorker
 import com.karelisio.mijote.platform.MlKitTextRecognizer
+import com.karelisio.mijote.platform.PrepReminderAlarms
+import com.karelisio.mijote.platform.ShoppingTileService
 import com.karelisio.mijote.platform.TextRecognizer
 import com.karelisio.mijote.platform.TimerController
 import kotlinx.coroutines.CoroutineScope
@@ -25,6 +30,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -50,6 +57,8 @@ class AppContainer(private val context: Context) {
     val images: ImageStore by lazy { ImageStore(context) }
     val recipes: RecipeRepository by lazy { RecipeRepository(database, images) }
     val fetcher: OkHttpPageFetcher by lazy { OkHttpPageFetcher() }
+    val plan: PlanRepository by lazy { PlanRepository(database, PrepReminderAlarms(context)) }
+    val shopping: ShoppingRepository by lazy { ShoppingRepository(database) }
     /** Kitchen timers, saved in `filesDir/timers.json`; their alarms and service ([TimerController]). */
     val timers: TimerController by lazy {
         TimerController(
@@ -82,10 +91,33 @@ class AppContainer(private val context: Context) {
                 seedIfNeeded()
                 // Never on the launch that migrated the v1 data: photos are left alone that time.
                 if (migration == null) collectOrphanPhotos()
+                startBackgroundWork()
                 StartupState.Ready(migration)
             } catch (e: Exception) {
                 Log.e(TAG, "startup failed", e)
                 StartupState.Failed(e)
+            }
+        }
+    }
+
+    /** Starts the app data if needed and waits for it: false when the startup failed. */
+    suspend fun awaitReady(): Boolean {
+        start()
+        return startup.first { it !is StartupState.Migrating } is StartupState.Ready
+    }
+
+    /** Daily backups (WorkManager) and the shopping tile kept up to date; not fatal. */
+    private fun startBackgroundWork() {
+        try {
+            BackupWorker.schedule(context)
+        } catch (e: Exception) {
+            Log.e(TAG, "daily backup not scheduled", e)
+        }
+        scope.launch {
+            try {
+                shopping.remaining.drop(1).collect { ShoppingTileService.requestUpdate(context) }
+            } catch (e: Exception) {
+                Log.e(TAG, "shopping tile updates stopped", e)
             }
         }
     }

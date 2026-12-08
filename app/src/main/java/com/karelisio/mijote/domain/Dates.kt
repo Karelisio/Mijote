@@ -55,3 +55,10 @@ fun startOfWeek(iso: String): String {
 
 /** The seven days of the week starting on `monday`. */
 fun weekDays(monday: String): List<String> = (0 until 7).map { addDays(monday, it) }
+
+/** Localized day label ("lundi", "3 déc.", "lun. 3"); [pattern] is a `SimpleDateFormat` pattern. */
+fun formatDay(iso: String, lang: String, pattern: String): String {
+    val format = java.text.SimpleDateFormat(pattern, Locale.forLanguageTag(lang))
+    format.timeZone = TimeZone.getTimeZone("UTC")
+    return format.format(java.util.Date(epochDayOf(iso) * DAY_MS))
+}

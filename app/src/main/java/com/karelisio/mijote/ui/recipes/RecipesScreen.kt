@@ -1,6 +1,5 @@
 package com.karelisio.mijote.ui.recipes
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -34,15 +33,11 @@ import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,6 +58,7 @@ import com.karelisio.mijote.domain.RecipeSort
 import com.karelisio.mijote.ui.common.EmptyState
 import com.karelisio.mijote.ui.common.LocalAppSnackbar
 import com.karelisio.mijote.ui.common.MIcon
+import com.karelisio.mijote.ui.common.SwipeToDelete
 import com.karelisio.mijote.ui.common.countText
 import com.karelisio.mijote.ui.common.undoDelete
 
@@ -313,27 +309,4 @@ private fun sortLabel(s: RecipeSort) = when (s) {
     RecipeSort.TITLE -> R.string.recipes_sort_title
     RecipeSort.RATING -> R.string.recipes_sort_rating
     RecipeSort.TIME -> R.string.recipes_sort_time
-}
-
-/** List view: swipe left to delete (with Undo), as the v1 list. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun SwipeToDelete(onDelete: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val dismiss = rememberSwipeToDismissBoxState()
-    LaunchedEffect(dismiss.currentValue) {
-        if (dismiss.currentValue == SwipeToDismissBoxValue.EndToStart) onDelete()
-    }
-    SwipeToDismissBox(
-        state = dismiss,
-        enableDismissFromStartToEnd = false,
-        modifier = modifier,
-        backgroundContent = {
-            Box(
-                Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer, MaterialTheme.shapes.extraLarge).padding(horizontal = 24.dp),
-                contentAlignment = Alignment.CenterEnd,
-            ) {
-                MIcon(R.drawable.ic_delete, stringResource(R.string.common_delete), tint = MaterialTheme.colorScheme.onErrorContainer)
-            }
-        },
-    ) { content() }
 }

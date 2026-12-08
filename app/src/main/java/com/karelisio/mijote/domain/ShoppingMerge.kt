@@ -156,3 +156,37 @@ fun restoreItems(items: List<ShoppingItem>, restored: List<ShoppingItem>): List<
     val ids = restored.map { it.id }.toSet()
     return (items.filter { it.id !in ids } + restored).sortedBy { it.position }
 }
+
+/** A recipe's ingredients as shopping drafts, scaled to [servings] (v1 `recipeToDrafts`). */
+fun recipeToDrafts(recipe: Recipe, servings: Int = recipe.servings): List<ShoppingDraft> {
+    val factor = if (recipe.servings > 0) servings.toDouble() / recipe.servings else 1.0
+    return recipe.sections.flatMap { s ->
+        s.items.map { i ->
+            val scaled = scaleIngredient(i.data(), factor)
+            ShoppingDraft(i.name, scaled.quantityMax ?: scaled.quantity, scaled.unit, note = "", recipeTitle = recipe.title)
+        }
+    }
+}
+
+/** A list line back to a draft, to share it or send it to Mago (v1 ShoppingPage `toDraft`). */
+fun ShoppingItem.toDraft(): ShoppingDraft =
+    ShoppingDraft(name, quantity, unit, aisle, note, recipeTitles.joinToString(", ").ifEmpty { null })
+
+/** An item typed in the list ("2 citrons"), parsed like an ingredient line (v1 `addFromInput`); null when blank. */
+fun manualDraft(input: String): ShoppingDraft? {
+    val text = input.jsTrim()
+    if (text.isEmpty()) return null
+    val p = parseIngredientLine(text)
+    val name = p.name.ifEmpty { text }
+    return ShoppingDraft(name, p.quantity, p.unit, guessAisle(name), p.note)
+}
+
+private val AMOUNT_NUMBERS = jsRegex("""[\d\s.,/]+""")
+
+/** The "quantity / unit" field of the item editor ("1,5 kg") → amount; blank → none (v1 `EditItemSheet`). */
+fun parseItemAmount(input: String): Amount {
+    val amount = input.jsTrim()
+    if (amount.isEmpty()) return Amount(null, "")
+    val parsed = parseIngredientLine("$amount x")
+    return Amount(parsed.quantity, parsed.unit.ifEmpty { resolveUnit(input.replace(AMOUNT_NUMBERS, "")) ?: "" })
+}

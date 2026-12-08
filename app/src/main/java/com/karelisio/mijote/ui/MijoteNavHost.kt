@@ -5,17 +5,14 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -71,6 +68,14 @@ import com.karelisio.mijote.ui.recipes.RecipeEditorScreen
 import com.karelisio.mijote.ui.recipes.RecipeEditorViewModel
 import com.karelisio.mijote.ui.recipes.RecipesScreen
 import com.karelisio.mijote.ui.recipes.RecipesViewModel
+import com.karelisio.mijote.ui.planner.PlannerScreen
+import com.karelisio.mijote.ui.planner.PlannerViewModel
+import com.karelisio.mijote.ui.settings.BackupsScreen
+import com.karelisio.mijote.ui.settings.BackupsViewModel
+import com.karelisio.mijote.ui.settings.SettingsScreen
+import com.karelisio.mijote.ui.shopping.ShoppingBadge
+import com.karelisio.mijote.ui.shopping.ShoppingScreen
+import com.karelisio.mijote.ui.shopping.ShoppingViewModel
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.serialization.Serializable
 
@@ -85,6 +90,9 @@ import kotlinx.serialization.Serializable
 @Serializable data class RecipeEditorRoute(val id: String? = null)
 
 @Serializable data object CookWithRoute
+
+/** Settings → Backups. */
+@Serializable data object BackupsRoute
 
 @Serializable data object ImportRoute
 
@@ -113,6 +121,7 @@ fun MijoteNavHost() {
     val topLevel = destination == null || TopLevel.entries.any { item -> destination.hierarchy.any { it.hasRoute(item.route::class) } }
     val cooking = destination?.hasRoute(CookingRoute::class) == true
     val timers = appContainer().timers
+    val shoppingLeft by appContainer().shopping.remaining.collectAsStateWithLifecycle(0)
     var timersOpen by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val snackbar = remember { AppSnackbar(SnackbarHostState(), scope) }
@@ -152,7 +161,11 @@ fun MijoteNavHost() {
                         NavigationBarItem(
                             selected = selected,
                             onClick = { navigateTopLevel(item.route) },
-                            icon = { Icon(painterResource(item.icon), contentDescription = null) },
+                            icon = {
+                                BadgedBox(badge = { if (item == TopLevel.Shopping) ShoppingBadge(shoppingLeft) }) {
+                                    Icon(painterResource(item.icon), contentDescription = null)
+                                }
+                            },
                             label = { Text(stringResource(item.label)) },
                         )
                     }
@@ -181,7 +194,7 @@ fun MijoteNavHost() {
                             screen<RecipeDetailRoute> { entry ->
                                 val id = entry.toRoute<RecipeDetailRoute>().id
                                 RecipeDetailScreen(
-                                    vm = containerViewModel(id) { RecipeDetailViewModel(it.recipes, it.timers, id) },
+                                    vm = containerViewModel(id) { RecipeDetailViewModel(it.recipes, it.timers, id, it.plan, it.shopping) },
                                     recipeId = id,
                                     onBack = { navController.popBackStack() },
                                     onEdit = { navController.navigate(RecipeEditorRoute(id)) },
@@ -266,9 +279,18 @@ fun MijoteNavHost() {
                                     onExit = { if (!navController.popBackStack()) navigateTopLevel(RecipesRoute) },
                                 )
                             }
-                            screen<PlanningRoute> { PlaceholderScreen(TopLevel.Planning) }
-                            screen<ShoppingRoute> { PlaceholderScreen(TopLevel.Shopping) }
-                            screen<SettingsRoute> { PlaceholderScreen(TopLevel.Settings) }
+                            screen<PlanningRoute> {
+                                PlannerScreen(
+                                    vm = containerViewModel { PlannerViewModel(it.plan, it.recipes, it.shopping) },
+                                    onOpenRecipe = { id -> navController.navigate(RecipeDetailRoute(id)) },
+                                    onOpenShopping = { navigateTopLevel(ShoppingRoute) },
+                                )
+                            }
+                            screen<ShoppingRoute> { ShoppingScreen(containerViewModel { ShoppingViewModel(it.shopping) }) }
+                            screen<SettingsRoute> { SettingsScreen(onBackups = { navController.navigate(BackupsRoute) }) }
+                            screen<BackupsRoute> {
+                                BackupsScreen(containerViewModel { BackupsViewModel(it.backups) }, onBack = { navController.popBackStack() })
+                            }
                         }
                     }
                 }
@@ -302,12 +324,15 @@ private fun importViewModel(owner: ViewModelStoreOwner): ImportViewModel {
 }
 
 private val COOK_PATH = Regex("^/recipes/([^/]+)/cook$")
+private val RECIPE_PATH = Regex("^/recipes/([^/]+)$")
 
 /** In-app path of a mijote:// link (v1 routes) → destination; a [TopLevel] for the bottom bar screens. */
 private fun routeForPath(path: String): Any {
     val p = path.substringBefore('?')
     // A timer notification: its recipe's cooking mode.
     COOK_PATH.matchEntire(p)?.let { return CookingRoute(Uri.decode(it.groupValues[1])) }
+    // A preparation reminder: its recipe.
+    RECIPE_PATH.matchEntire(p)?.takeIf { it.groupValues[1] != "new" }?.let { return RecipeDetailRoute(Uri.decode(it.groupValues[1])) }
     return fixedRoute(p)
 }
 
@@ -325,27 +350,5 @@ private fun fixedRoute(p: String): Any = when (p) {
 private inline fun <reified T : Any> NavGraphBuilder.screen(crossinline content: @Composable (NavBackStackEntry) -> Unit) {
     composable<T> { entry ->
         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) { content(entry) }
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(item: TopLevel) {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(
-            painterResource(item.icon),
-            contentDescription = null,
-            modifier = Modifier.size(64.dp),
-            tint = MaterialTheme.colorScheme.primary,
-        )
-        Text(stringResource(item.label), style = MaterialTheme.typography.headlineMedium)
-        Text(
-            stringResource(R.string.placeholder_coming_soon),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }

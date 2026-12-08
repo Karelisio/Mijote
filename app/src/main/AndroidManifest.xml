@@ -7,7 +7,8 @@
 
     <!-- Kitchen timers: a foreground service while they count, one notification each (Live Update on
          Android 16), an exact alarm at their end (rings even if the system killed the app), a
-         full-screen alarm, vibration; alarms are scheduled again after a reboot. -->
+         full-screen alarm, vibration; alarms are scheduled again after a reboot. Exact alarms and
+         notifications are also used by the preparation reminders of planned meals. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -27,6 +28,11 @@
         </intent>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- "Send to Mago": is an app (Mago) handling mago://import links installed? -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="mago" />
         </intent>
     </queries>
 
@@ -92,6 +98,12 @@
             android:name=".platform.TimerReceiver"
             android:exported="false" />
 
+        <!-- Preparation reminders of planned meals (alarm → notification). -->
+        <receiver
+            android:name=".platform.PrepReminderReceiver"
+            android:exported="false" />
+
+        <!-- Timer and reminder alarms scheduled again after a reboot or an update. -->
         <receiver
             android:name=".platform.TimerRestoreReceiver"
             android:exported="true">
@@ -100,6 +112,21 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+
+        <!-- Quick settings tile "Shopping list" (items left; tap opens the list). -->
+        <service
+            android:name=".platform.ShoppingTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_shopping"
+            android:label="@string/tile_shopping"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
 
         <provider
             android:name="androidx.core.content.FileProvider"

@@ -164,6 +164,23 @@ data class ShoppingItemEntity(
 )
 
 /**
+ * v2 only (not in v1, not in backups): a preparation reminder ("take the meat out of the freezer")
+ * for a planned meal, removed with it. [id] is also the alarm's request code.
+ */
+@Entity(
+    tableName = "prep_reminders",
+    foreignKeys = [ForeignKey(MealPlanEntity::class, ["id"], ["meal_id"], onDelete = CASCADE)],
+    indices = [Index("meal_id", unique = true, name = "idx_prep_reminders_meal")],
+)
+data class PrepReminderEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    @ColumnInfo(name = "meal_id") val mealId: String,
+    /** Wall-clock time of the reminder (ms). */
+    val at: Long,
+    val text: String,
+)
+
+/**
  * Full-text index of normalized text (`normalizeText`): unicode61 removes accents but does not
  * split ligatures, so "Œufs" is indexed as "oeufs". Rebuilt from the tables, never migrated.
  */

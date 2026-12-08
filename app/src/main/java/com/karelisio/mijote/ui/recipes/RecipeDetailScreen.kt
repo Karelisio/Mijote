@@ -35,6 +35,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -52,6 +53,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -59,6 +61,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -79,7 +82,9 @@ import com.karelisio.mijote.domain.ShareLabels
 import com.karelisio.mijote.domain.data
 import com.karelisio.mijote.domain.detectTimers
 import com.karelisio.mijote.domain.formatAmount
+import com.karelisio.mijote.domain.formatDay
 import com.karelisio.mijote.domain.formatDuration
+import com.karelisio.mijote.domain.recipeToDrafts
 import com.karelisio.mijote.domain.recipeToText
 import com.karelisio.mijote.domain.safeHttpUrl
 import com.karelisio.mijote.domain.scaleIngredient
@@ -98,7 +103,19 @@ import com.karelisio.mijote.ui.common.difficultyLabel
 import com.karelisio.mijote.ui.common.photoKey
 import com.karelisio.mijote.ui.common.titleKey
 import com.karelisio.mijote.ui.common.undoDelete
+import com.karelisio.mijote.ui.common.rememberHaptics
+import com.karelisio.mijote.ui.common.rememberSendToMago
 import com.karelisio.mijote.ui.cooking.rememberNotificationPermissionRequest
+import com.karelisio.mijote.ui.planner.AddToPlanSheet
+import com.karelisio.mijote.ui.planner.formatReminder
+import com.karelisio.mijote.ui.planner.prepText
+import com.karelisio.mijote.ui.planner.slotLabel
+import com.karelisio.mijote.platform.CardColors
+import com.karelisio.mijote.platform.renderRecipeCard
+import com.karelisio.mijote.platform.shareFile
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.net.URI
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -136,6 +153,42 @@ fun RecipeDetailScreen(
         askNotifications()
     }
     val copySuffix = stringResource(R.string.recipe_copy_suffix)
+    val haptics = rememberHaptics()
+    val sendToMago = rememberSendToMago()
+    val scope = rememberCoroutineScope()
+    var planOpen by rememberSaveable { mutableStateOf(false) }
+    val colorScheme = MaterialTheme.colorScheme
+    val actions = DetailActions(
+        onPlan = { planOpen = true },
+        onShopping = {
+            vm.addToShopping { n ->
+                if (n > 0) haptics.confirm() else haptics.reject()
+                snackbar.show(
+                    if (n == 0) resources.getString(R.string.recipe_added_to_shopping_zero)
+                    else resources.getQuantityString(R.plurals.recipe_added_to_shopping, n, n),
+                )
+            }
+        },
+        onMago = {
+            recipe?.let { r -> sendToMago(recipeToDrafts(r, state.servings), resources.getString(R.string.mago_list_for, r.title)) }
+        },
+    )
+    val shareImage: (Recipe) -> Unit = { r ->
+        snackbar.show(resources.getString(R.string.share_generating))
+        val colors = CardColors(
+            colorScheme.surface.toArgb(),
+            colorScheme.onSurface.toArgb(),
+            colorScheme.onSurfaceVariant.toArgb(),
+            colorScheme.primary.toArgb(),
+            colorScheme.primaryContainer.toArgb(),
+            colorScheme.onPrimaryContainer.toArgb(),
+        )
+        val servings = state.servings
+        scope.launch {
+            val file = withContext(Dispatchers.Default) { renderRecipeCard(context, r, servings, lang, colors) }
+            shareFile(context, file, "image/png", r.title)
+        }
+    }
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar.host) },
@@ -151,7 +204,7 @@ fun RecipeDetailScreen(
                 )
                 else -> LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
                     item(key = "hero") { Hero(recipe, recipeId) { listState.firstVisibleItemScrollOffset } }
-                    detailContent(recipe, state.servings, vm, lang, onCook, onTimer)
+                    detailContent(recipe, state.servings, vm, lang, onCook, onTimer, actions)
                 }
             }
             TopAppBar(
@@ -178,6 +231,7 @@ fun RecipeDetailScreen(
                         MoreMenu(
                             collapse = collapse,
                             onShare = { shareText(context, recipe, state.servings, lang) },
+                            onShareImage = { shareImage(recipe) },
                             onCollections = { collectionsOpen = true },
                             onMarkCooked = { vm.markCooked { snackbar.show(markedCooked) } },
                             onDuplicate = { vm.duplicate(copySuffix, onOpenRecipe) },
@@ -207,6 +261,34 @@ fun RecipeDetailScreen(
                 }
             },
             onDismiss = { confirmDelete = false },
+        )
+    }
+    if (recipe != null && planOpen) {
+        AddToPlanSheet(
+            servings = state.servings,
+            onAdd = { date, slot, n ->
+                vm.addToPlan(date, slot, n) { mealId, kind ->
+                    haptics.confirm()
+                    val message = resources.getString(
+                        R.string.planner_added,
+                        recipe.title,
+                        formatDay(date, lang, "EEEE d"),
+                        resources.getString(slotLabel(slot)).lowercase(),
+                    )
+                    if (kind == null) {
+                        snackbar.show(message)
+                    } else {
+                        // A recipe to start ahead: one tap sets the reminder for the evening before.
+                        snackbar.showAction(message, resources.getString(R.string.reminder_add), onAction = {
+                            vm.remindBefore(mealId, date, resources.getString(prepText(kind))) { at ->
+                                askNotifications()
+                                snackbar.show(resources.getString(R.string.reminder_saved, formatReminder(context, at)))
+                            }
+                        })
+                    }
+                }
+            },
+            onDismiss = { planOpen = false },
         )
     }
     if (collectionsOpen) {
@@ -257,6 +339,7 @@ private fun BarButton(@DrawableRes icon: Int, label: String, collapse: Float, on
 private fun MoreMenu(
     collapse: Float,
     onShare: () -> Unit,
+    onShareImage: () -> Unit,
     onCollections: () -> Unit,
     onMarkCooked: () -> Unit,
     onDuplicate: () -> Unit,
@@ -279,6 +362,7 @@ private fun MoreMenu(
                 )
             }
             entry(R.drawable.ic_share, R.string.recipe_share_text, action = onShare)
+            entry(R.drawable.ic_image, R.string.recipe_share_image, action = onShareImage)
             entry(R.drawable.ic_collections_bookmark, R.string.recipe_collections, action = onCollections)
             entry(R.drawable.ic_done_all, R.string.recipe_mark_cooked, action = onMarkCooked)
             entry(R.drawable.ic_content_copy, R.string.recipe_duplicate, action = onDuplicate)
@@ -294,6 +378,7 @@ private fun LazyListScope.detailContent(
     lang: String,
     onCook: (Int) -> Unit,
     onTimer: (Int, String) -> Unit,
+    actions: DetailActions,
 ) {
     val pad = Modifier.padding(horizontal = 20.dp)
     item(key = "title") {
@@ -341,6 +426,13 @@ private fun LazyListScope.detailContent(
             MIcon(R.drawable.ic_skillet, null, Modifier.size(ButtonDefaults.MediumIconSize))
             Spacer(Modifier.width(ButtonDefaults.MediumIconSpacing))
             Text(stringResource(R.string.recipe_start_cooking), style = MaterialTheme.typography.titleMedium)
+        }
+    }
+    item(key = "actions") {
+        Row(pad.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecondaryAction(R.drawable.ic_event, R.string.recipe_add_to_planner, actions.onPlan, Modifier.weight(1f))
+            SecondaryAction(R.drawable.ic_playlist_add, R.string.nav_shopping, actions.onShopping, Modifier.weight(1f))
+            SecondaryAction(R.drawable.ic_send, R.string.recipe_send_to_mago, actions.onMago, Modifier.weight(1f))
         }
     }
     item(key = "ingredients-title") {
@@ -410,6 +502,18 @@ private fun LazyListScope.detailContent(
         item(key = "source") { Source(source, pad.padding(top = 20.dp)) }
     }
     item(key = "end") { Spacer(Modifier.navigationBarsPadding().height(32.dp)) }
+}
+
+/** "Plan", "Shopping" and "Mago" under the cooking button (v1 `detail-actions-secondary`). */
+private class DetailActions(val onPlan: () -> Unit, val onShopping: () -> Unit, val onMago: () -> Unit)
+
+@Composable
+private fun SecondaryAction(@DrawableRes icon: Int, label: Int, onClick: () -> Unit, modifier: Modifier) {
+    FilledTonalButton(onClick = onClick, modifier = modifier, contentPadding = ButtonDefaults.SmallContentPadding) {
+        MIcon(icon, null, Modifier.size(18.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(stringResource(label), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
 }
 
 @Composable

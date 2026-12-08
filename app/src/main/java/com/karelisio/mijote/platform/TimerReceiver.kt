@@ -20,11 +20,12 @@ class TimerReceiver : BroadcastReceiver() {
     }
 }
 
-/** After a reboot (alarms are cleared) or an app update: the alarms are scheduled again. */
+/** After a reboot (alarms are cleared) or an app update: timer and reminder alarms are scheduled again. */
 class TimerRestoreReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED || intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
             (context.applicationContext as MijoteApp).container.timers.restore()
+            restorePrepReminders(context, goAsync())
         }
     }
 }
