@@ -12,21 +12,21 @@
     "semantic_hash": ""
   },
   "app/build.gradle.kts": {
-    "mtime": 1796733463.952801,
-    "seen": 1796734773.414318,
-    "ast_hash": "2c007e89cf456f352c9e506cd51db546",
+    "mtime": 1796735204.7217553,
+    "seen": 1796749079.7196069,
+    "ast_hash": "98cc3598638c3125431dcd6b27bdee95",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/AppContainer.kt": {
-    "mtime": 1796733446.1147065,
-    "seen": 1796734773.4143262,
-    "ast_hash": "0fdaec6c5f24aba193f18d2147ed28c3",
+    "mtime": 1796748380.8762262,
+    "seen": 1796749079.7196152,
+    "ast_hash": "05821f33f0dbce516924d325085304f0",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/MainActivity.kt": {
-    "mtime": 1796730546.808628,
-    "seen": 1796731395.0851111,
-    "ast_hash": "c9971c5dec47d44f8aa214df9bb4c770",
+    "mtime": 1796748395.0618322,
+    "seen": 1796749079.7196171,
+    "ast_hash": "b7bfaa10a3fb0d9e9f580a77c94cb65c",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/MijoteApp.kt": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/MijoteNavHost.kt": {
-    "mtime": 1796734099.622508,
-    "seen": 1796734773.4144485,
-    "ast_hash": "33f965d4f0018f87c41065793359d41a",
+    "mtime": 1796748380.877615,
+    "seen": 1796749079.7197263,
+    "ast_hash": "ee4ddde832cb139ae467a54c16c0d2d6",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/theme/Theme.kt": {
@@ -1002,15 +1002,15 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796717695.7760003,
-    "seen": 1796720017.9338014,
-    "ast_hash": "e51256da71d9915a61b91bcd709db63d",
+    "mtime": 1796747453.7078946,
+    "seen": 1796749079.720084,
+    "ast_hash": "2843a04f40bf1294b80058cdc8fb6ee7",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796734770.2937734,
-    "seen": 1796734773.4147198,
-    "ast_hash": "0b0bb8ae65442c20c697a0f1107c4dbb",
+    "mtime": 1796749312.3870404,
+    "seen": 1796749515.543182,
+    "ast_hash": "fe48f4e2af33c0fc502f46e9918ee3bf",
     "semantic_hash": ""
   },
   "index.html": {
@@ -1218,21 +1218,21 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/data/db/Seeder.kt": {
-    "mtime": 1796718901.3880856,
-    "seen": 1796720017.9335995,
-    "ast_hash": "bfd180122c08f4410abde25bb88952d2",
+    "mtime": 1796735454.8621259,
+    "seen": 1796749079.7196455,
+    "ast_hash": "71fa9d009334d2a1bb39dc528f388c07",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/data/legacy/LegacyMigrator.kt": {
-    "mtime": 1796719403.3166008,
-    "seen": 1796720017.9336004,
-    "ast_hash": "e95f005e5e7410dfdddeef37fdfc1f94",
+    "mtime": 1796735223.5213652,
+    "seen": 1796749079.719647,
+    "ast_hash": "8cdbb885a157732cdc5b1701f0b3535f",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/data/settings/Settings.kt": {
-    "mtime": 1796718712.0120745,
-    "seen": 1796720017.9336016,
-    "ast_hash": "8093691321148b007eedbe8d2fb405f6",
+    "mtime": 1796748380.8742354,
+    "seen": 1796749079.7196486,
+    "ast_hash": "c0e60e2442265b4c882cbddcdf406d30",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/domain/Model.kt": {
@@ -1446,9 +1446,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/domain/Releases.kt": {
-    "mtime": 1796721017.8445144,
-    "seen": 1796721761.3530996,
-    "ast_hash": "863a122cfe5e445d3644e967ab018a35",
+    "mtime": 1796748380.874986,
+    "seen": 1796749079.7196891,
+    "ast_hash": "30c8b7380c32cb7f9893a30d21d21142",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/domain/ShoppingMerge.kt": {
@@ -1692,9 +1692,9 @@
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/RecipesListLaunchTest.kt": {
-    "mtime": 1796729991.8785486,
-    "seen": 1796730014.763711,
-    "ast_hash": "55de74672764ba09148ac83959549ca9",
+    "mtime": 1796748765.0805244,
+    "seen": 1796749079.7197812,
+    "ast_hash": "7284796434cb512d5dd83d3f589fdcf7",
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/domain/EditorModelTest.kt": {
@@ -1716,21 +1716,21 @@
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/ui/recipes/RecipeEditorViewModelTest.kt": {
-    "mtime": 1796729404.2144234,
-    "seen": 1796730014.7637432,
-    "ast_hash": "724f9ee8350268d4baee3e2d8d3a8e6d",
+    "mtime": 1796735345.9919136,
+    "seen": 1796749079.7198567,
+    "ast_hash": "02cbec0067f735c7ee30fc683ce3b2d1",
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/ui/recipes/RecipesViewModelTest.kt": {
-    "mtime": 1796729537.1833005,
-    "seen": 1796730014.7637444,
-    "ast_hash": "ea6cc9e0cec4fb20187c417224fd1721",
+    "mtime": 1796735345.9915793,
+    "seen": 1796749079.7198586,
+    "ast_hash": "966e3f9eaaeb8223512d2e7004627140",
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/ui/recipes/ViewModelTest.kt": {
-    "mtime": 1796729404.2094543,
-    "seen": 1796730014.7637453,
-    "ast_hash": "08f0099b335e8715a642f87ccc7fdb8f",
+    "mtime": 1796735345.9904613,
+    "seen": 1796749079.7198603,
+    "ast_hash": "ef535b4567bd95f94e722e94e9af31ba",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/data/OkHttpPageFetcher.kt": {
@@ -1770,9 +1770,9 @@
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/IncomingIntentTest.kt": {
-    "mtime": 1796730958.1135466,
-    "seen": 1796731395.0852644,
-    "ast_hash": "b1af578a935ccd01e66045d9ddd5862c",
+    "mtime": 1796749312.3820975,
+    "seen": 1796749515.542652,
+    "ast_hash": "5aa3a6ca3e4e6751b4a349c2d3a147c5",
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/data/OkHttpPageFetcherTest.kt": {
@@ -1794,9 +1794,9 @@
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/ui/importer/ImportViewModelTest.kt": {
-    "mtime": 1796730894.6369834,
-    "seen": 1796731395.085397,
-    "ast_hash": "247e67bda7c08caaf29077e9397e0cab",
+    "mtime": 1796735345.9925435,
+    "seen": 1796749079.7198505,
+    "ast_hash": "91abb963752cde6b7b8ade1d7ad08226",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/data/TimerStore.kt": {
@@ -1908,9 +1908,9 @@
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/ui/cooking/CookingViewModelTest.kt": {
-    "mtime": 1796732579.9659312,
-    "seen": 1796732910.7247748,
-    "ast_hash": "54426791fb4c1dc38c373ff9c7fe6915",
+    "mtime": 1796735345.992808,
+    "seen": 1796749079.719848,
+    "ast_hash": "290bc48719bb5b0c51eddf1f572e1673",
     "semantic_hash": ""
   },
   "app/schemas/com.karelisio.mijote.data.db.MijoteDatabase/2.json": {
@@ -2010,9 +2010,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/settings/SettingsScreen.kt": {
-    "mtime": 1796733921.6994283,
-    "seen": 1796734773.4144814,
-    "ast_hash": "80deb2da64b312ec680f40463346247b",
+    "mtime": 1796748419.7188125,
+    "seen": 1796749079.719771,
+    "ast_hash": "86cd07445f4d39981168c293641ba8fe",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/shopping/ShoppingScreen.kt": {
@@ -2070,15 +2070,165 @@
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/ui/planner/PlannerViewModelTest.kt": {
-    "mtime": 1796734383.7618275,
-    "seen": 1796734773.4145453,
-    "ast_hash": "4984fdd11eaa12bcb5663c90f76b1933",
+    "mtime": 1796735345.9922698,
+    "seen": 1796749079.7198546,
+    "ast_hash": "587bd84bdc88b81f5e8789a1aaca186d",
     "semantic_hash": ""
   },
   "app/src/test/java/com/karelisio/mijote/ui/shopping/ShoppingViewModelTest.kt": {
-    "mtime": 1796734383.758678,
-    "seen": 1796734773.4145496,
-    "ast_hash": "2339f1eca3a00401b854c9bf5ef2baca",
+    "mtime": 1796735345.9912903,
+    "seen": 1796749079.719863,
+    "ast_hash": "cce3cb2c98c0640721d1acc18e8a9e21",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/update/UpdateClient.kt": {
+    "mtime": 1796735426.6854026,
+    "seen": 1796749079.71965,
+    "ast_hash": "02ecc1d7cab72a7f94f7f627e979c5c8",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/update/UpdateManager.kt": {
+    "mtime": 1796749022.9144413,
+    "seen": 1796749079.7196512,
+    "ast_hash": "4cad9f3a11a91186b93e6fe7c25d6544",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/domain/Markdown.kt": {
+    "mtime": 1796749287.5381527,
+    "seen": 1796749515.5424607,
+    "ast_hash": "eb4e18c4cbdabd65b86e67a653b907ab",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/domain/MealWidget.kt": {
+    "mtime": 1796747907.4297523,
+    "seen": 1796749079.7196803,
+    "ast_hash": "b2b601143fb5e74239486c9a6d9a440e",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/domain/Updates.kt": {
+    "mtime": 1796735261.1373973,
+    "seen": 1796749079.7196987,
+    "ast_hash": "e43eaa2fff6d631a6ef2ac57e9f9aa42",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/ApkInstaller.kt": {
+    "mtime": 1796735438.145813,
+    "seen": 1796749079.7197053,
+    "ast_hash": "1a9e927723d3861f6a0886d6d1151889",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/AppLanguage.kt": {
+    "mtime": 1796747881.6700628,
+    "seen": 1796749079.7197068,
+    "ast_hash": "d3ad699edf7f1fadc88579a9bb90d347",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/MealWidget.kt": {
+    "mtime": 1796747907.4312255,
+    "seen": 1796749079.719709,
+    "ast_hash": "147d8e14ec051c27134183b2e8b919e1",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/Permissions.kt": {
+    "mtime": 1796735399.1964738,
+    "seen": 1796749079.7197099,
+    "ast_hash": "41433f474ddf6c2e6c04c0d7dd25ae09",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/intro/Hero.kt": {
+    "mtime": 1796749312.3815238,
+    "seen": 1796749515.5425901,
+    "ast_hash": "8cfd24a8e7a3838288252d7d0b5edce0",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/intro/IntroScreen.kt": {
+    "mtime": 1796749303.6816947,
+    "seen": 1796749515.5425932,
+    "ast_hash": "344f61a3cfaef3963859fc2e106b1278",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/intro/PermissionsScreens.kt": {
+    "mtime": 1796748201.8004928,
+    "seen": 1796749079.719746,
+    "ast_hash": "cacb770517661d7e0e92c8212a2e2ef3",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/intro/PermissionsViewModel.kt": {
+    "mtime": 1796748016.8214967,
+    "seen": 1796749079.719747,
+    "ast_hash": "ec3029e3fcda950b1909855dc55da9e7",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/update/UpdateSheet.kt": {
+    "mtime": 1796748283.4244757,
+    "seen": 1796749079.719777,
+    "ast_hash": "af86cf300811dc8ea2a3e3db70f928bc",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/ShortcutsTest.kt": {
+    "mtime": 1796748765.0647688,
+    "seen": 1796749079.7197819,
+    "ast_hash": "29e4ecfafc1944b98a5b6c5d5837d470",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/data/update/UpdateManagerTest.kt": {
+    "mtime": 1796748729.7661133,
+    "seen": 1796749079.7197948,
+    "ast_hash": "86ffd2b58c263d475bfe15bba39e7a42",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/domain/MarkdownTest.kt": {
+    "mtime": 1796748620.4722655,
+    "seen": 1796749079.7198133,
+    "ast_hash": "8b490733ee1fa923528740add5ee6df4",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/domain/MealWidgetTest.kt": {
+    "mtime": 1796748620.4738107,
+    "seen": 1796749079.719815,
+    "ast_hash": "60305ecc687db29b95e7371ad9192d99",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/domain/UpdatesTest.kt": {
+    "mtime": 1796748620.4701068,
+    "seen": 1796749079.7198358,
+    "ast_hash": "d92c3ebd530cce2fce47230faac15563",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/ui/intro/IntroFlowTest.kt": {
+    "mtime": 1796748937.6185806,
+    "seen": 1796749079.7198517,
+    "ast_hash": "fc951bdcba75a4ede5c79ed0726980ad",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/ui/intro/PermissionsViewModelTest.kt": {
+    "mtime": 1796748729.7633715,
+    "seen": 1796749079.7198527,
+    "ast_hash": "c797d07e8aca87b77c5a48e89a48aa9c",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/ui/settings/SettingsScreenTest.kt": {
+    "mtime": 1796748937.6179256,
+    "seen": 1796749079.7198615,
+    "ast_hash": "f317f88270d3bdc51f932e0a4cb0fd08",
+    "semantic_hash": ""
+  },
+  "app/src/test/resources/fixtures/github/release-latest.json": {
+    "mtime": 1796748579.6358757,
+    "seen": 1796749079.7198641,
+    "ast_hash": "3628f975b19326f77b0962a5ae4b763c",
+    "semantic_hash": ""
+  },
+  ".claude/agents/haiku-collecte.md": {
+    "mtime": 1796747419.8093882,
+    "seen": 1796749079.7200813,
+    "ast_hash": "31a9edcf241fa4284c6707011b2d2e47",
+    "semantic_hash": ""
+  },
+  ".claude/agents/sonnet-recherche.md": {
+    "mtime": 1796747419.8100355,
+    "seen": 1796749079.720083,
+    "ast_hash": "62094a10e25df6cb34d7a61bc58a2488",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher shortcuts (long press on the icon): mijote:// links routed by domain/DeepLink. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_new_recipe"
+        android:shortcutId="new_recipe"
+        android:shortcutLongLabel="@string/shortcut_new_recipe"
+        android:shortcutShortLabel="@string/shortcut_new_recipe">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mijote://recipes/new"
+            android:targetClass="com.karelisio.mijote.MainActivity"
+            android:targetPackage="com.karelisio.mijote" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_shopping"
+        android:shortcutId="shopping"
+        android:shortcutLongLabel="@string/shortcut_shopping_long"
+        android:shortcutShortLabel="@string/shortcut_shopping">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mijote://shopping"
+            android:targetClass="com.karelisio.mijote.MainActivity"
+            android:targetPackage="com.karelisio.mijote" />
+    </shortcut>
+</shortcuts>

@@ -16,9 +16,14 @@ import com.karelisio.mijote.data.db.Seeder
 import com.karelisio.mijote.data.legacy.LegacyMigrator
 import com.karelisio.mijote.data.legacy.MigrationResult
 import com.karelisio.mijote.data.settings.SettingsRepository
+import com.karelisio.mijote.data.update.UpdateClient
+import com.karelisio.mijote.data.update.UpdateManager
 import com.karelisio.mijote.domain.PendingImport
 import com.karelisio.mijote.domain.resolveLang
+import com.karelisio.mijote.platform.AndroidPermissions
+import com.karelisio.mijote.platform.ApkInstaller
 import com.karelisio.mijote.platform.BackupWorker
+import com.karelisio.mijote.platform.MealWidget
 import com.karelisio.mijote.platform.MlKitTextRecognizer
 import com.karelisio.mijote.platform.PrepReminderAlarms
 import com.karelisio.mijote.platform.ShoppingTileService
@@ -68,6 +73,24 @@ class AppContainer(private val context: Context) {
             CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
         )
     }
+    /** In-app updates of the GitHub APK (the downloaded file lives in the cache until installed). */
+    val updates: UpdateManager by lazy {
+        UpdateManager(
+            settings,
+            UpdateClient(),
+            ApkInstaller(context),
+            File(File(context.cacheDir, "updates"), "mijote-update.apk"),
+            BuildConfig.VERSION_NAME,
+            CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+        )
+    }
+
+    /** Permission states and their system screens (intro pages, Settings → Permissions). */
+    val permissions: AndroidPermissions by lazy { AndroidPermissions(context) }
+
+    /** Launch update check; off in debug builds (local runs and unit tests stay off the network). */
+    var autoUpdateCheck = !BuildConfig.DEBUG
+
     /** Replaced by a fake in tests (no ML Kit model on the JVM). */
     var textRecognizer: TextRecognizer = MlKitTextRecognizer(images)
 
@@ -120,7 +143,17 @@ class AppContainer(private val context: Context) {
                 Log.e(TAG, "shopping tile updates stopped", e)
             }
         }
+        scope.launch {
+            try {
+                database.invalidationTracker.createFlow("meal_plan", "recipes").drop(1).collect { MealWidget.requestUpdate(context) }
+            } catch (e: Exception) {
+                Log.e(TAG, "widget updates stopped", e)
+            }
+        }
     }
+
+    /** Settings → "Sample recipes", in the app's language [lang]. */
+    suspend fun addSampleRecipes(lang: String) = withContext(Dispatchers.IO) { Seeder(context, database).addSamples(lang) }
 
     /** "Export my data" on the failure screen: a v1 zip built from the v1 database. */
     suspend fun exportLegacyData(out: OutputStream) = withContext(Dispatchers.IO) { migrator.exportLegacy(out) }

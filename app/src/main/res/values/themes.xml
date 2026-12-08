@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Window theme behind Compose; edge-to-edge and colors are handled in Compose. -->
-    <style name="Theme.Mijote" parent="android:Theme.Material.Light.NoActionBar">
+    <!-- Window theme behind Compose (AppCompat: per-app language before Android 13); edge-to-edge
+         and colors are handled in Compose. -->
+    <style name="Theme.Mijote" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowBackground">@color/splash_background</item>
     </style>
 

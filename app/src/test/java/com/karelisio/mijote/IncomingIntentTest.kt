@@ -8,8 +8,10 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import com.karelisio.mijote.platform.TextRecognizer
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,6 +30,10 @@ class IncomingIntentTest {
 
     private fun shows(@StringRes text: Int) =
         compose.onAllNodes(hasText(app.getString(text), substring = true)).fetchSemanticsNodes().isNotEmpty()
+
+    /** These cases follow the intro (tested in IntroFlowTest). */
+    @Before
+    fun introSeen() = runBlocking { app.container.settings.finishIntro() }
 
     private fun send(type: String) = Intent(app, MainActivity::class.java).setAction(Intent.ACTION_SEND).setType(type)
 

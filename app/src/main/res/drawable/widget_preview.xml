@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget picker preview before Android 12 (later: layout/meal_widget_preview). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="110dp"
+    android:viewportWidth="180"
+    android:viewportHeight="110">
+    <path
+        android:fillColor="#FFF8F4"
+        android:pathData="M24,0h132a24,24 0,0 1,24 24v62a24,24 0,0 1,-24 24h-132a24,24 0,0 1,-24 -24v-62a24,24 0,0 1,24 -24z" />
+    <path
+        android:fillColor="#FFDBCB"
+        android:pathData="M28,12h58a16,16 0,0 1,16 16v54a16,16 0,0 1,-16 16h-58a16,16 0,0 1,-16 -16v-54a16,16 0,0 1,16 -16z" />
+    <group
+        android:scaleX="0.04"
+        android:scaleY="0.04"
+        android:translateX="38"
+        android:translateY="74">
+        <path
+            android:fillColor="#9A4A1C"
+            android:pathData="M479-422 203-148q-11 11-27.5 11.5T147-148q-11-11-11-28t11-28l382-382q-18-42-5-95t57-95q53-53 118-62t106 32q41 41 32 106t-62 118q-42 44-95 57t-95-5l-50 50 276 276q11 11 11.5 27.5T811-148q-11 11-28 11t-28-11L479-422Zm-186-40L173-582q-42-42-53-106t25-114q11-15 29.5-17t31.5 12l215 217-128 128Z" />
+    </group>
+    <path
+        android:fillColor="#9A4A1C"
+        android:pathData="M114,36h40a4,4 0,0 1,0 8h-40a4,4 0,0 1,0 -8z" />
+    <path
+        android:fillColor="#52443C"
+        android:pathData="M114,54h54a6,6 0,0 1,0 12h-54a6,6 0,0 1,0 -12zM114,72h36a6,6 0,0 1,0 12h-36a6,6 0,0 1,0 -12z" />
+</vector>

@@ -53,6 +53,7 @@ import com.karelisio.mijote.ui.common.LocalSharedTransitionScope
 import com.karelisio.mijote.ui.common.appContainer
 import com.karelisio.mijote.ui.common.containerViewModel
 import com.karelisio.mijote.ui.common.currentLang
+import com.karelisio.mijote.ui.intro.PermissionsScreen
 import com.karelisio.mijote.ui.importer.BrowserScreen
 import com.karelisio.mijote.ui.importer.ImportScreen
 import com.karelisio.mijote.ui.importer.ImportViewModel
@@ -93,6 +94,9 @@ import kotlinx.serialization.Serializable
 
 /** Settings → Backups. */
 @Serializable data object BackupsRoute
+
+/** Settings → Permissions. */
+@Serializable data object PermissionsRoute
 
 @Serializable data object ImportRoute
 
@@ -287,7 +291,13 @@ fun MijoteNavHost() {
                                 )
                             }
                             screen<ShoppingRoute> { ShoppingScreen(containerViewModel { ShoppingViewModel(it.shopping) }) }
-                            screen<SettingsRoute> { SettingsScreen(onBackups = { navController.navigate(BackupsRoute) }) }
+                            screen<SettingsRoute> {
+                                SettingsScreen(
+                                    onBackups = { navController.navigate(BackupsRoute) },
+                                    onPermissions = { navController.navigate(PermissionsRoute) },
+                                )
+                            }
+                            screen<PermissionsRoute> { PermissionsScreen(onBack = { navController.popBackStack() }) }
                             screen<BackupsRoute> {
                                 BackupsScreen(containerViewModel { BackupsViewModel(it.backups) }, onBack = { navController.popBackStack() })
                             }

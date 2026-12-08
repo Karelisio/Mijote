@@ -12,6 +12,9 @@ import java.net.URL
 
 const val RELEASES_API = "https://api.github.com/repos/Karelisio/Mijote/releases/latest"
 
+/** Settings → About → Source code. */
+const val SOURCE_URL = "https://github.com/Karelisio/Mijote"
+
 data class ReleaseInfo(
     val version: String,
     val tag: String,

@@ -17,12 +17,14 @@ import com.karelisio.mijote.data.db.MijoteDatabase
 import com.karelisio.mijote.data.settings.SettingsRepository
 import com.karelisio.mijote.data.settings.parseLegacySettings
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.serialization.Serializable
 import kotlinx.coroutines.sync.withLock
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
 
 /** What was brought over from v1, for the welcome screen. */
+@Serializable
 data class MigrationResult(
     val recipes: Int,
     /** Recipes' photos found in `filesDir/images/`. */
@@ -83,7 +85,7 @@ class LegacyMigrator(
             collections = dao.collectionRows().size,
             shoppingItems = dao.shoppingRows().size,
         )
-        settings.setLegacyMigrated()
+        settings.setLegacyMigrated(result)
         result
     }
 

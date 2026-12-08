@@ -3,25 +3,36 @@ package com.karelisio.mijote
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.core.content.IntentCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.karelisio.mijote.data.settings.IntroState
 import com.karelisio.mijote.data.settings.Settings
 import com.karelisio.mijote.domain.PendingImport
 import com.karelisio.mijote.domain.incomingOf
 import com.karelisio.mijote.ui.MijoteNavHost
+import com.karelisio.mijote.platform.AppLanguage
 import com.karelisio.mijote.ui.StartupFailedScreen
+import com.karelisio.mijote.ui.intro.IntroHost
+import com.karelisio.mijote.ui.update.UpdateSheetHost
 import com.karelisio.mijote.ui.theme.MijoteTheme
 import com.karelisio.mijote.ui.theme.parseSeedColor
+import kotlinx.coroutines.launch
 
-class MainActivity : ComponentActivity() {
+/** AppCompat for the per-app language before Android 13 (AppCompatDelegate.setApplicationLocales). */
+class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -39,11 +50,41 @@ class MainActivity : ComponentActivity() {
             MijoteTheme(settings.theme, settings.dynamicColor, parseSeedColor(settings.seedColor)) {
                 when (val state = startup) {
                     StartupState.Migrating -> Surface(Modifier.fillMaxSize()) {}
-                    is StartupState.Ready -> MijoteNavHost()
+                    is StartupState.Ready -> ReadyContent(container, state)
                     is StartupState.Failed -> StartupFailedScreen(state.error, container::start, container::exportLegacyData)
                 }
             }
         }
+    }
+
+    /** The intro until it was seen (persisted), then the app with its update sheet. */
+    @Composable
+    private fun ReadyContent(container: AppContainer, state: StartupState.Ready) {
+        val intro by container.settings.intro.collectAsStateWithLifecycle(null)
+        val scope = rememberCoroutineScope()
+        LaunchedEffect(state.migration) { syncLanguage(container, migrated = state.migration != null) }
+        Crossfade(intro?.done, animationSpec = tween(500), label = "intro") { done ->
+            when (done) {
+                null -> Surface(Modifier.fillMaxSize()) {}
+                false -> IntroHost(intro ?: IntroState(), onFinished = { scope.launch { container.settings.finishIntro() } })
+                true -> {
+                    LaunchedEffect(Unit) { if (container.autoUpdateCheck) container.updates.checkOnLaunch() }
+                    MijoteNavHost()
+                    UpdateSheetHost(container.updates, BuildConfig.VERSION_NAME)
+                }
+            }
+        }
+    }
+
+    /**
+     * Language setting ↔ per-app language: the v1 language just migrated is applied; otherwise the
+     * setting follows the per-app language (Android 13+ lets it be changed in the system settings).
+     */
+    private suspend fun syncLanguage(container: AppContainer, migrated: Boolean) {
+        val stored = container.settings.current().language
+        val applied = AppLanguage.current()
+        if (stored == applied) return
+        if (migrated) AppLanguage.apply(stored) else container.settings.update { it.copy(language = applied) }
     }
 
     override fun onNewIntent(intent: Intent) {

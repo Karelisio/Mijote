@@ -30,6 +30,16 @@ class Seeder(
         }
     }
 
+    /** Settings → "Sample recipes": adds them again (new ids each time), whatever 'seeded' says (v1). */
+    suspend fun addSamples(lang: String) {
+        val dao = database.dao()
+        val photos = SAMPLE_PHOTOS.map(::copySamplePhoto)
+        val now = clock()
+        database.withWriteTransaction {
+            sampleRecipes(lang, now).forEachIndexed { i, r -> dao.saveRecipe(r.copy(photo = photos[i])) }
+        }
+    }
+
     /** Copies a bundled photo to `images/<id>.jpg`, like the photos v1 stored; null when it fails. */
     private fun copySamplePhoto(asset: String): String? = try {
         val path = "images/${newId()}.jpg"

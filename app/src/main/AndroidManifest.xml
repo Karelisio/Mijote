@@ -21,6 +21,13 @@
     <!-- Cooking mode voice commands (only while it is open and the microphone button is on). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
+    <!-- In-app updates: the APK of a GitHub release is installed with PackageInstaller. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Asked on its intro page (and in Settings → Permissions) so that battery saving does not stop
+         kitchen timers and reminders. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
     <!-- Speech recognition and text-to-speech services (package visibility, Android 11+). -->
     <queries>
         <intent>
@@ -45,6 +52,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Mijote">
@@ -75,6 +83,10 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="mijote" />
             </intent-filter>
+
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <!-- Full-screen alarm of a finished timer, shown over the lock screen. -->
@@ -125,6 +137,34 @@
             </intent-filter>
             <meta-data
                 android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
+
+        <!-- Home screen widget "Meal of the day" (Glance); also redrawn at 15:00 and midnight. -->
+        <receiver
+            android:name=".platform.MealWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/meal_widget_info" />
+        </receiver>
+
+        <!-- Result of an in-app update install (confirmation to show, success, failure). -->
+        <receiver
+            android:name=".platform.UpdateInstallReceiver"
+            android:exported="false" />
+
+        <!-- Per-app language before Android 13: AppCompat keeps the choice itself. -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
                 android:value="true" />
         </service>
 

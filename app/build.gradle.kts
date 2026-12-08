@@ -73,6 +73,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     // Native libraries compressed in the APK (ML Kit's text recognition alone is ~40 MB
@@ -112,6 +113,9 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.mlkit.text.recognition)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.glance.material3)
+    implementation(libs.androidx.appcompat)
 
     testImplementation(libs.junit)
     testImplementation(libs.androidx.sqlite.bundled.jvm)
