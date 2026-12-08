@@ -1,7 +1,5 @@
 package com.karelisio.mijote.domain
 
-import java.util.UUID
-
 /* Sample recipes added on first launch: a faithful port of v1 `src/db/seed.ts`. */
 
 private class I(val quantity: Double?, val unit: String, val name: String, val note: String = "")
@@ -212,8 +210,6 @@ private val EN = listOf(
         ),
     ),
 )
-
-fun newId(): String = UUID.randomUUID().toString()
 
 /** The three sample recipes in "fr" or "en", newest first, photos to be set by the caller. */
 fun sampleRecipes(lang: String, now: Long): List<Recipe> = (if (lang == "en") EN else FR).mapIndexed { i, s ->

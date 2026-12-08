@@ -111,3 +111,25 @@ data class Collection(
     val recipeCount: Int,
     val createdAt: Long,
 )
+
+/** A recipe without sections, steps and notes, for lists, filters and "what can I cook" (v1 `RecipeSummary`). */
+data class RecipeSummary(
+    val id: String,
+    val title: String,
+    val photo: String? = null,
+    val servings: Int = 4,
+    val prepMinutes: Int? = null,
+    val cookMinutes: Int? = null,
+    val difficulty: String? = null,
+    val category: String = "main",
+    val sourceUrl: String? = null,
+    val rating: Int = 0,
+    val favorite: Boolean = false,
+    val cookedCount: Int = 0,
+    val lastCookedAt: Long? = null,
+    val createdAt: Long = 0,
+    val updatedAt: Long = 0,
+    val tags: List<String> = emptyList(),
+    /** Lower-cased, accent-free ingredient names. */
+    val ingredientNames: List<String> = emptyList(),
+)

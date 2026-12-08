@@ -27,6 +27,22 @@ private val HTTP_URL = Regex("^https?://[^\\s/?#]+.*", setOf(RegexOption.IGNORE_
 /** The URL when it is an absolute http(s) URL with a host, else null (never `javascript:`, `file:`…). */
 fun safeHttpUrl(value: String?): String? = value?.trim()?.takeIf { HTTP_URL.matches(it) }
 
+private val HTTP_PREFIX = Regex("^https?://", RegexOption.IGNORE_CASE)
+private val BARE_DOMAIN = jsRegex("""^[\w-]+(?:\.[\w-]+)+(?:[/?#]\S*)?$""")
+
+/**
+ * Source link typed in the editor (v1 `normalizeSourceUrl`): a bare domain ("marmiton.org/…")
+ * gets https://, anything else that is not an http(s) URL (other schemes, free text) is dropped.
+ */
+fun normalizeSourceUrl(value: String): String? {
+    val s = value.jsTrim()
+    return when {
+        HTTP_PREFIX.containsMatchIn(s) -> safeHttpUrl(s)
+        BARE_DOMAIN.containsMatchIn(s) -> safeHttpUrl("https://$s")
+        else -> null
+    }
+}
+
 /** App language from the setting: "system" follows the device (French unless English), as in v1. */
 fun resolveLang(pref: String, systemLanguage: String): String = when {
     pref == "fr" || pref == "en" -> pref

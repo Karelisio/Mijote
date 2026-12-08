@@ -97,6 +97,7 @@ dependencies {
     implementation(libs.androidx.sqlite.bundled)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.jsoup)
 
     testImplementation(libs.junit)
     testImplementation(libs.androidx.sqlite.bundled.jvm)

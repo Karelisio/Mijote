@@ -1,22 +1,22 @@
 # Graph Report - Mijote  (2026-12-08)
 
 ## Corpus Check
-- 191 files · ~92,929 words
+- 233 files · ~114,327 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 29 file(s) not represented in the graph (top: .xml 19, (none) 3, .properties 2)
 
 ## Summary
-- 1582 nodes · 4704 edges · 93 communities (66 shown, 27 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 86 edges (avg confidence: 0.85)
+- 2121 nodes · 6025 edges · 138 communities (85 shown, 53 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 334 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b6f643e1`
+- Built from commit: `f9be2650`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- PlannerPage.tsx
+- RecipesPage.tsx
 - App.tsx
 - backup.ts
 - wasm.ts
@@ -26,10 +26,10 @@
 - MijoteNavHost.kt
 - seed.ts
 - sendToMago.ts
-- actions.ts
+- PortionsTest
 - compilerOptions
 - store/recipes.ts
-- repos/recipes.ts
+- RecipeDetailPage.tsx
 - i18n/index.ts
 - heuristics.ts
 - main.tsx
@@ -43,17 +43,17 @@
 - format.ts
 - AppContainer.kt
 - Theme.kt
-- Icon
-- ImportReviewPage.tsx
+- PlannerPage.tsx
+- browse
 - compilerOptions
 - store.ts
 - timerDetect.ts
 - textParser.ts
 - scripts
 - release
-- BackupTest.kt
+- IngredientParserTest
 - MainActivity.kt
-- Mijote
+- Import.kt
 - BackupData.kt
 - env
 - shareCard.ts
@@ -68,13 +68,13 @@
 - @capacitor/cli
 - .prettierrc.json
 - tsconfig.json
-- RecipeDetailPage.tsx
+- RecipeEditorPage.tsx
 - LegacyMigrationTest
 - Settings.kt
 - sampleRecipes
 - SettingsPage.tsx
 - LegacyMigrationTest.kt
-- react
+- Test
 - LegacyMigrator.kt
 - CookingPage.tsx
 - BackupTest
@@ -83,171 +83,192 @@
 - StartupTest.kt
 - package.json
 - startup.ts
-- useNativeIntegration
+- MijoteDatabase
 - eslint.config.js
-- BrowsePanel.tsx
+- parseRecipeText
 - openNativeDb
-- settings.ts
-- share.ts
-- saveImage
-- Text.kt
+- DurationTest
+- backup.ts
+- Heuristics.kt
+- assertnull
+- ShoppingMerge.kt
+- TimerDetectTest
+- jsRegex
+- buildMagoPayload
+- Releases.kt
+- BackupManager
+- RecipesFilterTest
+- HtmlUtil.kt
+- MijoteDao.kt
+- ShoppingMergeTest
+- JsonLd.kt
+- assertequals
+- createDriver
+- Js.kt
+- duration.ts
+- collectBackupData
+- SettingsTest.kt
+- vite.config.ts
+- Mijote — consignes Claude Code
+- html/index.ts
+- RecipeFilter.kt
+- listRecipeSummaries
+- RecipeSitesTest.kt
+- .`counts added lines and saves merged recipe titles`
+- ImportedRecipe
 
 ## God Nodes (most connected - your core abstractions)
 1. `MijoteDao` - 73 edges
 2. `useT()` - 56 edges
 3. `t()` - 52 edges
-4. `Icon()` - 49 edges
-5. `react` - 45 edges
-6. `RecipeDetailPage()` - 42 edges
-7. `Button()` - 40 edges
-8. `db()` - 40 edges
-9. `snackbar()` - 35 edges
-10. `SettingsPage()` - 33 edges
+4. `IngredientParserTest` - 49 edges
+5. `Icon()` - 49 edges
+6. `react` - 45 edges
+7. `HtmlImportTest` - 42 edges
+8. `RecipeDetailPage()` - 42 edges
+9. `db()` - 40 edges
+10. `Button()` - 40 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Choix de la v2` --references--> `formatDay()`  [INFERRED]
+  README.md → src/lib/dates.ts
+- `Choix de la v2` --references--> `textContent()`  [INFERRED]
+  README.md → app/src/main/java/com/karelisio/mijote/domain/HtmlUtil.kt
+- `Choix de la v2` --references--> `PageFetcher`  [INFERRED]
+  README.md → app/src/main/java/com/karelisio/mijote/domain/Import.kt
 - `Architecture (`app/src/main/java/com/karelisio/mijote/`)` --references--> `AppContainer`  [INFERRED]
   CLAUDE.md → app/src/main/java/com/karelisio/mijote/AppContainer.kt
 - `Architecture (`app/src/main/java/com/karelisio/mijote/`)` --references--> `MijoteApp`  [INFERRED]
   CLAUDE.md → app/src/main/java/com/karelisio/mijote/MijoteApp.kt
-- `copyInto()` --calls--> `List`  [INFERRED]
-  app/src/main/java/com/karelisio/mijote/data/legacy/LegacyMigrator.kt → app/src/main/java/com/karelisio/mijote/data/settings/Settings.kt
-- `populatedDb()` --calls--> `mergeDrafts()`  [EXTRACTED]
-  tests/features/backup.test.ts → src/features/shopping/merge.ts
-- `populatedDb()` --calls--> `seedSampleRecipes()`  [EXTRACTED]
-  tests/features/backup.test.ts → src/db/seed.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (93 total, 27 thin omitted)
+## Communities (138 total, 53 thin omitted)
 
-### Community 0 - "PlannerPage.tsx"
-Cohesion: 0.16
-Nodes (28): framer-motion, MealSlot, AddToPlanSheet(), label(), PlannerPage(), SLOTS, CookWithPage(), add() (+20 more)
+### Community 0 - "RecipesPage.tsx"
+Cohesion: 0.11
+Nodes (41): framer-motion, react, react-dom, react-router-dom, ImportPage(), Mode, MODES, CookWithPage() (+33 more)
 
 ### Community 1 - "App.tsx"
-Cohesion: 0.11
-Nodes (33): react-router-dom, App(), CookingPage, CookWithPage, ImportPage, ImportReviewPage, PageFallback(), PlannerPage (+25 more)
+Cohesion: 0.13
+Nodes (23): App(), CookingPage, CookWithPage, ImportPage, ImportReviewPage, PageFallback(), PlannerPage, RecipeEditorPage (+15 more)
 
 ### Community 2 - "backup.ts"
-Cohesion: 0.13
-Nodes (27): jszip, MealPlanEntry, backupNow(), base64ToBytes(), createZip(), exportBackup(), importBackupFile(), listBackups() (+19 more)
+Cohesion: 0.18
+Nodes (18): jszip@^3.10.2, jszip, LATEST_VERSION, MealPlanEntry, importBackupFile(), restoreLocalBackup(), restoreZip(), BACKUP_FORMAT (+10 more)
 
 ### Community 3 - "wasm.ts"
-Cohesion: 0.09
-Nodes (12): open(), createDriver(), enqueue(), written(), RawDb, Row, SqlValue, loadModule() (+4 more)
+Cohesion: 0.11
+Nodes (8): open(), Row, SqlValue, loadModule(), OoDb, openWasmDb(), Sqlite3, WasmOptions
 
 ### Community 4 - "devDependencies"
-Cohesion: 0.09
-Nodes (22): devDependencies, @capacitor/assets@^3.0.5, eslint@^9.39.5, jsdom@^30.1.1, @material-symbols/svg-400@^0.47.5, prettier@^3.9.9, @types/node@^22.20.4, @types/react-dom@^18.3.7 (+14 more)
+Cohesion: 0.11
+Nodes (18): devDependencies, @capacitor/assets@^3.0.5, jsdom@^30.1.1, @material-symbols/svg-400@^0.47.5, prettier@^3.9.9, @types/node@^22.20.4, @types/react@^18.3.31, @types/react-dom@^18.3.7 (+10 more)
 
 ### Community 5 - "editorModel.ts"
-Cohesion: 0.17
-Nodes (17): Ingredient, IngredientData, Recipe, EditIngredient, EditSection, emptyState(), ingredientFromText(), recipeFromState() (+9 more)
+Cohesion: 0.22
+Nodes (14): Ingredient, IngredientData, EditIngredient, EditSection, emptyState(), ingredientFromText(), recipeFromState(), stateFromImported() (+6 more)
 
 ### Community 6 - "dependencies"
-Cohesion: 0.08
-Nodes (25): dependencies, @capacitor/android@^8.5.2, @capacitor/app@^8.1.1, @capacitor/camera@^8.2.4, @capacitor-community/sqlite@^8.1.1, @capacitor/core@^8.5.2, @capacitor/haptics@^8.0.2, @capacitor/local-notifications@^8.3.1 (+17 more)
+Cohesion: 0.09
+Nodes (23): dependencies, @capacitor/android@^8.5.2, @capacitor/app-launcher@^8.0.1, @capacitor/camera@^8.2.4, @capacitor/clipboard@^8.0.1, @capacitor-community/keep-awake@^8.0.1, @capacitor-community/sqlite@^8.1.1, @capacitor/core@^8.5.2 (+15 more)
 
 ### Community 8 - "seed.ts"
 Cohesion: 0.15
-Nodes (21): init(), DbDriver, Sql, getMeta(), setMeta(), getUserVersion(), LATEST_VERSION, migrate() (+13 more)
+Nodes (21): init(), DbDriver, Sql, getMeta(), getUserVersion(), migrate(), Migration, MigrationResult (+13 more)
 
 ### Community 9 - "sendToMago.ts"
-Cohesion: 0.17
-Nodes (16): Aisle, AISLES, compiled, RULES, MAGO_CATEGORY_BY_AISLE, MAGO_DEFAULT_CATEGORY, MAGO_IMPORT_URL, MAGO_PACKAGE (+8 more)
+Cohesion: 0.16
+Nodes (20): Aisle, AISLES, compiled, RULES, MAGO_CATEGORY_BY_AISLE, MAGO_DEFAULT_CATEGORY, MAGO_IMPORT_URL, MAGO_PACKAGE (+12 more)
 
-### Community 10 - "actions.ts"
-Cohesion: 0.14
-Nodes (22): collectionIdsForRecipe(), listMeals(), map(), removeMeal(), restoreMeal(), Row, updateMeal(), markCooked() (+14 more)
+### Community 10 - "PortionsTest"
+Cohesion: 0.06
+Nodes (32): formatAmount(), formatIngredientLine(), recipeToText(), ShareLabels, data(), IngredientData, Leading, matchUnit() (+24 more)
 
 ### Community 11 - "compilerOptions"
 Cohesion: 0.08
 Nodes (23): compilerOptions, allowImportingTsExtensions, baseUrl, jsx, lib, module, moduleDetection, moduleResolution (+15 more)
 
 ### Community 12 - "store/recipes.ts"
-Cohesion: 0.13
-Nodes (22): collectionMembership(), deleteCollection(), listCollections(), renameCollection(), SeedRecipe, Category, Collection, DIFFICULTIES (+14 more)
+Cohesion: 0.12
+Nodes (28): collectionMembership(), listCollections(), SeedRecipe, CATEGORIES, Category, Collection, DIFFICULTIES, Difficulty (+20 more)
 
-### Community 13 - "repos/recipes.ts"
-Cohesion: 0.14
-Nodes (22): createCollection(), setRecipeCollections(), addMeal(), assembleRecipe(), buildFtsQuery(), CHILD_QUERIES, deleteRecipe(), hasFts() (+14 more)
+### Community 13 - "RecipeDetailPage.tsx"
+Cohesion: 0.11
+Nodes (46): collectionIdsForRecipe(), setRecipeCollections(), removeMeal(), restoreMeal(), buildFtsQuery(), CHILD_QUERIES, deleteRecipe(), getRecipe() (+38 more)
 
 ### Community 14 - "i18n/index.ts"
-Cohesion: 0.15
-Nodes (12): State, en, fr, DeepWiden, Dict, DICTS, Leaf, Paths (+4 more)
+Cohesion: 0.11
+Nodes (19): State, StartupError(), DEFAULT_SITE, RECIPE_SITES, RecipeSite, siteHost(), BrowsePanel(), en (+11 more)
 
 ### Community 15 - "heuristics.ts"
-Cohesion: 0.27
-Nodes (19): addToSection(), cleanSubName(), contentRoot(), emptyRecipe(), extract750g(), extractCuisineAz(), extractGeneric(), extractHeuristics() (+11 more)
+Cohesion: 0.26
+Nodes (18): addToSection(), cleanSubName(), contentRoot(), emptyRecipe(), extract750g(), extractCuisineAz(), extractGeneric(), extractHeuristics() (+10 more)
 
 ### Community 16 - "main.tsx"
-Cohesion: 0.17
-Nodes (7): ErrorBoundary, StartupError(), resetDb(), boot(), hideSplash(), root, installRipple()
+Cohesion: 0.16
+Nodes (8): @capacitor/splash-screen@^8.0.2, @capacitor/splash-screen, ErrorBoundary, resetDb(), boot(), hideSplash(), root, installRipple()
 
 ### Community 17 - "merge.ts"
 Cohesion: 0.22
-Nodes (15): guessAisle(), CookMatch, frequentIngredients(), matches(), matchRecipes(), STAPLES, addQuantities(), compatible() (+7 more)
+Nodes (17): guessAisle(), getUnit(), normalizeText(), CookMatch, frequentIngredients(), matches(), matchRecipes(), STAPLES (+9 more)
 
 ### Community 18 - "jsonld.ts"
-Cohesion: 0.24
-Nodes (18): extractDurations(), extractImageUrl(), extractIngredientLines(), extractServings(), extractSteps(), findRecipeNode(), JsonRecord, mapNode() (+10 more)
+Cohesion: 0.26
+Nodes (16): extractDurations(), extractImageUrl(), extractIngredientLines(), extractServings(), extractSteps(), findRecipeNode(), JsonRecord, mapNode() (+8 more)
 
 ### Community 19 - "microdata.ts"
-Cohesion: 0.25
-Nodes (11): normalizeText(), CATEGORY_KEYWORDS, guessCategoryFromTitle(), mapCategory(), TITLE_KEYWORDS, belongsToScope(), extractMicrodata(), extractServingsFromText() (+3 more)
+Cohesion: 0.31
+Nodes (11): CATEGORY_KEYWORDS, mapCategory(), TITLE_KEYWORDS, belongsToScope(), extractMicrodata(), extractServingsFromText(), extractSteps(), getProp() (+3 more)
 
 ### Community 20 - "import/index.ts"
-Cohesion: 0.20
-Nodes (13): abortError(), base64ToBlob(), fetchBinary(), FetchOptions, fetchText(), isSuccess(), isTimeout(), proxiedUrl() (+5 more)
+Cohesion: 0.19
+Nodes (15): abortError(), base64ToBlob(), fetchBinary(), FetchOptions, fetchText(), isSuccess(), isTimeout(), proxiedUrl() (+7 more)
 
 ### Community 21 - "update.ts"
-Cohesion: 0.20
-Nodes (16): @capacitor/preferences@^8.0.1, zustand@^5.0.15, @capacitor/preferences, zustand, cleanNotes(), compareVersions(), GithubAsset, isGithubDownloadUrl() (+8 more)
+Cohesion: 0.18
+Nodes (17): @capacitor/app@^8.1.1, @capacitor/preferences@^8.0.1, zustand@^5.0.15, @capacitor/app, @capacitor/preferences, zustand, cleanNotes(), compareVersions() (+9 more)
 
 ### Community 22 - "gen-icons.mjs"
-Cohesion: 0.12
-Nodes (8): base, body, NAMES, out, require, appVersion, devFetchProxy(), pkg
-
-### Community 23 - "MijoteDao"
-Cohesion: 0.05
-Nodes (22): collectBackupData(), restoreBackupData(), AppMetaEntity, CollectionEntity, CollectionMember, CollectionRecipeEntity, IngredientEntity, MealPlanEntity (+14 more)
+Cohesion: 0.25
+Nodes (5): base, body, NAMES, out, require
 
 ### Community 24 - "format.ts"
-Cohesion: 0.34
-Nodes (11): getUnit(), recipeToText(), clean(), formatQuantity(), FRACTIONS, metricDisplayUnit(), metricStep(), roundSmart() (+3 more)
+Cohesion: 0.28
+Nodes (13): formatUnit(), formatAmount(), formatIngredientLine(), recipeToText(), clean(), formatQuantity(), FRACTIONS, metricDisplayUnit() (+5 more)
 
 ### Community 25 - "AppContainer.kt"
-Cohesion: 0.07
-Nodes (14): AppContainer, StartupState, Failed, Migrating, Ready, MijoteApp, Architecture (`app/src/main/java/com/karelisio/mijote/`), Commandes (+6 more)
+Cohesion: 0.10
+Nodes (9): AppContainer, StartupState, Failed, Migrating, Ready, MigrationResult, resolveLang(), MijoteApp (+1 more)
 
 ### Community 26 - "Theme.kt"
 Cohesion: 0.14
 Nodes (3): MijoteTheme(), parseSeedColor(), seedColorScheme()
 
-### Community 27 - "Icon"
-Cohesion: 0.21
-Nodes (16): AddMealSheet(), add(), EditState, totalMinutes(), RecipeCard, heroFor(), Props, RecipeForm() (+8 more)
+### Community 27 - "PlannerPage.tsx"
+Cohesion: 0.13
+Nodes (35): AISLE_LABELS, createCollection(), addMeal(), listMeals(), map(), Row, updateMeal(), MealSlot (+27 more)
 
-### Community 28 - "ImportReviewPage.tsx"
-Cohesion: 0.23
-Nodes (15): ImportedRecipe, ImportPage(), analyzeText(), analyzeUrl(), browse(), done(), paste(), stillHere() (+7 more)
+### Community 28 - "browse"
+Cohesion: 0.50
+Nodes (5): analyzeText(), analyzeUrl(), browse(), done(), stillHere()
 
 ### Community 29 - "compilerOptions"
 Cohesion: 0.13
 Nodes (14): compilerOptions, allowImportingTsExtensions, lib, module, moduleDetection, moduleResolution, noEmit, skipLibCheck (+6 more)
 
 ### Community 30 - "store.ts"
-Cohesion: 0.25
+Cohesion: 0.23
 Nodes (15): deleteShoppingItems(), listShopping(), map(), parseTitles(), replaceShopping(), Row, setChecked(), upsertShoppingItems() (+7 more)
 
 ### Community 31 - "timerDetect.ts"
-Cohesion: 0.20
-Nodes (12): DetectedTimer, detectTimers(), EXTRA_RE, extraSeconds(), HOURS, MAIN_RE, MINUTES, NOT_A_WORD (+4 more)
+Cohesion: 0.14
+Nodes (14): vitest, DetectedTimer, detectTimers(), EXTRA_RE, extraSeconds(), HOURS, MAIN_RE, MINUTES (+6 more)
 
 ### Community 32 - "textParser.ts"
-Cohesion: 0.14
-Nodes (20): HOUR_RE, ISO_NUM, ISO_RE, MINUTE_RE, parseDuration(), parseHumanDuration(), parseIsoDuration(), toNumber() (+12 more)
+Cohesion: 0.24
+Nodes (12): addToSection(), cleanSectionName(), DURATION_WORDS, INGREDIENT_START_RE, isHeading(), looksLikeIngredientStart(), matchDurationLabel(), matchServings() (+4 more)
 
 ### Community 33 - "scripts"
 Cohesion: 0.15
@@ -257,25 +278,21 @@ Nodes (13): scripts, assets, build, cap:sync, dev, format, format:check, icons:g
 Cohesion: 0.18
 Nodes (12): name, permissions, runs-on, jobs, build, release, contents, if (+4 more)
 
-### Community 35 - "BackupTest.kt"
-Cohesion: 0.13
-Nodes (3): parseLegacySettings(), SettingsTest, MainActivityTest
-
-### Community 37 - "Mijote"
-Cohesion: 0.17
-Nodes (11): 1. Clé de signature (une seule fois), 2. Secrets GitHub (Settings → Secrets and variables → Actions), 3. Publier, Choix de la v2, Développement, Fonctionnalités, Intégration Mago, Mijote (+3 more)
+### Community 37 - "Import.kt"
+Cohesion: 0.08
+Nodes (24): textContent(), asHtml(), classifyShare(), decodeHtml(), ImportException, importFromUrl(), normalizeUrl(), PageFetcher (+16 more)
 
 ### Community 38 - "BackupData.kt"
-Cohesion: 0.06
-Nodes (18): BackupArchive, BackupCollection, BackupError, Code, Corrupted, Invalid, Newer, SafetyFailed (+10 more)
+Cohesion: 0.08
+Nodes (14): BackupArchive, BackupError, Code, Corrupted, Invalid, Newer, SafetyFailed, isJsonNumber() (+6 more)
 
 ### Community 39 - "env"
 Cohesion: 0.22
 Nodes (9): ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD, ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, BRANCH, GH_TOKEN, PREV, TAG (+1 more)
 
 ### Community 40 - "shareCard.ts"
-Cohesion: 0.27
-Nodes (10): tr(), cssVar(), drawPot(), loadImage(), renderRecipeCard(), tr(), roundRect(), wrap() (+2 more)
+Cohesion: 0.26
+Nodes (12): tr(), cssVar(), drawPot(), loadImage(), renderRecipeCard(), tr(), roundRect(), wrap() (+4 more)
 
 ### Community 42 - "with"
 Cohesion: 0.25
@@ -290,8 +307,8 @@ Cohesion: 0.43
 Nodes (7): steps, steps, id, if, name, run, uses
 
 ### Community 45 - "vitest"
-Cohesion: 0.11
-Nodes (19): vitest, aliasMap, byKey, resolveUnit(), UNIT_ALIASES_LONGEST_FIRST, UnitDef, UnitKind, UNITS (+11 more)
+Cohesion: 0.14
+Nodes (17): aliasMap, byKey, resolveUnit(), UNIT_ALIASES_LONGEST_FIRST, UnitDef, UnitKind, UNITS, save() (+9 more)
 
 ### Community 46 - "android.yml"
 Cohesion: 0.33
@@ -302,8 +319,8 @@ Cohesion: 0.33
 Nodes (6): on, pull_request, push, workflow_dispatch, branches, tags-ignore
 
 ### Community 48 - "Recipes.kt"
-Cohesion: 0.09
-Nodes (18): BackupData, bm25(), ftsRow(), parseTitles(), titlesJson(), toDomain(), toEntity(), Collection (+10 more)
+Cohesion: 0.14
+Nodes (14): assembleRecipe(), childRows(), ftsRow(), parseTitles(), titlesJson(), toDomain(), toEntity(), Ingredient (+6 more)
 
 ### Community 49 - "@capacitor/cli"
 Cohesion: 0.50
@@ -313,97 +330,181 @@ Nodes (3): config, @capacitor/cli@^8.5.2, @capacitor/cli
 Cohesion: 0.50
 Nodes (3): printWidth, singleQuote, trailingComma
 
-### Community 58 - "RecipeDetailPage.tsx"
-Cohesion: 0.15
-Nodes (35): AISLE_LABELS, getRecipe(), CookingPage(), go(), onSwipe(), startStepTimer(), draftsToText(), MagoDialogState (+27 more)
+### Community 58 - "RecipeEditorPage.tsx"
+Cohesion: 0.23
+Nodes (10): ImportReviewPage(), usePendingImport, EditState, stateFromRecipe(), RecipeEditor(), RecipeEditorPage(), Props, SnackbarMessage (+2 more)
 
 ### Community 60 - "Settings.kt"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (13): LanguagePref, En, Fr, System, RecipeView, Grid, List, Settings (+5 more)
 
 ### Community 61 - "sampleRecipes"
-Cohesion: 0.13
-Nodes (7): I, newId(), sampleRecipes(), SeedRecipe, SeedSection, MijoteDaoTest, TextTest
+Cohesion: 0.24
+Nodes (5): I, sampleRecipes(), SeedRecipe, SeedSection, MijoteDaoTest
 
 ### Community 62 - "SettingsPage.tsx"
-Cohesion: 0.16
-Nodes (21): CATEGORIES, CollectionsSheet(), RecipeCollectionsSheet(), filterRecipes(), FiltersSheet(), TIMES, BACKUP_ERRORS, pickZip() (+13 more)
+Cohesion: 0.13
+Nodes (30): deleteCollection(), renameCollection(), MagoDialogHost(), useMagoDialog, CollectionsSheet(), formatMegabytes(), BACKUP_ERRORS, pickZip() (+22 more)
 
 ### Community 63 - "LegacyMigrationTest.kt"
-Cohesion: 0.10
-Nodes (5): DataTest, dump(), long(), Rows, V1Schema
+Cohesion: 0.12
+Nodes (7): DataTest, dump(), exec(), LegacyDb, long(), Rows, V1Schema
 
-### Community 64 - "react"
-Cohesion: 0.15
-Nodes (19): react, react-dom, Handler, stack, useBackHandler(), Props, ButtonProps, ButtonVariant (+11 more)
+### Community 64 - "Test"
+Cohesion: 0.07
+Nodes (5): fixture(), GenericBlogHeuristicsTest, HtmlImportTest, JsonLdTest, s()
 
 ### Community 65 - "LegacyMigrator.kt"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (4): bindValue(), copyInto(), LegacyMigrationException, LegacyMigrator
 
 ### Community 66 - "CookingPage.tsx"
-Cohesion: 0.13
-Nodes (19): @capacitor/core, @capacitor/haptics, @capacitor/local-notifications, useImmersive(), useExactAlarmAccess(), Timer, choosePhoto(), pickFileFromBrowser() (+11 more)
+Cohesion: 0.18
+Nodes (13): @capacitor/core, cancel(), paste(), choosePhoto(), pickFileFromBrowser(), pickPhoto(), readClipboardText(), isNative() (+5 more)
 
 ### Community 68 - "timers.ts"
-Cohesion: 0.24
-Nodes (15): ActiveTimersPill(), TimerCard(), canScheduleExactAlarms(), cancel(), chime(), ensureChannel(), nextId(), remainingMs() (+7 more)
+Cohesion: 0.14
+Nodes (26): @capacitor/haptics, @capacitor/local-notifications, ActiveTimersPill(), CookingPage(), go(), onSwipe(), TimerCard(), useImmersive() (+18 more)
 
 ### Community 70 - "images.ts"
-Cohesion: 0.18
-Nodes (14): base64ToBlob(), collectOrphanImages(), deleteImage(), IMAGE_DIR, imageUrl(), listImages(), ORPHAN_GRACE_MS, selectOrphanImages() (+6 more)
+Cohesion: 0.14
+Nodes (18): createSamplePhotos(), rasterize(), SVGS, base64ToBlob(), collectOrphanImages(), compressImage(), deleteImage(), IMAGE_DIR (+10 more)
 
 ### Community 72 - "package.json"
-Cohesion: 0.12
-Nodes (15): @capacitor/app-launcher@^8.0.1, @capacitor/clipboard@^8.0.1, @capacitor-community/keep-awake@^8.0.1, description, @types/react@^18.3.31, engines, node, name (+7 more)
+Cohesion: 0.17
+Nodes (11): @sqlite.org/sqlite-wasm@^3.53.4-build1, description, eslint@^9.39.5, engines, node, name, private, type (+3 more)
 
 ### Community 73 - "startup.ts"
-Cohesion: 0.24
-Nodes (13): startup(), getDb(), listPhotoPaths(), getDynamicSeed(), settingsHydrated(), applyPalette(), DEFAULT_SEED, Palette (+5 more)
+Cohesion: 0.14
+Nodes (22): @material/material-color-utilities@^0.4.0, @material/material-color-utilities, startup(), getDb(), listPhotoPaths(), getDynamicSeed(), hydrated, markHydrated() (+14 more)
 
-### Community 74 - "useNativeIntegration"
-Cohesion: 0.24
-Nodes (8): useNativeIntegration(), deepLinkToPath(), takeLaunchPath(), Blocker, guardExternalNavigation(), setExternalNavBlocker(), popBack(), freshTakeLaunchPath()
+### Community 74 - "MijoteDatabase"
+Cohesion: 0.19
+Nodes (16): restoreBackupData(), AppMetaEntity, CollectionEntity, CollectionMember, CollectionRecipeEntity, IngredientEntity, MealPlanEntity, RecipeEntity (+8 more)
 
 ### Community 75 - "eslint.config.js"
 Cohesion: 0.18
 Nodes (10): @eslint/js@^9.39.5, eslint-plugin-react-hooks@^7.1.1, eslint-plugin-react-refresh@^0.5.7, globals@^17.12.0, typescript-eslint@^8.70.1, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh (+2 more)
 
-### Community 76 - "BrowsePanel.tsx"
-Cohesion: 0.42
-Nodes (5): DEFAULT_SITE, RECIPE_SITES, RecipeSite, siteHost(), BrowsePanel()
+### Community 76 - "parseRecipeText"
+Cohesion: 0.18
+Nodes (9): ImportedSection, addToSection(), cleanSectionName(), isHeading(), looksLikeIngredientStart(), matchDurationLabel(), matchSubsectionHeader(), parseRecipeText() (+1 more)
 
-### Community 78 - "settings.ts"
+### Community 78 - "DurationTest"
+Cohesion: 0.19
+Nodes (6): num(), parseDuration(), parseHumanDuration(), parseIsoDuration(), jsRound(), DurationTest
+
+### Community 79 - "backup.ts"
+Cohesion: 0.20
+Nodes (16): @capacitor/filesystem, setMeta(), backupNow(), base64ToBytes(), createZip(), exportBackup(), listBackups(), LocalBackup (+8 more)
+
+### Community 80 - "Heuristics.kt"
+Cohesion: 0.33
+Nodes (18): contentRoot(), extract750g(), extractCuisineAz(), extractGeneric(), extractHeuristics(), extractMarmiton(), extractOgImage(), extractTitle() (+10 more)
+
+### Community 81 - "assertnull"
+Cohesion: 0.09
+Nodes (16): LaunchLink, EditIngredient, EditSection, EditState, emptyState(), ingredientFromText(), recipeFromState(), stateFromImported() (+8 more)
+
+### Community 93 - "ShoppingMerge.kt"
+Cohesion: 0.19
+Nodes (18): addDrafts(), addQuantities(), Amount, compatible(), DraftsAdded, Family, MASS, METRIC_VOLUME (+10 more)
+
+### Community 94 - "TimerDetectTest"
+Cohesion: 0.21
+Nodes (7): DetectedTimer, detectTimers(), extraSeconds(), formatClock(), formatDuration(), unitSeconds(), TimerDetectTest
+
+### Community 95 - "jsRegex"
+Cohesion: 0.17
+Nodes (12): guessCategoryFromTitle(), mapCategory(), deepLinkToPath(), mergeImported(), parseRecipeHtml(), resolveUrl(), jsRegex(), belongsToScope() (+4 more)
+
+### Community 96 - "buildMagoPayload"
+Cohesion: 0.26
+Nodes (9): buildMagoPayload(), buildMagoUrl(), decodeBase64Url(), draftsToText(), encodeBase64Url(), MagoItem, MagoPayload, ShoppingDraft (+1 more)
+
+### Community 97 - "Releases.kt"
+Cohesion: 0.23
+Nodes (9): cleanNotes(), comparePrerelease(), compareVersions(), isGithubDownloadUrl(), parseRelease(), parseSha256Digest(), parseVersion(), ReleaseInfo (+1 more)
+
+### Community 99 - "RecipesFilterTest"
+Cohesion: 0.22
+Nodes (6): CookMatch, frequentIngredients(), matches(), matchRecipes(), RecipeSummary, RecipesFilterTest
+
+### Community 100 - "HtmlUtil.kt"
+Cohesion: 0.17
+Nodes (9): allStrings(), closestMatching(), containsNode(), descendants(), firstString(), hostOf(), invoke(), metaProperty() (+1 more)
+
+### Community 101 - "MijoteDao.kt"
+Cohesion: 0.13
+Nodes (4): FtsMatch, bm25(), Collection, buildFtsQuery()
+
+### Community 102 - "ShoppingMergeTest"
+Cohesion: 0.25
+Nodes (4): AisleLabel, guessAisle(), mergeDrafts(), ShoppingMergeTest
+
+### Community 103 - "JsonLd.kt"
+Cohesion: 0.32
+Nodes (12): decodeEntities(), stripHtml(), extractDurations(), extractImageUrl(), extractJsonLd(), extractServings(), extractSteps(), findRecipeNode() (+4 more)
+
+### Community 104 - "assertequals"
 Cohesion: 0.29
-Nodes (6): hydrated, markHydrated(), preferencesStorage, SettingsState, ThemeMode, loadSettings()
+Nodes (8): addDays(), epochDay(), epochDayOf(), isoOf(), startOfWeek(), toIsoDate(), weekDays(), DatesTest
 
-### Community 79 - "share.ts"
+### Community 105 - "createDriver"
+Cohesion: 0.26
+Nodes (4): createDriver(), enqueue(), written(), RawDb
+
+### Community 106 - "Js.kt"
+Cohesion: 0.20
+Nodes (7): encodeUriComponent(), isJsSpace(), jsInt(), jsTrim(), RecipeSite, siteHost(), matchServings()
+
+### Community 107 - "duration.ts"
+Cohesion: 0.29
+Nodes (8): HOUR_RE, ISO_NUM, ISO_RE, MINUTE_RE, parseDuration(), parseHumanDuration(), parseIsoDuration(), toNumber()
+
+### Community 108 - "collectBackupData"
+Cohesion: 0.27
+Nodes (4): BackupCollection, BackupData, collectBackupData(), MealPlanEntry
+
+### Community 110 - "vite.config.ts"
+Cohesion: 0.20
+Nodes (7): vite@^8.3.1, @vitejs/plugin-react@^6.1.1, vite, @vitejs/plugin-react, appVersion, devFetchProxy(), pkg
+
+### Community 111 - "Mijote — consignes Claude Code"
+Cohesion: 0.25
+Nodes (7): Commandes, Contrat de migration v1 → v2 (ne jamais perdre de données), graphify (graphe du code, `pip install graphifyy` si absent), Mijote — consignes Claude Code, Releases, Sous-agents (orchestration), Standards
+
+### Community 112 - "html/index.ts"
+Cohesion: 0.39
+Nodes (4): mergeImported(), parseRecipeHtml(), extractJsonLd(), resolveUrl()
+
+### Community 113 - "RecipeFilter.kt"
+Cohesion: 0.48
+Nodes (5): activeFilterCount(), filterRecipes(), pickRandom(), RecipeFilters, totalMinutes()
+
+### Community 114 - "listRecipeSummaries"
 Cohesion: 0.40
-Nodes (5): @capacitor/filesystem@^8.1.3, @capacitor/filesystem, shareImage(), blobToBase64(), shareFile()
-
-### Community 80 - "saveImage"
-Cohesion: 0.47
-Nodes (5): createSamplePhotos(), rasterize(), SVGS, compressImage(), saveImage()
+Nodes (4): assembleRecipe(), listFullRecipes(), listRecipeSummaries(), toBase()
 
 ## Knowledge Gaps
-- **16 isolated node(s):** `Migrating`, `Corrupted`, `Invalid`, `Newer`, `SafetyFailed` (+11 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 405 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **25 isolated node(s):** `MASS`, `METRIC_VOLUME`, `SPOON`, `MASS`, `VOLUME` (+20 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 458 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **53 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `devDependencies`, `editorModel.ts`, `seed.ts`, `sendToMago.ts`, `store/recipes.ts`, `repos/recipes.ts`, `merge.ts`, `microdata.ts`, `import/index.ts`, `update.ts`, `gen-icons.mjs`, `format.ts`, `store.ts`, `timerDetect.ts`, `textParser.ts`, `shareCard.ts`, `images.ts`, `package.json`, `useNativeIntegration`, `BrowsePanel.tsx`, `settings.ts`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
-- **What connects `Migrating`, `Corrupted`, `Invalid` to the rest of the system?**
-  _16 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `Choix de la v2` connect `Import.kt` to `PlannerPage.tsx`?**
+  _High betweenness centrality (0.455) - this node is a cross-community bridge._
+- **What connects `MASS`, `METRIC_VOLUME`, `SPOON` to the rest of the system?**
+  _25 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `RecipesPage.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.11070780399274047 - nodes in this community are weakly interconnected._
+- **Why does `formatDay()` connect `PlannerPage.tsx` to `Import.kt`?**
+  _High betweenness centrality (0.453) - this node is a cross-community bridge._
 - **Should `App.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.10520487264673312 - nodes in this community are weakly interconnected._
-- **Why does `MijoteDatabase` connect `MijoteDao` to `LegacyMigrator.kt`, `BackupTest`, `BackupData.kt`, `AppContainer.kt`, `LegacyMigrationTest`, `LegacyMigrationTest.kt`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
-- **Should `backup.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `PlannerPage.tsx`, `App.tsx`, `CookingPage.tsx`, `timers.ts`, `dependencies`, `images.ts`, `package.json`, `startup.ts`, `BrowsePanel.tsx`, `i18n/index.ts`, `main.tsx`, `RecipeDetailPage.tsx`, `Icon`, `SettingsPage.tsx`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+  _Cohesion score 0.1330049261083744 - nodes in this community are weakly interconnected._
+- **Why does `textContent()` connect `Import.kt` to `HtmlUtil.kt`?**
+  _High betweenness centrality (0.322) - this node is a cross-community bridge._
 - **Should `wasm.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.08558558558558559 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11067193675889328 - nodes in this community are weakly interconnected._
