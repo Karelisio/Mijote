@@ -1,6 +1,6 @@
 package com.karelisio.mijote.domain
 
-/* Supermarket aisles and ingredient → aisle guessing, as v1 `src/config/aisles.ts`. */
+/* Supermarket aisles and ingredient → aisle guessing, as v1 (tag v1.2.0) `src/config/aisles.ts`. */
 
 /** Aisles used to group the shopping list, in walking order. */
 val AISLES = listOf("produce", "bakery", "meat", "fish", "dairy", "frozen", "pantry", "spices", "drinks", "household", "other")

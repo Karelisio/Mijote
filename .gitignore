@@ -22,11 +22,6 @@ build/
 *.jks
 keystore.properties
 
-# Web v1 (reference code, removed at the final milestone)
-node_modules
-dist
-coverage
-
 # Misc
 *.log
 .DS_Store

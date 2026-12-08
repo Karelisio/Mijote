@@ -9,7 +9,7 @@ import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonEncoder
 import kotlinx.serialization.json.JsonPrimitive
 
-/* Domain model, field for field the v1 `src/db/types.ts` (and the JSON of the v1 backup). */
+/* Domain model, field for field the v1 (tag v1.2.0) `src/db/types.ts` (and the JSON of the v1 backup). */
 
 val CATEGORIES = listOf("starter", "main", "side", "dessert", "breakfast", "snack", "drink", "sauce", "bread", "other")
 val DIFFICULTIES = listOf("easy", "medium", "hard")

@@ -21,7 +21,7 @@ interface ReminderAlarms {
 /** A meal removed from the planner, with its reminder, to put back on "Undo". */
 data class RemovedMeal(val meal: MealPlanEntity, val reminder: PrepReminderEntity?)
 
-/** Meal planner (v1 `src/db/repos/planner.ts`) and the v2 preparation reminders. */
+/** Meal planner (v1 (tag v1.2.0) `src/db/repos/planner.ts`) and the v2 preparation reminders. */
 class PlanRepository(private val database: MijoteDatabase, private val alarms: ReminderAlarms) {
     private val dao = database.dao()
 

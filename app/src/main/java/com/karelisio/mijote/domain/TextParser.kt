@@ -1,6 +1,6 @@
 package com.karelisio.mijote.domain
 
-/* Pasted plain text → ImportedRecipe, as v1 `src/import/textParser.ts`. */
+/* Pasted plain text → ImportedRecipe, as v1 (tag v1.2.0) `src/import/textParser.ts`. */
 
 private val URL_RE = jsRegex("""https?://\S+""")
 private val TRAILING_URL_PUNCT_RE = jsRegex("""[).,;:!?]+$""")

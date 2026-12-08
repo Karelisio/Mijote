@@ -7,7 +7,7 @@ import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
 
-/** Port of v1 `tests/app/deepLink.test.ts` (`takeLaunchPath` → [LaunchLink], one per process). */
+/** Port of v1 (tag v1.2.0) `tests/app/deepLink.test.ts` (`takeLaunchPath` → [LaunchLink], one per process). */
 class DeepLinkTest {
     @Test
     fun `handles a shortcut launch URL only once`() {

@@ -2,7 +2,7 @@ package com.karelisio.mijote.domain
 
 import java.util.concurrent.atomic.AtomicBoolean
 
-/* External links (app shortcuts, mijote://…) → in-app path, as v1 `src/app/deepLink.ts`. */
+/* External links (app shortcuts, mijote://…) → in-app path, as v1 (tag v1.2.0) `src/app/deepLink.ts`. */
 
 private val MIJOTE_LINK = jsRegex("""^mijote://(.*)$""")
 private val WEB_LINK = jsRegex("""^https?://[^/]+/(.*)$""")

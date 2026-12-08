@@ -1,6 +1,6 @@
 package com.karelisio.mijote.domain
 
-/* Stored recipe photos, the pure part of v1 `src/platform/images.ts`. */
+/* Stored recipe photos, the pure part of v1 (tag v1.2.0) `src/platform/images.ts`. */
 
 /** Photos are stored as `images/<id>.jpg` in the app files directory. */
 const val IMAGE_DIR = "images"

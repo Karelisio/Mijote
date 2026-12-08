@@ -32,7 +32,7 @@ import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 
 /*
- * The v1 backup archive (src/features/backup/backupData.ts), byte-compatible both ways:
+ * The v1 backup archive (tag v1.2.0: src/features/backup/backupData.ts), byte-compatible both ways:
  * data.json (the BackupData below), manifest.json, and the photos at their relative path.
  */
 

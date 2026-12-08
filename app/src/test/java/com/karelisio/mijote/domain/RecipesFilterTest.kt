@@ -5,7 +5,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Port of v1 `tests/features/recipesFilter.test.ts`. */
+/** Port of v1 (tag v1.2.0) `tests/features/recipesFilter.test.ts`. */
 class RecipesFilterTest {
     private fun r(
         id: String,

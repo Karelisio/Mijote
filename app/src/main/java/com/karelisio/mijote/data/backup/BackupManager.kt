@@ -13,7 +13,7 @@ import java.util.Locale
 /** A zip in `filesDir/backups/`, written by v2 or left there by v1. */
 data class LocalBackup(val file: File, val date: Long, val size: Long, val isSafetyCopy: Boolean)
 
-/** Local backups, export and restore, as v1 `src/features/backup/backup.ts`. */
+/** Local backups, export and restore, as v1 (tag v1.2.0) `src/features/backup/backup.ts`. */
 class BackupManager(
     private val context: Context,
     private val database: MijoteDatabase,

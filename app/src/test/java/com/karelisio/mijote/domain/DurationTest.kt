@@ -7,7 +7,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Port of v1 `tests/import/duration.test.ts`. */
+/** Port of v1 (tag v1.2.0) `tests/import/duration.test.ts`. */
 class DurationTest {
     // parseIsoDuration
 

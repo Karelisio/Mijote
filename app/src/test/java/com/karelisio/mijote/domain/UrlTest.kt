@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Port of v1 `tests/lib/url.test.ts` (safeHttpUrl, normalizeSourceUrl and the editor save). */
+/** Port of v1 (tag v1.2.0) `tests/lib/url.test.ts` (safeHttpUrl, normalizeSourceUrl and the editor save). */
 class UrlTest {
     // safeHttpUrl
 

@@ -1,6 +1,6 @@
 package com.karelisio.mijote.domain
 
-/* One raw ingredient line → structured ingredient, as v1 `src/import/ingredientParser.ts`. */
+/* One raw ingredient line → structured ingredient, as v1 (tag v1.2.0) `src/import/ingredientParser.ts`. */
 
 /** An ingredient without its id (parser output, editor data). */
 data class IngredientData(

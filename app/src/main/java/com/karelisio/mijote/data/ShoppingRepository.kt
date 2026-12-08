@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-/** The shopping list, as the v1 store `src/features/shopping/store.ts`, read from Room. */
+/** The shopping list, as the v1 (tag v1.2.0) store `src/features/shopping/store.ts`, read from Room. */
 class ShoppingRepository(private val database: MijoteDatabase, private val clock: () -> Long = System::currentTimeMillis) {
     private val dao = database.dao()
 

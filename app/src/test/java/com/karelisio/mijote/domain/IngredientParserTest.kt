@@ -7,7 +7,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.Parameterized
 
-/** Port of v1 `tests/import/ingredientParser.test.ts`. */
+/** Port of v1 (tag v1.2.0) `tests/import/ingredientParser.test.ts`. */
 class IngredientParserTest {
     /** "⁄", looks like "/" but is a distinct character. */
     private val fractionSlash = "⁄"

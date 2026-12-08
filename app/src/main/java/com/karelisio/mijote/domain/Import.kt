@@ -3,7 +3,7 @@ package com.karelisio.mijote.domain
 import java.nio.charset.Charset
 import kotlin.coroutines.cancellation.CancellationException
 
-/* Import entry points and the pure part of fetching, as v1 `src/import/index.ts` and `fetchPage.ts`. */
+/* Import entry points and the pure part of fetching, as v1 (tag v1.2.0) `src/import/index.ts` and `fetchPage.ts`. */
 
 /** Raw ingredient lines of one section ("" = default section). */
 data class ImportedSection(val name: String, val lines: List<String>)

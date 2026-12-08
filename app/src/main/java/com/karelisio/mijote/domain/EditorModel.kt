@@ -1,6 +1,6 @@
 package com.karelisio.mijote.domain
 
-/* Recipe editor state ↔ recipe, the pure part of v1 `src/features/recipes/editorModel.ts`. */
+/* Recipe editor state ↔ recipe, the pure part of v1 (tag v1.2.0) `src/features/recipes/editorModel.ts`. */
 
 /** An ingredient line as typed, with what the parser read from it. */
 data class EditIngredient(val id: String, val text: String, val data: IngredientData)

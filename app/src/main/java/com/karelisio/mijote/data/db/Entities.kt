@@ -11,7 +11,7 @@ import androidx.room3.PrimaryKey
 import androidx.room3.RoomWarnings
 
 /*
- * The v1 schema (src/db/migrations.ts, user_version 3) column for column: same tables, names, types,
+ * The v1 schema (tag v1.2.0: src/db/migrations.ts, user_version 3) column for column: same tables, names, types,
  * nullability, defaults, foreign keys (ON DELETE CASCADE) and indexes. Booleans stay INTEGER 0/1.
  * v1 foreign keys without an index stay without one (hence the suppressed Room warnings).
  */

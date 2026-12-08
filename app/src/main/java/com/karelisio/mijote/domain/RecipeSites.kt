@@ -2,7 +2,7 @@ package com.karelisio.mijote.domain
 
 import java.net.URL
 
-/** A recipe website offered in the in-app browser, as v1 `src/config/recipeSites.ts`. */
+/** A recipe website offered in the in-app browser, as v1 (tag v1.2.0) `src/config/recipeSites.ts`. */
 data class RecipeSite(
     val id: String,
     val name: String,

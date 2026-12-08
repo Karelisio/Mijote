@@ -8,7 +8,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.doubleOrNull
 import org.jsoup.nodes.Document
 
-/* schema.org Recipe in JSON-LD, as v1 `src/import/html/jsonld.ts`. */
+/* schema.org Recipe in JSON-LD, as v1 (tag v1.2.0) `src/import/html/jsonld.ts`. */
 
 private val JsonElement?.number: Double?
     get() = (this as? JsonPrimitive)?.takeIf { !it.isString }?.doubleOrNull

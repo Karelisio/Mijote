@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Port of v1 `tests/config/recipeSites.test.ts`. */
+/** Port of v1 (tag v1.2.0) `tests/config/recipeSites.test.ts`. */
 class RecipeSitesTest {
     @Test
     fun `opens Marmiton by default with an encoded search`() {

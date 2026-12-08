@@ -3,7 +3,7 @@ package com.karelisio.mijote.domain
 import java.math.BigDecimal
 import java.math.RoundingMode
 
-/* Quantities and recipes as text, as v1 `src/features/recipes/format.ts`. */
+/* Quantities and recipes as text, as v1 (tag v1.2.0) `src/features/recipes/format.ts`. */
 
 /** "1,4 Mo" / "1.4 MB" (JS `toFixed(1)`: half-up on the exact binary value). */
 fun formatMegabytes(bytes: Long, lang: String): String {

@@ -1,6 +1,6 @@
 package com.karelisio.mijote.domain
 
-/* In-app update policy (v1 `src/features/update/update.ts`), with v2's 6-hour launch cadence. */
+/* In-app update policy (v1 (tag v1.2.0) `src/features/update/update.ts`), with v2's 6-hour launch cadence. */
 
 /** At most one automatic check every 6 hours (a check on demand is always allowed). */
 const val AUTO_CHECK_INTERVAL_MS = 6 * 3600 * 1000L

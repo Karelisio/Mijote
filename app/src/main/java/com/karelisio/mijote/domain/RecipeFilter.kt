@@ -2,7 +2,7 @@ package com.karelisio.mijote.domain
 
 import java.text.Collator
 
-/* Recipe list filters, as v1 `src/features/recipes/filter.ts`. */
+/* Recipe list filters, as v1 (tag v1.2.0) `src/features/recipes/filter.ts`. */
 
 data class RecipeFilters(
     val categories: List<String> = emptyList(),

@@ -5,7 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Port of v1 `tests/features/shoppingMerge.test.ts`. */
+/** Port of v1 (tag v1.2.0) `tests/features/shoppingMerge.test.ts`. */
 class ShoppingMergeTest {
     private fun d(name: String, quantity: Double?, unit: String, recipeTitle: String? = null) =
         ShoppingDraft(name, quantity, unit, recipeTitle = recipeTitle)

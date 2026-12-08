@@ -1,6 +1,6 @@
 package com.karelisio.mijote.domain
 
-/* Shopping list merging with unit conversion, as v1 `src/features/shopping/merge.ts` (and the pure part of `store.ts`). */
+/* Shopping list merging with unit conversion, as v1 (tag v1.2.0) `src/features/shopping/merge.ts` (and the pure part of `store.ts`). */
 
 data class ShoppingDraft(
     val name: String,

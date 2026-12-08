@@ -8,7 +8,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.longOrNull
 import java.net.URL
 
-/* GitHub-release based updates, as v1 `src/features/update/releases.ts`. */
+/* GitHub-release based updates, as v1 (tag v1.2.0) `src/features/update/releases.ts`. */
 
 const val RELEASES_API = "https://api.github.com/repos/Karelisio/Mijote/releases/latest"
 

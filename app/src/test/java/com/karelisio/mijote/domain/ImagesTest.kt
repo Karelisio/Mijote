@@ -3,7 +3,7 @@ package com.karelisio.mijote.domain
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Port of tests/platform/images.test.ts. */
+/** Port of v1 (tag v1.2.0) tests/platform/images.test.ts. */
 class ImagesTest {
     private val now = 1_790_000_000_000L
     private val hour = 3600 * 1000L

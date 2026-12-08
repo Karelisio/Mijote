@@ -3,7 +3,7 @@ package com.karelisio.mijote.domain
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 
-/* Site selectors (Marmiton, 750g, CuisineAZ) and a generic heading/list walk, as v1 `src/import/html/heuristics.ts`. */
+/* Site selectors (Marmiton, 750g, CuisineAZ) and a generic heading/list walk, as v1 (tag v1.2.0) `src/import/html/heuristics.ts`. */
 
 private fun textsOf(els: List<Element>): List<String> = els.map { cleanText(it.textContent()) }.filter { it.isNotEmpty() }
 

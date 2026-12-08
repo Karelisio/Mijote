@@ -3,7 +3,7 @@ package com.karelisio.mijote.domain
 import kotlinx.serialization.json.JsonPrimitive
 import kotlin.io.encoding.Base64
 
-/* Sending items to Mago, as v1 `src/config/magoCategories.ts` and `src/features/mago/payload.ts`. */
+/* Sending items to Mago, as v1 (tag v1.2.0) `src/config/magoCategories.ts` and `src/features/mago/payload.ts`. */
 
 /**
  * Mijote aisle → Mago item category. Mago's default set is "Produits frais", "Laiterie",

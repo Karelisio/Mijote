@@ -16,7 +16,7 @@ import com.karelisio.mijote.domain.normalizeText
 /** Raw FTS hit: `matchinfo(recipes_fts, 'pcnalx')` is ranked in Kotlin (FTS4 has no bm25). */
 class FtsMatch(val recipeId: String, val info: ByteArray)
 
-/** Queries of the v1 repositories (src/db/repos, src/db/meta.ts). */
+/** Queries of the v1 repositories (tag v1.2.0: src/db/repos, src/db/meta.ts). */
 @Dao
 abstract class MijoteDao {
     // --- app_meta

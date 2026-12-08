@@ -2,7 +2,7 @@ package com.karelisio.mijote.domain
 
 import kotlin.math.ceil
 
-/* Cooking durations in a step → one-tap timers, as v1 `src/features/recipes/timerDetect.ts`. */
+/* Cooking durations in a step → one-tap timers, as v1 (tag v1.2.0) `src/features/recipes/timerDetect.ts`. */
 
 data class DetectedTimer(
     /** Character range in the original text. */

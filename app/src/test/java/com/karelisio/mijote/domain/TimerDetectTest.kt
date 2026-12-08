@@ -3,7 +3,7 @@ package com.karelisio.mijote.domain
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Port of v1 `tests/features/timerDetect.test.ts`. */
+/** Port of v1 (tag v1.2.0) `tests/features/timerDetect.test.ts`. */
 class TimerDetectTest {
     private fun secs(t: String) = detectTimers(t).map { it.seconds }
 

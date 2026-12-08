@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.util.TimeZone
 
-/** v1 `src/lib/dates.ts` had no test; these cover the calendar arithmetic that replaces `Date`. */
+/** v1 (tag v1.2.0) `src/lib/dates.ts` had no test; these cover the calendar arithmetic that replaces `Date`. */
 class DatesTest {
     @Test
     fun `computes local days and weeks starting on Monday`() {

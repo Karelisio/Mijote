@@ -26,9 +26,9 @@ import kotlinx.coroutines.cancel
 import org.junit.After
 import java.io.File
 
-/** The v1 schema (src/db/migrations.ts). */
+/** The v1 schema (tag v1.2.0: src/db/migrations.ts). */
 object V1Schema {
-    /** src/db/migrations.ts version 1 ("init"), statements copied as they are. */
+    /** v1 (tag v1.2.0) src/db/migrations.ts version 1 ("init"), statements copied as they are. */
     val V1 = listOf(
         """CREATE TABLE app_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)""",
         """CREATE TABLE recipes (

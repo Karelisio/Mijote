@@ -15,7 +15,7 @@ private fun fixture(name: String): String = HtmlImportTest::class.java.getResour
 
 private fun s(name: String, vararg lines: String) = ImportedSection(name, lines.toList())
 
-/** Port of v1 `tests/import/html.test.ts` (one class per v1 `describe`). */
+/** Port of v1 (tag v1.2.0) `tests/import/html.test.ts` (one class per v1 `describe`). */
 class HtmlImportTest {
     // parseRecipeHtml — marmiton.html (JSON-LD)
     private val marmitonUrl = "https://www.marmiton.org/recettes/recette_tarte-tatin_12345.aspx"

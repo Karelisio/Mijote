@@ -24,7 +24,7 @@ enum class LanguagePref(val key: String) { System("system"), Fr("fr"), En("en") 
 
 enum class RecipeView(val key: String) { Grid("grid"), List("list") }
 
-/** User settings; same defaults as v1 `src/store/settings.ts` (plus `hapticsEnabled`, new in v2). */
+/** User settings; same defaults as v1 (tag v1.2.0) `src/store/settings.ts` (plus `hapticsEnabled`, new in v2). */
 data class Settings(
     val theme: ThemeMode = ThemeMode.System,
     val dynamicColor: Boolean = true,
@@ -38,7 +38,7 @@ data class Settings(
     companion object {
         const val DEFAULT_SEED = "#9A4A1C"
 
-        /** Settings' color swatches: v2's brand color, then v1's (`src/theme/palette.ts`). */
+        /** Settings' color swatches: v2's brand color, then v1's (tag v1.2.0, `src/theme/palette.ts`). */
         val SEED_PRESETS = listOf(DEFAULT_SEED, "#B5562A", "#8E4E9E", "#3F6F3A", "#2F6690", "#A23B55", "#7A6A1E")
         private val HEX_COLOR = Regex("^#[0-9a-fA-F]{6}$")
 

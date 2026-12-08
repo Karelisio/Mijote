@@ -4,7 +4,7 @@ import java.util.Locale
 import java.util.TimeZone
 
 /*
- * Local calendar days for meal planning, as v1 `src/lib/dates.ts`. A day is its ISO date
+ * Local calendar days for meal planning, as v1 (tag v1.2.0) `src/lib/dates.ts`. A day is its ISO date
  * "YYYY-MM-DD" (v1 used local `Date` objects); plain arithmetic, as java.time needs API 26.
  */
 

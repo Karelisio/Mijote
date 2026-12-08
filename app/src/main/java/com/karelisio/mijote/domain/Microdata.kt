@@ -3,7 +3,7 @@ package com.karelisio.mijote.domain
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 
-/* schema.org Recipe in microdata (`itemscope`/`itemtype`/`itemprop`), as v1 `src/import/html/microdata.ts`. */
+/* schema.org Recipe in microdata (`itemscope`/`itemtype`/`itemprop`), as v1 (tag v1.2.0) `src/import/html/microdata.ts`. */
 
 /** True when `el`'s nearest ancestor itemscope (below `root`) is `root` itself, not a nested scope. */
 private fun belongsToScope(el: Element, root: Element): Boolean {

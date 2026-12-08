@@ -1,6 +1,6 @@
 package com.karelisio.mijote.domain
 
-/* Free-text category → canonical category, as v1 `src/import/category.ts`. */
+/* Free-text category → canonical category, as v1 (tag v1.2.0) `src/import/category.ts`. */
 
 /** FR/EN keyword → canonical category, checked as substrings of the normalized input text. */
 private val CATEGORY_KEYWORDS: List<Pair<List<String>, String>> = listOf(

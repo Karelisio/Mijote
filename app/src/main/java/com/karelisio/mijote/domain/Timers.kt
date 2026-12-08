@@ -3,7 +3,7 @@ package com.karelisio.mijote.domain
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/* Kitchen timers, as v1 `src/features/cooking/timers.ts`: a pure model over an injected clock. */
+/* Kitchen timers, as v1 (tag v1.2.0) `src/features/cooking/timers.ts`: a pure model over an injected clock. */
 
 /**
  * A timer. Times are wall-clock milliseconds (`System.currentTimeMillis`): they survive the death

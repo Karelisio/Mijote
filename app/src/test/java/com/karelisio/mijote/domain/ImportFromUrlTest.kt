@@ -7,7 +7,7 @@ import org.junit.Test
 import java.io.IOException
 
 /**
- * Port of the pure part of v1 `tests/import/fetchPage.test.ts` ("importFromUrl on the device").
+ * Port of the pure part of v1 (tag v1.2.0) `tests/import/fetchPage.test.ts` ("importFromUrl on the device").
  * The three "fetchText on the device" cases (time limits, JSON reply, timeout/abort) test the
  * HTTP client: they move to the OkHttp fetcher (milestone 5).
  */

@@ -19,7 +19,7 @@ import org.junit.Before
 import org.junit.Test
 import java.util.concurrent.TimeUnit
 
-/** Port of v1 `tests/import/fetchPage.test.ts` "fetchText on the device", over a local HTTP server. */
+/** Port of v1 (tag v1.2.0) `tests/import/fetchPage.test.ts` "fetchText on the device", over a local HTTP server. */
 class OkHttpPageFetcherTest {
     private val server = MockWebServer()
     private val fetcher = OkHttpPageFetcher()

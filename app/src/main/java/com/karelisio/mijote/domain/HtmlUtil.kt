@@ -12,7 +12,7 @@ import org.jsoup.parser.Parser
 import org.jsoup.select.NodeTraversor
 import java.net.URL
 
-/* Shared helpers of the HTML extractors, as v1 `src/import/html/util.ts`, plus DOM equivalents for Jsoup. */
+/* Shared helpers of the HTML extractors, as v1 (tag v1.2.0) `src/import/html/util.ts`, plus DOM equivalents for Jsoup. */
 
 private val TAG_RE = jsRegex("""<[^>]+>""")
 private val SPACES_RE = jsRegex("""\s+""")

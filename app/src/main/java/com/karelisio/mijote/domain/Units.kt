@@ -1,6 +1,6 @@
 package com.karelisio.mijote.domain
 
-/* Canonical units, as v1 `src/config/units.ts`. `unit` fields store the key when recognised, else free text. */
+/* Canonical units, as v1 (tag v1.2.0) `src/config/units.ts`. `unit` fields store the key when recognised, else free text. */
 
 enum class UnitKind { MASS, VOLUME, COUNT }
 

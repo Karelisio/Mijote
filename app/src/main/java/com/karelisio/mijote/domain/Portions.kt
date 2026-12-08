@@ -3,7 +3,7 @@ package com.karelisio.mijote.domain
 import kotlin.math.abs
 import kotlin.math.floor
 
-/* Scaling quantities to a number of servings, as v1 `src/features/recipes/portions.ts`. */
+/* Scaling quantities to a number of servings, as v1 (tag v1.2.0) `src/features/recipes/portions.ts`. */
 
 private val FRACTIONS = listOf(0.125 to "⅛", 0.25 to "¼", 1.0 / 3 to "⅓", 0.5 to "½", 2.0 / 3 to "⅔", 0.75 to "¾")
 

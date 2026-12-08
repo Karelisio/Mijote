@@ -1,6 +1,6 @@
 package com.karelisio.mijote.domain
 
-/* Sample recipes added on first launch: a faithful port of v1 `src/db/seed.ts`. */
+/* Sample recipes added on first launch: a faithful port of v1 (tag v1.2.0) `src/db/seed.ts`. */
 
 private class I(val quantity: Double?, val unit: String, val name: String, val note: String = "")
 

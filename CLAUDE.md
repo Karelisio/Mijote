@@ -1,7 +1,8 @@
 # Mijote — consignes Claude Code
 
 Carnet de recettes Android hors ligne, sans compte. v2 Kotlin + Compose, mise à jour par-dessus la v1
-Capacitor (même `com.karelisio.mijote`, même keystore) ; `src/`, `tests/` = référence v1, retirée à la fin.
+Capacitor (même `com.karelisio.mijote`, même keystore). Code v1 hors de l'arbre : référence = tag
+`v1.2.0` (`git show v1.2.0:src/…`) et fixtures `app/src/test/resources/` (base et zip v1, pages HTML).
 
 ## Commandes
 - `./gradlew assembleRelease lint testDebugUnitTest` (un test : `--tests '*MigrationTest*'`)
@@ -10,7 +11,7 @@ Capacitor (même `com.karelisio.mijote`, même keystore) ; `src/`, `tests/` = r�
 ## Standards
 - Kotlin, Compose Material 3 Expressive, dépendances uniquement via `gradle/libs.versions.toml`.
 - Code minimal : faire ce qui est demandé, l'option la plus simple ; ambiguïtés notées dans README.
-- Logique métier pure dans `domain/` (sans Android), testée en JVM ; tests portés depuis `tests/`.
+- Logique métier pure dans `domain/` (sans Android), testée en JVM ; tests portés de la v1 (tag `v1.2.0`).
 - Textes UI dans `res/values{,-en}/strings.xml` (FR par défaut), jamais en dur.
 - Rien de sensible commité ; une seule variante, APK release signé en CI (env), ni Play Store ni AAB.
 - Commits en anglais, style conventionnel (`feat(scope): …`).
@@ -36,16 +37,15 @@ Capacitor (même `com.karelisio.mijote`, même keystore) ; `src/`, `tests/` = r�
 - `platform/` : services (minuteurs), receivers (alarmes, boot), widget Glance, tuile, MAJ in-app.
 
 ## Contrat de migration v1 → v2 (ne jamais perdre de données)
-- Source : `getDatabasePath("mijoteSQLite.db")` (user_version 1–3, schéma `src/db/migrations.ts`,
-  `recipes_fts` FTS5 ignorée), photos `filesDir/images/*.jpg` (chemins relatifs dans `recipes.photo`,
-  laissés en place), SharedPreferences `CapacitorStorage` clé `mijote.settings` (JSON zustand
-  `{state:{…},version}`) → DataStore, sauvegardes `filesDir/backups/*.zip` conservées.
-- Ouverture de la source en lecture seule ; copie de toutes les tables dans Room en UNE transaction
-  (ids, positions, timestamps, quantity/quantity_max, recipe_titles JSON), comptage par table avant
-  commit ; `INSERT OR REPLACE` → idempotent.
+- Source : `getDatabasePath("mijoteSQLite.db")` (user_version 1–3, schéma `git show v1.2.0:src/db/
+  migrations.ts` ≡ `app/schemas/`, FTS5 ignorée), photos `filesDir/images/*.jpg` (chemins relatifs dans
+  `recipes.photo`, laissés en place), SharedPreferences `CapacitorStorage` clé `mijote.settings` (JSON
+  zustand `{state:{…},version}`) → DataStore, sauvegardes `filesDir/backups/*.zip` conservées.
+- Lecture seule ; toutes les tables copiées dans Room en UNE transaction (ids, positions, timestamps,
+  quantity/quantity_max, recipe_titles JSON), comptage par table avant commit ; `INSERT OR REPLACE` → idempotent.
 - Après commit : ancien fichier → `mijoteSQLite.db.bak` (jamais supprimé), drapeau DataStore en dernier.
 - Échec : écran « Réessayer » / « Exporter mes données » (zip v1 depuis l'ancienne base), rien effacé.
-- Pas de base v1 → données d'exemple. Zip `BACKUP_FORMAT = 1` (JSON + photos), compatible v1.
+  Pas de base v1 → données d'exemple. Zip `BACKUP_FORMAT = 1` (JSON + photos), compatible v1.
 - Mago : `mago://import?data=<base64url JSON>`, payload inchangé (README) : `{version:1, source:"Mijote",
 listName?, items:[{name, quantity, unit, category, note, recipeTitle}]}` ; repli partage texte.
 

@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Port of v1 `tests/features/portions.test.ts`. */
+/** Port of v1 (tag v1.2.0) `tests/features/portions.test.ts`. */
 class PortionsTest {
     private fun ing(quantity: Double, unit: String, quantityMax: Double? = null, name: String = "x") =
         IngredientData(quantity, quantityMax, unit, name, "")

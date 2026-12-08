@@ -3,7 +3,7 @@ package com.karelisio.mijote.domain
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Port of the pure part of v1 `tests/features/shoppingStore.test.ts` (saving is the repository's job). */
+/** Port of the pure part of v1 (tag v1.2.0) `tests/features/shoppingStore.test.ts` (saving is the repository's job). */
 class ShoppingStoreTest {
     @Test
     fun `counts added lines and saves merged recipe titles`() {

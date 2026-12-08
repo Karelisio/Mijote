@@ -2,7 +2,7 @@ package com.karelisio.mijote.domain
 
 import org.jsoup.Jsoup
 
-/* HTML page → ImportedRecipe, as v1 `src/import/html/index.ts`. */
+/* HTML page → ImportedRecipe, as v1 (tag v1.2.0) `src/import/html/index.ts`. */
 
 /** Fills blanks in `primary` from `fallback`; `primary`'s own non-empty values always win. */
 fun mergeImported(primary: ImportedRecipe, fallback: ImportedRecipe) = ImportedRecipe(

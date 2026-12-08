@@ -4,7 +4,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.doubleOrNull
 
-/* Parsers for recipe durations returning whole minutes or null, as v1 `src/import/duration.ts`. */
+/* Parsers for recipe durations returning whole minutes or null, as v1 (tag v1.2.0) `src/import/duration.ts`. */
 
 private const val ISO_NUM = """(\d+(?:[.,]\d+)?)"""
 private val ISO_RE = jsRegex(

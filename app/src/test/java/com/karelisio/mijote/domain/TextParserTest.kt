@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Port of v1 `tests/import/textParser.test.ts`. */
+/** Port of v1 (tag v1.2.0) `tests/import/textParser.test.ts`. */
 class TextParserTest {
     private fun s(name: String, vararg lines: String) = ImportedSection(name, lines.toList())
 

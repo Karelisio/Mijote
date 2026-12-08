@@ -11,7 +11,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** Ported from v1 tests/db/recipes.test.ts, plus the schema guarantees (cascades, unique tags). */
+/** Ported from v1 (tag v1.2.0) tests/db/recipes.test.ts, plus the schema guarantees (cascades, unique tags). */
 @RunWith(RobolectricTestRunner::class)
 class MijoteDaoTest : DataTest() {
     private val dao get() = database.dao()

@@ -6,7 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Port of v1 `tests/features/magoPayload.test.ts`, plus the exact v1 JSON. */
+/** Port of v1 (tag v1.2.0) `tests/features/magoPayload.test.ts`, plus the exact v1 JSON. */
 class MagoPayloadTest {
     // base64url
 

@@ -2,7 +2,7 @@ package com.karelisio.mijote.domain
 
 import java.text.Collator
 
-/* "What can I cook?", as v1 `src/features/recipes/cookWith.ts`. */
+/* "What can I cook?", as v1 (tag v1.2.0) `src/features/recipes/cookWith.ts`. */
 
 /** Always-available basics that should not count as "missing". */
 private val STAPLES = listOf("sel", "poivre", "eau", "huile", "huile d olive", "sucre", "salt", "pepper", "water", "oil", "olive oil", "sugar")
