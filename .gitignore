@@ -1,9 +1,32 @@
-node_modules
-dist
-coverage
-*.log
-.DS_Store
+# Android / Gradle
+.gradle/
+build/
+/local.properties
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+/out/
+.kotlin/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Signing (never commit)
 *.keystore
 *.jks
 keystore.properties
-android/app/release
+
+# Web v1 (reference code, removed at the final milestone)
+node_modules
+dist
+coverage
+
+# Misc
+*.log
+.DS_Store

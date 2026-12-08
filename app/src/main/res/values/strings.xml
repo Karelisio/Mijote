@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Mijote</string>
+    <string name="nav_recipes">Recettes</string>
+    <string name="nav_planning">Planning</string>
+    <string name="nav_shopping">Courses</string>
+    <string name="nav_settings">Réglages</string>
+    <string name="placeholder_coming_soon">Bientôt disponible</string>
+</resources>

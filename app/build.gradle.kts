@@ -1,0 +1,93 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+/**
+ * VERSION holds X.Y.Z or X.Y.Z-rc.N. versionCode = X*10000 + Y*100 + Z, and for a release
+ * candidate X*10000 + Y*100 + Z - 100 + N (so 2.0.0-rc.1 = 19901 < 2.0.0 = 20000).
+ */
+fun versionCodeOf(version: String): Int {
+    val match = Regex("""(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?""").matchEntire(version)
+        ?: throw GradleException("VERSION mal formé : « $version » (attendu X.Y.Z ou X.Y.Z-rc.N)")
+    val (x, y, z, rc) = match.destructured
+    if (y.toInt() > 99 || z.toInt() > 99 || (rc.isNotEmpty() && rc.toInt() !in 1..99)) {
+        throw GradleException("VERSION hors bornes : « $version » (Y, Z ≤ 99 ; 1 ≤ N ≤ 99)")
+    }
+    val base = x.toInt() * 10000 + y.toInt() * 100 + z.toInt()
+    return if (rc.isEmpty()) base else base - 100 + rc.toInt()
+}
+
+val appVersionName = rootProject.file("VERSION").readText().trim()
+val appVersionCode = versionCodeOf(appVersionName)
+
+// Release signing only when CI provides a keystore; otherwise assembleRelease is unsigned.
+val keystorePath: String? = System.getenv("ANDROID_KEYSTORE_PATH")
+val hasReleaseSigning = keystorePath != null && file(keystorePath).isFile
+
+kotlin {
+    jvmToolchain(21)
+}
+
+android {
+    namespace = "com.karelisio.mijote"
+    // Compose 1.13 / Material 3 1.5 require compileSdk 37.1+; AGP downloads the platform if missing.
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
+
+    defaultConfig {
+        applicationId = "com.karelisio.mijote"
+        minSdk = 24
+        targetSdk = 37
+        versionCode = appVersionCode
+        versionName = appVersionName
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(keystorePath!!)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            if (hasReleaseSigning) signingConfig = signingConfigs.getByName("release")
+        }
+    }
+
+    buildFeatures {
+        compose = true
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
+    lint {
+        abortOnError = true
+    }
+}
+
+dependencies {
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.materialkolor)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+}
