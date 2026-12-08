@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/AppContainer.kt": {
-    "mtime": 1796730958.1095467,
-    "seen": 1796731395.0851095,
-    "ast_hash": "f1d4b30c37bbab59360f14083a3c37bf",
+    "mtime": 1796732150.1778538,
+    "seen": 1796732910.7246258,
+    "ast_hash": "bf8476d856c0a0508d085bbb3bba3189",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/MainActivity.kt": {
@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/MijoteApp.kt": {
-    "mtime": 1796716816.1115317,
-    "seen": 1796717660.5562012,
-    "ast_hash": "575d131d89fb473297ae2ca25ea78de9",
+    "mtime": 1796732137.510574,
+    "seen": 1796732910.7246299,
+    "ast_hash": "84fbce94b382ecdd46b566b411819546",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/MijoteNavHost.kt": {
-    "mtime": 1796730738.111046,
-    "seen": 1796731395.0852077,
-    "ast_hash": "9d68aa9a26addc658a30aeb67d1ce9a1",
+    "mtime": 1796732428.5958133,
+    "seen": 1796732910.7247071,
+    "ast_hash": "4def4e3655cda89824de017f227f2097",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/theme/Theme.kt": {
@@ -1008,9 +1008,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796731434.3901002,
-    "seen": 1796731487.4410164,
-    "ast_hash": "1b94e11d0520cc49db27f71390239ea8",
+    "mtime": 1796732691.8150878,
+    "seen": 1796732910.7249513,
+    "ast_hash": "7d0eb4b3ce12e56640c8a468f7e8c658",
     "semantic_hash": ""
   },
   "index.html": {
@@ -1650,15 +1650,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipeDetailScreen.kt": {
-    "mtime": 1796729779.3931336,
-    "seen": 1796730014.7637007,
-    "ast_hash": "82e4548951041616a1b931c7af44d21f",
+    "mtime": 1796732400.4311514,
+    "seen": 1796732910.724723,
+    "ast_hash": "329af24a5688128375895beb7d69d55f",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipeDetailViewModel.kt": {
-    "mtime": 1796722533.4683015,
-    "seen": 1796730014.7637014,
-    "ast_hash": "47dc6447b5fd4764e813cec1fa9d227b",
+    "mtime": 1796732400.430751,
+    "seen": 1796732910.7247243,
+    "ast_hash": "ec048fd363f6401e85dfd7b8b99b90cb",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipeEditorScreen.kt": {
@@ -1797,6 +1797,120 @@
     "mtime": 1796730894.6369834,
     "seen": 1796731395.085397,
     "ast_hash": "247e67bda7c08caaf29077e9397e0cab",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/TimerStore.kt": {
+    "mtime": 1796731858.3256001,
+    "seen": 1796732910.7246377,
+    "ast_hash": "3f7410538dd2ea24d48911c1ca59502b",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/domain/Timers.kt": {
+    "mtime": 1796731844.5215993,
+    "seen": 1796732910.7246935,
+    "ast_hash": "151083b91c4c4dc16ee49a96fc137292",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/domain/VoiceCommands.kt": {
+    "mtime": 1796731853.0656,
+    "seen": 1796732910.7246964,
+    "ast_hash": "f643805cbb61338f32b7ca0b20bdcb87",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/AlarmActivity.kt": {
+    "mtime": 1796732128.6416163,
+    "seen": 1796732910.7246974,
+    "ast_hash": "30876d69b93eee77defff6bf50ad266e",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/AlarmRinger.kt": {
+    "mtime": 1796732770.3733015,
+    "seen": 1796732910.7246983,
+    "ast_hash": "336ae34205e9d7693c120b556c3a6269",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/TimerAlarms.kt": {
+    "mtime": 1796732007.913609,
+    "seen": 1796732910.724701,
+    "ast_hash": "83684e294244e227ee488e45dfba3211",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/TimerController.kt": {
+    "mtime": 1796732150.178541,
+    "seen": 1796732910.724702,
+    "ast_hash": "85bd0903903286c555995ec2169764ce",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/TimerNotifications.kt": {
+    "mtime": 1796732760.9344642,
+    "seen": 1796732910.7247028,
+    "ast_hash": "aeff7d03a51ad9b001e659e8ebc2e039",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/TimerReceiver.kt": {
+    "mtime": 1796732093.4250438,
+    "seen": 1796732910.7247038,
+    "ast_hash": "5ec5d2f9c7fb4d8d05628086b6bbd1d8",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/TimerService.kt": {
+    "mtime": 1796732760.932693,
+    "seen": 1796732910.7247045,
+    "ast_hash": "af5daa3e8e3f0622a7526d7612968ac0",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/platform/VoiceControl.kt": {
+    "mtime": 1796732844.881222,
+    "seen": 1796732910.7247052,
+    "ast_hash": "fe45c9f7f81c95c8ebe47bfcc7474cf9",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/cooking/CookingScreen.kt": {
+    "mtime": 1796732760.9353938,
+    "seen": 1796732910.7247121,
+    "ast_hash": "1531eba7d097d6ff6afc56ae0af93b49",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/cooking/CookingViewModel.kt": {
+    "mtime": 1796732183.2456195,
+    "seen": 1796732910.7247133,
+    "ast_hash": "f0ca72ffc44bbd36522df9f5d77a794e",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/cooking/TimerRing.kt": {
+    "mtime": 1796732113.1102085,
+    "seen": 1796732910.7247148,
+    "ast_hash": "3bcacbc89262d63b9e44f72d0b096d47",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/cooking/Timers.kt": {
+    "mtime": 1796732760.9350348,
+    "seen": 1796732910.7247157,
+    "ast_hash": "32c0a27b6637bbebd7d498be2633d8e0",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/domain/TimersTest.kt": {
+    "mtime": 1796732515.9540792,
+    "seen": 1796732910.7247705,
+    "ast_hash": "ab408681e0bd9edfc2813fcfc1e2e2b3",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/domain/VoiceCommandsTest.kt": {
+    "mtime": 1796732515.956054,
+    "seen": 1796732910.724773,
+    "ast_hash": "59242a64a59c869ffce1ca808ac6e543",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/platform/TimerServiceTest.kt": {
+    "mtime": 1796732844.8818536,
+    "seen": 1796732910.724774,
+    "ast_hash": "2b250bb05dafea0f51fc085924a67251",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/ui/cooking/CookingViewModelTest.kt": {
+    "mtime": 1796732579.9659312,
+    "seen": 1796732910.7247748,
+    "ast_hash": "54426791fb4c1dc38c373ff9c7fe6915",
     "semantic_hash": ""
   },
   "package-lock.json": {

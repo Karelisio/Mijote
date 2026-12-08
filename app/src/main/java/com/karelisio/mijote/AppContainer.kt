@@ -7,6 +7,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import com.karelisio.mijote.data.ImageStore
 import com.karelisio.mijote.data.OkHttpPageFetcher
 import com.karelisio.mijote.data.RecipeRepository
+import com.karelisio.mijote.data.TimerStore
 import com.karelisio.mijote.data.backup.BackupManager
 import com.karelisio.mijote.data.db.MijoteDatabase
 import com.karelisio.mijote.data.db.Seeder
@@ -17,6 +18,7 @@ import com.karelisio.mijote.domain.PendingImport
 import com.karelisio.mijote.domain.resolveLang
 import com.karelisio.mijote.platform.MlKitTextRecognizer
 import com.karelisio.mijote.platform.TextRecognizer
+import com.karelisio.mijote.platform.TimerController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -25,6 +27,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.OutputStream
 import java.util.Locale
 
@@ -47,6 +50,15 @@ class AppContainer(private val context: Context) {
     val images: ImageStore by lazy { ImageStore(context) }
     val recipes: RecipeRepository by lazy { RecipeRepository(database, images) }
     val fetcher: OkHttpPageFetcher by lazy { OkHttpPageFetcher() }
+    /** Kitchen timers, saved in `filesDir/timers.json`; their alarms and service ([TimerController]). */
+    val timers: TimerController by lazy {
+        TimerController(
+            context,
+            TimerStore(File(context.filesDir, "timers.json")),
+            { settings.current().hapticsEnabled },
+            CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+        )
+    }
     /** Replaced by a fake in tests (no ML Kit model on the JVM). */
     var textRecognizer: TextRecognizer = MlKitTextRecognizer(images)
 

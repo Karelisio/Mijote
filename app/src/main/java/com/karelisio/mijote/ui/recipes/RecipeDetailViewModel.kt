@@ -6,6 +6,7 @@ import com.karelisio.mijote.data.DeletedRecipe
 import com.karelisio.mijote.data.RecipeRepository
 import com.karelisio.mijote.domain.Collection
 import com.karelisio.mijote.domain.Recipe
+import com.karelisio.mijote.platform.TimerController
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -24,7 +25,11 @@ data class RecipeDetailUiState(
     val collectionIds: List<String> = emptyList(),
 )
 
-class RecipeDetailViewModel(private val repo: RecipeRepository, private val id: String) : ViewModel() {
+class RecipeDetailViewModel(
+    private val repo: RecipeRepository,
+    private val timers: TimerController,
+    private val id: String,
+) : ViewModel() {
     /** Set from the recipe once, not at every reload (favorite, rating, cooked…), as v1. */
     private val servings = MutableStateFlow<Int?>(null)
 
@@ -37,6 +42,12 @@ class RecipeDetailViewModel(private val repo: RecipeRepository, private val id: 
 
     fun setServings(n: Int) {
         servings.value = n.coerceIn(1, 99)
+    }
+
+    /** A timer chip of a step (v1 `startStepTimer`). */
+    fun startTimer(seconds: Int, label: String) {
+        val r = state.value.recipe ?: return
+        timers.start(label, r.id, r.title, seconds)
     }
 
     fun toggleFavorite() {

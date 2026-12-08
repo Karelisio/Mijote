@@ -61,6 +61,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -97,6 +98,7 @@ import com.karelisio.mijote.ui.common.difficultyLabel
 import com.karelisio.mijote.ui.common.photoKey
 import com.karelisio.mijote.ui.common.titleKey
 import com.karelisio.mijote.ui.common.undoDelete
+import com.karelisio.mijote.ui.cooking.rememberNotificationPermissionRequest
 import java.net.URI
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -108,7 +110,6 @@ fun RecipeDetailScreen(
     onEdit: () -> Unit,
     onCook: (servings: Int) -> Unit,
     onOpenRecipe: (String) -> Unit,
-    onTimer: (seconds: Int, label: String) -> Unit = { _, _ -> },
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val snackbar = LocalAppSnackbar.current
@@ -127,6 +128,13 @@ fun RecipeDetailScreen(
     var collectionsOpen by rememberSaveable { mutableStateOf(false) }
     val recipe = state.recipe
     val markedCooked = stringResource(R.string.recipe_marked_cooked)
+    val resources = LocalResources.current
+    val askNotifications = rememberNotificationPermissionRequest()
+    val onTimer: (Int, String) -> Unit = { seconds, label ->
+        vm.startTimer(seconds, label)
+        snackbar.show(resources.getString(R.string.recipe_start_timer, label))
+        askNotifications()
+    }
     val copySuffix = stringResource(R.string.recipe_copy_suffix)
 
     Scaffold(
@@ -439,7 +447,7 @@ private fun Times(recipe: Recipe, modifier: Modifier) {
     }
 }
 
-/** Numbered step; detected durations are highlighted and offered as timer chips (started in milestone 6). */
+/** Numbered step; detected durations are highlighted and offered as timer chips. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun StepItem(index: Int, text: String, onTimer: (Int, String) -> Unit, modifier: Modifier) {
@@ -462,8 +470,9 @@ private fun StepItem(index: Int, text: String, onTimer: (Int, String) -> Unit, m
             if (timers.isNotEmpty()) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     timers.forEach { t ->
+                        val label = stringResource(R.string.cooking_step_timer, index + 1, t.label)
                         AssistChip(
-                            onClick = { onTimer(t.seconds, t.label) },
+                            onClick = { onTimer(t.seconds, label) },
                             label = { Text(t.label) },
                             leadingIcon = { MIcon(R.drawable.ic_timer, null, Modifier.size(AssistChipDefaults.IconSize)) },
                             modifier = Modifier,
@@ -475,7 +484,8 @@ private fun StepItem(index: Int, text: String, onTimer: (Int, String) -> Unit, m
     }
 }
 
-private fun highlighted(text: String, timers: List<DetectedTimer>, color: Color): AnnotatedString = buildAnnotatedString {
+/** [text] with its detected durations emphasized. */
+internal fun highlighted(text: String, timers: List<DetectedTimer>, color: Color): AnnotatedString = buildAnnotatedString {
     var pos = 0
     for (t in timers) {
         append(text.substring(pos, t.start))

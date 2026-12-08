@@ -5,6 +5,31 @@
     <!-- Network is only used to import recipes from a web page (and its photo). -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Kitchen timers: a foreground service while they count, one notification each (Live Update on
+         Android 16), an exact alarm at their end (rings even if the system killed the app), a
+         full-screen alarm, vibration; alarms are scheduled again after a reboot. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Cooking mode voice commands (only while it is open and the microphone button is on). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Speech recognition and text-to-speech services (package visibility, Android 11+). -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".MijoteApp"
         android:allowBackup="true"
@@ -45,6 +70,36 @@
                 <data android:scheme="mijote" />
             </intent-filter>
         </activity>
+
+        <!-- Full-screen alarm of a finished timer, shown over the lock screen. -->
+        <activity
+            android:name=".platform.AlarmActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity="" />
+
+        <service
+            android:name=".platform.TimerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Kitchen timers started by the user: keeps counting down while the app is in the background, shows the time left and rings at the end." />
+        </service>
+
+        <receiver
+            android:name=".platform.TimerReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".platform.TimerRestoreReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"

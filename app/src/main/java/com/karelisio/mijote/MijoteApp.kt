@@ -9,5 +9,7 @@ class MijoteApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        // Timers outlive the process: their alarms are scheduled again, the ended ones ring.
+        container.timers.restore()
     }
 }
