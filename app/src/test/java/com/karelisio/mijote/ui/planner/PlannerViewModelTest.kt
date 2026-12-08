@@ -32,7 +32,7 @@ class PlannerViewModelTest : ViewModelTest() {
     /** Wednesday 9 December 2026, 10:00 (local time). */
     private val now = Calendar.getInstance(TimeZone.getDefault()).apply { clear(); set(2026, 11, 9, 10, 0) }.timeInMillis
 
-    private fun vm() = PlannerViewModel(plan, repo, shopping) { now }
+    private fun vm() = track(PlannerViewModel(plan, repo, shopping) { now })
 
     @Test
     fun opensOnTheCurrentWeekAndNavigates() {

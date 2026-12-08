@@ -37,7 +37,7 @@ class CookingViewModelTest : ViewModelTest() {
 
     private fun vm(servings: Int = 0): CookingViewModel {
         runBlocking { database.dao().saveRecipe(recipe) }
-        return CookingViewModel(repo, settings, timers, recipe.id, servings)
+        return track(CookingViewModel(repo, settings, timers, recipe.id, servings))
     }
 
     @Test
@@ -55,7 +55,7 @@ class CookingViewModelTest : ViewModelTest() {
 
     @Test
     fun unknownRecipeIsLoadedAsNull() {
-        val vm = CookingViewModel(repo, settings, timers, "missing", 0)
+        val vm = track(CookingViewModel(repo, settings, timers, "missing", 0))
         assertNull(vm.state.await { it.loaded }.recipe)
     }
 

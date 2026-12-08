@@ -4,6 +4,9 @@ import com.karelisio.mijote.data.DataTest
 import com.karelisio.mijote.data.ImageStore
 import com.karelisio.mijote.data.RecipeRepository
 import com.karelisio.mijote.domain.sampleRecipes
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -17,6 +20,7 @@ import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Before
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 /**
  * ViewModels over a real Room database (Robolectric). Dispatchers.Main is a real thread: the
@@ -30,8 +34,27 @@ abstract class ViewModelTest : DataTest() {
     @Before
     fun setMainDispatcher() = Dispatchers.setMain(main.asCoroutineDispatcher())
 
+    private val viewModels = ViewModelStore()
+    private var viewModelCount = 0
+
+    /** Keeps [viewModel] in a store cleared after the test, so that none of its work outlives it. */
+    protected fun <V : ViewModel> track(viewModel: V): V {
+        val factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = viewModel as T
+        }
+        ViewModelProvider(viewModels, factory)["vm${viewModelCount++}", viewModel.javaClass]
+        return viewModel
+    }
+
+    /**
+     * Cancels the ViewModels, then lets the main thread run what their cancellation queued: a
+     * coroutine still using Dispatchers.Main while it is reset fails the next test.
+     */
     @After
     fun resetMainDispatcher() {
+        viewModels.clear()
+        repeat(2) { main.submit {}.get(5, TimeUnit.SECONDS) }
         Dispatchers.resetMain()
         main.shutdown()
     }

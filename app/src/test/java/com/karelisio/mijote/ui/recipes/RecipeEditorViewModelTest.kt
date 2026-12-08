@@ -12,7 +12,7 @@ import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class RecipeEditorViewModelTest : ViewModelTest() {
-    private fun editor(id: String? = null) = RecipeEditorViewModel(repo, com.karelisio.mijote.data.ImageStore(context), id, "fr")
+    private fun editor(id: String? = null) = track(RecipeEditorViewModel(repo, com.karelisio.mijote.data.ImageStore(context), id, "fr"))
 
     @Test
     fun aRecipeNeedsATitle() {

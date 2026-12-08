@@ -15,7 +15,7 @@ import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class RecipesViewModelTest : ViewModelTest() {
-    private fun vm() = RecipesViewModel(repo, settings).also { seedSamples() }
+    private fun vm() = track(RecipesViewModel(repo, settings)).also { seedSamples() }
 
     private fun RecipesUiState.titles() = results.map { it.title }
 

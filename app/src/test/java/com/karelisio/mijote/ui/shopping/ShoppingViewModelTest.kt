@@ -16,7 +16,7 @@ import org.robolectric.RobolectricTestRunner
 class ShoppingViewModelTest : ViewModelTest() {
     private val shopping by lazy { ShoppingRepository(database) }
 
-    private fun vm() = ShoppingViewModel(shopping)
+    private fun vm() = track(ShoppingViewModel(shopping))
 
     private fun ShoppingUiState.names() = items.map { it.name }
 

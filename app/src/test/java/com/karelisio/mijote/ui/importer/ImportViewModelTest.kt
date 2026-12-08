@@ -27,13 +27,15 @@ class ImportViewModelTest : ViewModelTest() {
     private val fetched = mutableListOf<String>()
 
     private fun importer(recognizer: TextRecognizer = TextRecognizer { "" }, fetch: (String) -> String = { page }) =
-        ImportViewModel(
-            fetcher = PageFetcher { url ->
-                fetched += url
-                fetch(url)
-            },
-            recognizer = recognizer,
-            pending = pending,
+        track(
+            ImportViewModel(
+                fetcher = PageFetcher { url ->
+                    fetched += url
+                    fetch(url)
+                },
+                recognizer = recognizer,
+                pending = pending,
+            ),
         )
 
     /** Waits for the recipe handed to the review screen. */
