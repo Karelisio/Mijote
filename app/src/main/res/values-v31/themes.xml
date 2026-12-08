@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ plays the splash icon: the pot's lid jumps and the steam rises (< 1 s). Before
+         Android 12 the compat splash shows the static icon (values/themes.xml). -->
+    <style name="Theme.Mijote.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_animated</item>
+        <item name="windowSplashScreenAnimationDuration">900</item>
+        <item name="postSplashScreenTheme">@style/Theme.Mijote</item>
+    </style>
+</resources>

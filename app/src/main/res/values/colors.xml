@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="splash_background">#FFF8F4</color>
+    <!-- Animated splash pot (drawable/splash_animated.xml): the icon's colors, lighter at night. -->
+    <color name="splash_pot_dark">#8B3F1D</color>
+    <color name="splash_pot_body">#B5562A</color>
+    <color name="splash_pot_rim">#D97B4E</color>
 </resources>

@@ -104,7 +104,7 @@ fun renderRecipeCard(context: Context, r: Recipe, servings: Int, lang: String, c
         canvas.drawText(wrap(paint, "• $text", colW, 1).firstOrNull().orEmpty(), PAD + col * (colW + 40), y + row * 44, paint)
     }
     if (items.size > shown.size) {
-        canvas.drawText("+ ${items.size - shown.size}…", PAD + colW + 40, y + (perCol - 1) * 44 + 44, paint)
+        canvas.drawText(context.getString(R.string.card_more_items, items.size - shown.size), PAD + colW + 40, y + (perCol - 1) * 44 + 44, paint)
     }
 
     // Footer
@@ -112,7 +112,7 @@ fun renderRecipeCard(context: Context, r: Recipe, servings: Int, lang: String, c
     paint.color = colors.primary
     paint.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
     paint.textSize = 32f
-    canvas.drawText("Mijote", PAD + 62, H - 52f, paint)
+    canvas.drawText(context.getString(R.string.app_name), PAD + 62, H - 52f, paint)
 
     val safe = r.title.replace(Regex("[^\\p{L}\\p{N}]+"), "-").take(40).ifEmpty { "recette" }
     val file = shareCacheFile(context, "$safe.png")

@@ -124,8 +124,13 @@ fun SettingsScreen(onBackups: () -> Unit, onPermissions: () -> Unit) {
     val lang = currentLang()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var magoPrompt by rememberSaveable { mutableStateOf(false) }
+    // A tick for a choice, a click for a switch.
     val save: ((Settings) -> Settings) -> Unit = { change ->
         haptics.tick()
+        scope.launch { repo.update(change) }
+    }
+    val switch: (Boolean, (Settings) -> Settings) -> Unit = { on, change ->
+        haptics.toggle(on)
         scope.launch { repo.update(change) }
     }
     val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -144,7 +149,7 @@ fun SettingsScreen(onBackups: () -> Unit, onPermissions: () -> Unit) {
             ) { mode -> save { it.copy(theme = mode) } }
             if (dynamicAvailable) {
                 SwitchRow(R.drawable.ic_palette, R.string.settings_dynamic_color, R.string.settings_dynamic_color_hint, settings.dynamicColor) { on ->
-                    save { it.copy(dynamicColor = on) }
+                    switch(on) { it.copy(dynamicColor = on) }
                 }
             }
             AnimatedVisibility(!dynamicAvailable || !settings.dynamicColor, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
@@ -170,10 +175,10 @@ fun SettingsScreen(onBackups: () -> Unit, onPermissions: () -> Unit) {
 
             SectionTitle(R.string.settings_cooking)
             SwitchRow(R.drawable.ic_screen_on, R.string.settings_keep_screen_on, R.string.settings_keep_screen_on_hint, settings.keepScreenOn) { on ->
-                save { it.copy(keepScreenOn = on) }
+                switch(on) { it.copy(keepScreenOn = on) }
             }
             SwitchRow(R.drawable.ic_vibration, R.string.settings_haptics, R.string.settings_haptics_hint, settings.hapticsEnabled) { on ->
-                save { it.copy(hapticsEnabled = on) }
+                switch(on) { it.copy(hapticsEnabled = on) }
             }
 
             SectionTitle(R.string.settings_mago)

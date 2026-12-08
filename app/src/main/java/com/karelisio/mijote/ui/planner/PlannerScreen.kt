@@ -68,6 +68,7 @@ import com.karelisio.mijote.domain.formatDay
 import com.karelisio.mijote.ui.common.EmptyState
 import com.karelisio.mijote.ui.common.LocalAppSnackbar
 import com.karelisio.mijote.ui.common.MIcon
+import com.karelisio.mijote.ui.common.listPadding
 import com.karelisio.mijote.ui.common.RecipeImage
 import com.karelisio.mijote.ui.common.SwipeToDelete
 import com.karelisio.mijote.ui.common.currentLang
@@ -138,7 +139,7 @@ fun PlannerScreen(vm: PlannerViewModel, onOpenRecipe: (String) -> Unit, onOpenSh
     ) { padding ->
         LazyColumn(
             state = listState,
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 96.dp),
+            contentPadding = listPadding(padding, horizontal = 16.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
@@ -148,7 +149,7 @@ fun PlannerScreen(vm: PlannerViewModel, onOpenRecipe: (String) -> Unit, onOpenSh
             if (state.loaded && state.meals.isEmpty()) {
                 item(key = "empty") {
                     EmptyState(
-                        icon = R.drawable.ic_event,
+                        icon = null,
                         title = stringResource(R.string.planner_empty_title),
                         body = stringResource(R.string.planner_empty_body),
                     )
@@ -373,7 +374,7 @@ private fun MealRow(
                     }
                 }
                 meal.servings?.let {
-                    Text("×$it", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.planner_servings_short, it), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 MealMenu(reminder != null, canMoveUp, canMoveDown, onMove, onReminder, onDelete)
             }

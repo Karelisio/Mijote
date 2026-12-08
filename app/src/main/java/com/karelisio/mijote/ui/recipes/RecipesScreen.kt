@@ -2,7 +2,6 @@ package com.karelisio.mijote.ui.recipes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +12,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -38,6 +37,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,12 +55,22 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.karelisio.mijote.R
 import com.karelisio.mijote.data.settings.RecipeView
 import com.karelisio.mijote.domain.RecipeSort
+import com.karelisio.mijote.domain.RecipeSummary
+import com.karelisio.mijote.ui.common.AnimatedCount
+import com.karelisio.mijote.ui.common.appear
+import com.karelisio.mijote.ui.common.rememberAppear
+import com.karelisio.mijote.ui.common.rememberHaptics
 import com.karelisio.mijote.ui.common.EmptyState
 import com.karelisio.mijote.ui.common.LocalAppSnackbar
 import com.karelisio.mijote.ui.common.MIcon
+import com.karelisio.mijote.ui.common.listPadding
 import com.karelisio.mijote.ui.common.SwipeToDelete
 import com.karelisio.mijote.ui.common.countText
 import com.karelisio.mijote.ui.common.undoDelete
+import kotlinx.coroutines.delay
+
+/** Cards of the first screen that cascade in. */
+private const val CASCADE = 8
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -80,6 +90,20 @@ fun RecipesScreen(
     var filtersOpen by rememberSaveable { mutableStateOf(false) }
     var collectionsOpen by rememberSaveable { mutableStateOf(false) }
     var addOpen by rememberSaveable { mutableStateOf(false) }
+    val haptics = rememberHaptics()
+    val favorite: (RecipeSummary) -> Unit = { r ->
+        haptics.toggle(!r.favorite)
+        vm.toggleFavorite(r)
+    }
+    // The first cards rise in one after the other, the first time the list shows only.
+    var cascaded by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state.loaded) {
+        if (state.loaded) {
+            delay(800)
+            cascaded = true
+        }
+    }
+    val appear: @Composable (Int) -> Modifier = { index -> Modifier.appear(rememberAppear(index, !cascaded && index < CASCADE)) }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -117,12 +141,7 @@ fun RecipesScreen(
         LazyVerticalGrid(
             columns = if (grid) GridCells.Adaptive(164.dp) else GridCells.Adaptive(360.dp),
             state = gridState,
-            contentPadding = PaddingValues(
-                start = 16.dp,
-                end = 16.dp,
-                top = padding.calculateTopPadding(),
-                bottom = padding.calculateBottomPadding() + 96.dp,
-            ),
+            contentPadding = listPadding(padding, horizontal = 16.dp, bottom = 96.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxSize(),
@@ -132,7 +151,7 @@ fun RecipesScreen(
                 !state.loaded -> Unit
                 state.all.isEmpty() -> fullLine("empty") {
                     EmptyState(
-                        icon = R.drawable.ic_restaurant_menu,
+                        icon = null,
                         title = stringResource(R.string.recipes_empty_title),
                         body = stringResource(R.string.recipes_empty_body),
                         action = {
@@ -150,12 +169,12 @@ fun RecipesScreen(
                         body = stringResource(R.string.recipes_no_results_body),
                     )
                 }
-                grid -> items(state.results, key = { it.id }) { r ->
-                    RecipeCard(r, onClick = { onOpen(r.id) }, onFavorite = { vm.toggleFavorite(r) }, modifier = Modifier.animateItem())
+                grid -> itemsIndexed(state.results, key = { _, r -> r.id }) { i, r ->
+                    RecipeCard(r, onClick = { onOpen(r.id) }, onFavorite = { favorite(r) }, modifier = Modifier.animateItem().then(appear(i)))
                 }
-                else -> items(state.results, key = { it.id }) { r ->
-                    SwipeToDelete(onDelete = { vm.delete(r.id, undo) }, modifier = Modifier.animateItem()) {
-                        RecipeRow(r, onClick = { onOpen(r.id) }, onFavorite = { vm.toggleFavorite(r) })
+                else -> itemsIndexed(state.results, key = { _, r -> r.id }) { i, r ->
+                    SwipeToDelete(onDelete = { vm.delete(r.id, undo) }, modifier = Modifier.animateItem().then(appear(i))) {
+                        RecipeRow(r, onClick = { onOpen(r.id) }, onFavorite = { favorite(r) })
                     }
                 }
             }
@@ -244,12 +263,13 @@ private fun LazyGridScope.header(
                 leadingIcon = { MIcon(R.drawable.ic_kitchen, null, Modifier.size(FilterChipDefaults.IconSize)) },
             )
             if (state.all.isNotEmpty()) {
-                Text(
-                    countText(R.plurals.recipes_count, R.string.recipes_count_zero, state.results.size),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 12.dp),
-                )
+                AnimatedCount(state.results.size, Modifier.padding(start = 12.dp)) { n ->
+                    Text(
+                        countText(R.plurals.recipes_count, R.string.recipes_count_zero, n),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }

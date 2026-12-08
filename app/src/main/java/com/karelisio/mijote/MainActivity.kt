@@ -3,6 +3,7 @@ package com.karelisio.mijote
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.animation.PathInterpolator
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -25,11 +26,14 @@ import com.karelisio.mijote.domain.incomingOf
 import com.karelisio.mijote.ui.MijoteNavHost
 import com.karelisio.mijote.platform.AppLanguage
 import com.karelisio.mijote.ui.StartupFailedScreen
+import com.karelisio.mijote.ui.common.reduceMotion
 import com.karelisio.mijote.ui.intro.IntroHost
 import com.karelisio.mijote.ui.update.UpdateSheetHost
 import com.karelisio.mijote.ui.theme.MijoteTheme
 import com.karelisio.mijote.ui.theme.parseSeedColor
 import kotlinx.coroutines.launch
+
+private const val SPLASH_EXIT_MS = 280L
 
 /** AppCompat for the per-app language before Android 13 (AppCompatDelegate.setApplicationLocales). */
 class MainActivity : AppCompatActivity() {
@@ -38,8 +42,18 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val container = (application as MijoteApp).container
         container.start()
-        // The animated migration screen comes later: meanwhile the splash stays up.
+        // While the v1 data is migrated, the splash stays up.
         splash.setKeepOnScreenCondition { container.startup.value is StartupState.Migrating }
+        // Then it gives way quickly: the pot grows a little as the splash fades into the app.
+        splash.setOnExitAnimationListener { provider ->
+            if (reduceMotion(this)) {
+                provider.remove()
+                return@setOnExitAnimationListener
+            }
+            val easing = PathInterpolator(0.2f, 0f, 0f, 1f)
+            runCatching { provider.iconView }.getOrNull()?.animate()?.scaleX(1.2f)?.scaleY(1.2f)?.setDuration(SPLASH_EXIT_MS)?.setInterpolator(easing)?.start()
+            provider.view.animate().alpha(0f).setDuration(SPLASH_EXIT_MS).setInterpolator(easing).withEndAction { provider.remove() }.start()
+        }
         // A recreated activity (rotation, process restore) or a launch from Recents brings back an
         // intent already handled.
         if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) receive(intent)

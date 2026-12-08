@@ -4,7 +4,18 @@ import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -49,6 +60,8 @@ import com.karelisio.mijote.domain.Incoming
 import com.karelisio.mijote.ui.common.AppSnackbar
 import com.karelisio.mijote.ui.common.LocalAppSnackbar
 import com.karelisio.mijote.ui.common.LocalNavAnimatedVisibilityScope
+import com.karelisio.mijote.ui.common.LocalReduceMotion
+import com.karelisio.mijote.ui.common.rememberHaptics
 import com.karelisio.mijote.ui.common.LocalSharedTransitionScope
 import com.karelisio.mijote.ui.common.appContainer
 import com.karelisio.mijote.ui.common.containerViewModel
@@ -129,6 +142,8 @@ fun MijoteNavHost() {
     var timersOpen by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val snackbar = remember { AppSnackbar(SnackbarHostState(), scope) }
+    val haptics = rememberHaptics()
+    val reduceMotion = LocalReduceMotion.current
     val navigateTopLevel: (Any) -> Unit = { route ->
         navController.navigate(route) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -164,7 +179,11 @@ fun MijoteNavHost() {
                         val selected = destination?.hierarchy?.any { it.hasRoute(item.route::class) } == true
                         NavigationBarItem(
                             selected = selected,
-                            onClick = { navigateTopLevel(item.route) },
+                            onClick = {
+                                // A light tick when the tab changes (not when tapping the current one).
+                                if (!selected) haptics.tick()
+                                navigateTopLevel(item.route)
+                            },
                             icon = {
                                 BadgedBox(badge = { if (item == TopLevel.Shopping) ShoppingBadge(shoppingLeft) }) {
                                     Icon(painterResource(item.icon), contentDescription = null)
@@ -185,6 +204,11 @@ fun MijoteNavHost() {
                             navController = navController,
                             startDestination = RecipesRoute,
                             modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+                            // Also played by the predictive back gesture (pop), which drives them with the finger.
+                            enterTransition = { if (reduceMotion) EnterTransition.None else enterFor(initialState, targetState, forward = true) },
+                            exitTransition = { if (reduceMotion) ExitTransition.None else exitFor(initialState, targetState, forward = true) },
+                            popEnterTransition = { if (reduceMotion) EnterTransition.None else enterFor(initialState, targetState, forward = false) },
+                            popExitTransition = { if (reduceMotion) ExitTransition.None else exitFor(initialState, targetState, forward = false) },
                         ) {
                             screen<RecipesRoute> {
                                 RecipesScreen(
@@ -361,4 +385,26 @@ private inline fun <reified T : Any> NavGraphBuilder.screen(crossinline content:
     composable<T> { entry ->
         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) { content(entry) }
     }
+}
+
+// --- navigation transitions (Material motion): between tabs a fade through, elsewhere a shared
+// axis (a short slide with a fade), backwards when going back.
+
+private val Emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+private const val NAV_MS = 360
+/** The part of the transition where the outgoing screen fades out, before the incoming one fades in. */
+private const val NAV_OUT_MS = 110
+
+private fun NavBackStackEntry.isTopLevel() = TopLevel.entries.any { item -> destination.hierarchy.any { it.hasRoute(item.route::class) } }
+
+private fun enterFor(from: NavBackStackEntry, to: NavBackStackEntry, forward: Boolean): EnterTransition {
+    val fade = fadeIn(tween(NAV_MS - NAV_OUT_MS, delayMillis = NAV_OUT_MS, easing = LinearOutSlowInEasing))
+    if (from.isTopLevel() && to.isTopLevel()) return fade + scaleIn(tween(NAV_MS - NAV_OUT_MS, delayMillis = NAV_OUT_MS, easing = Emphasized), initialScale = 0.94f)
+    return fade + slideInHorizontally(tween(NAV_MS, easing = Emphasized)) { width -> (if (forward) width else -width) / 8 }
+}
+
+private fun exitFor(from: NavBackStackEntry, to: NavBackStackEntry, forward: Boolean): ExitTransition {
+    val fade = fadeOut(tween(NAV_OUT_MS, easing = FastOutLinearInEasing))
+    if (from.isTopLevel() && to.isTopLevel()) return fade
+    return fade + slideOutHorizontally(tween(NAV_MS, easing = Emphasized)) { width -> (if (forward) -width else width) / 8 }
 }

@@ -179,7 +179,7 @@ fun CookWithScreen(vm: CookWithViewModel, onBack: () -> Unit, onOpen: (String) -
             }
             when {
                 state.have.isEmpty() -> item(key = "empty") {
-                    EmptyState(R.drawable.ic_kitchen, stringResource(R.string.cookwith_empty_title), body = stringResource(R.string.cookwith_empty_body))
+                    EmptyState(null, stringResource(R.string.cookwith_empty_title), body = stringResource(R.string.cookwith_empty_body))
                 }
                 state.results.isEmpty() -> item(key = "no-match") {
                     EmptyState(R.drawable.ic_search_off, stringResource(R.string.cookwith_no_match))

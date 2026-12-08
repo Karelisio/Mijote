@@ -5,20 +5,19 @@ package com.karelisio.mijote.domain
 /** Aisles used to group the shopping list, in walking order. */
 val AISLES = listOf("produce", "bakery", "meat", "fish", "dairy", "frozen", "pantry", "spices", "drinks", "household", "other")
 
-data class AisleLabel(val fr: String, val en: String, val emoji: String)
-
-val AISLE_LABELS: Map<String, AisleLabel> = mapOf(
-    "produce" to AisleLabel("Fruits & légumes", "Fruit & vegetables", "🥕"),
-    "bakery" to AisleLabel("Boulangerie", "Bakery", "🥖"),
-    "meat" to AisleLabel("Boucherie & charcuterie", "Meat & deli", "🥩"),
-    "fish" to AisleLabel("Poissonnerie", "Fish & seafood", "🐟"),
-    "dairy" to AisleLabel("Crèmerie & œufs", "Dairy & eggs", "🧀"),
-    "frozen" to AisleLabel("Surgelés", "Frozen", "🧊"),
-    "pantry" to AisleLabel("Épicerie", "Pantry", "🥫"),
-    "spices" to AisleLabel("Épices & condiments", "Spices & condiments", "🧂"),
-    "drinks" to AisleLabel("Boissons", "Drinks", "🧃"),
-    "household" to AisleLabel("Maison", "Household", "🧻"),
-    "other" to AisleLabel("Autres", "Other", "🛒"),
+/** Emoji shown before each aisle's name (the names are string resources). */
+val AISLE_EMOJI: Map<String, String> = mapOf(
+    "produce" to "🥕",
+    "bakery" to "🥖",
+    "meat" to "🥩",
+    "fish" to "🐟",
+    "dairy" to "🧀",
+    "frozen" to "🧊",
+    "pantry" to "🥫",
+    "spices" to "🧂",
+    "drinks" to "🧃",
+    "household" to "🧻",
+    "other" to "🛒",
 )
 
 /**

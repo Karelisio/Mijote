@@ -477,4 +477,22 @@
     <string name="shortcut_new_recipe">Nouvelle recette</string>
     <string name="shortcut_shopping">Courses</string>
     <string name="shortcut_shopping_long">Liste de courses</string>
+
+    <!-- Milestone 9: formats and aisles moved to resources -->
+    <string name="cooking_ingredients_fraction">%1$d/%2$d</string>
+    <string name="planner_servings_short">×%1$d</string>
+    <string name="common_tag">#%1$s</string>
+    <string name="card_more_items">+ %1$d…</string>
+    <string name="shopping_aisle_title">%1$s  %2$s</string>
+    <string name="aisle_produce">Fruits &amp; légumes</string>
+    <string name="aisle_bakery">Boulangerie</string>
+    <string name="aisle_meat">Boucherie &amp; charcuterie</string>
+    <string name="aisle_fish">Poissonnerie</string>
+    <string name="aisle_dairy">Crèmerie &amp; œufs</string>
+    <string name="aisle_frozen">Surgelés</string>
+    <string name="aisle_pantry">Épicerie</string>
+    <string name="aisle_spices">Épices &amp; condiments</string>
+    <string name="aisle_drinks">Boissons</string>
+    <string name="aisle_household">Maison</string>
+    <string name="aisle_other">Autres</string>
 </resources>

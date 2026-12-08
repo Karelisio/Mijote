@@ -9,11 +9,14 @@ import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import com.karelisio.mijote.data.settings.Settings
 import com.karelisio.mijote.data.settings.ThemeMode
+import com.karelisio.mijote.ui.common.LocalReduceMotion
+import com.karelisio.mijote.ui.common.rememberReduceMotion
 import com.materialkolor.dynamicColorScheme
 
 /** Brand seed color (Mijote terracotta) and the cream light background. */
@@ -49,10 +52,12 @@ fun MijoteTheme(
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         else -> remember(dark, seedColor) { seedColorScheme(dark, seedColor) }
     }
-    MaterialExpressiveTheme(
-        colorScheme = colorScheme,
-        motionScheme = MotionScheme.expressive(),
-        typography = MijoteTypography,
-        content = content,
-    )
+    CompositionLocalProvider(LocalReduceMotion provides rememberReduceMotion()) {
+        MaterialExpressiveTheme(
+            colorScheme = colorScheme,
+            motionScheme = MotionScheme.expressive(),
+            typography = MijoteTypography,
+            content = content,
+        )
+    }
 }

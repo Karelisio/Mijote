@@ -90,6 +90,7 @@ import com.karelisio.mijote.ui.common.appContainer
 import com.karelisio.mijote.ui.common.categoryLabel
 import com.karelisio.mijote.ui.common.currentLang
 import com.karelisio.mijote.ui.common.difficultyLabel
+import com.karelisio.mijote.ui.common.rememberHaptics
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -102,11 +103,18 @@ fun RecipeEditorScreen(vm: RecipeEditorViewModel, onClose: () -> Unit, onSaved: 
     var confirmLeave by rememberSaveable { mutableStateOf(false) }
     val leave = { if (state.dirty) confirmLeave = true else onClose() }
     BackHandler(enabled = state.dirty && !confirmLeave) { confirmLeave = true }
+    val haptics = rememberHaptics()
     val save = {
+        // Refused without a title (the field says why).
+        if (state.loaded && state.edit.title.isBlank()) haptics.reject()
         vm.save(onSaved = { id ->
+            haptics.confirm()
             snackbar.show(saved)
             onSaved(id, state.isNew)
-        }, onError = { snackbar.show(error) })
+        }, onError = {
+            haptics.reject()
+            snackbar.show(error)
+        })
     }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val photoFailed = stringResource(R.string.import_image_failed)
@@ -446,10 +454,10 @@ private fun IngredientEditor(
 @Composable
 private fun MoveButtons(canUp: Boolean, canDown: Boolean, onMove: (Int) -> Unit) {
     Column {
-        IconButton(onClick = { onMove(-1) }, enabled = canUp, modifier = Modifier.size(width = 40.dp, height = 32.dp)) {
+        IconButton(onClick = { onMove(-1) }, enabled = canUp, modifier = Modifier.size(48.dp)) {
             MIcon(R.drawable.ic_keyboard_arrow_up, stringResource(R.string.editor_move_up))
         }
-        IconButton(onClick = { onMove(1) }, enabled = canDown, modifier = Modifier.size(width = 40.dp, height = 32.dp)) {
+        IconButton(onClick = { onMove(1) }, enabled = canDown, modifier = Modifier.size(48.dp)) {
             MIcon(R.drawable.ic_keyboard_arrow_down, stringResource(R.string.editor_move_down))
         }
     }
@@ -480,7 +488,7 @@ private fun StepEditor(step: Step, index: Int, count: Int, focus: Boolean, vm: R
         )
         Column {
             MoveButtons(index > 0, index < count - 1) { vm.moveStep(step.id, it) }
-            IconButton(onClick = { vm.removeStep(step.id) }, modifier = Modifier.size(40.dp)) {
+            IconButton(onClick = { vm.removeStep(step.id) }, modifier = Modifier.size(48.dp)) {
                 MIcon(R.drawable.ic_close, stringResource(R.string.common_delete))
             }
         }
@@ -508,7 +516,7 @@ private fun TagsField(value: String, known: List<String>, onChange: (String) -> 
                 for (tag in suggestions) {
                     SuggestionChip(
                         onClick = { onChange((parts.dropLast(1).map { it.trim() } + tag).joinToString(", ") + ", ") },
-                        label = { Text("#$tag") },
+                        label = { Text(stringResource(R.string.common_tag, tag)) },
                     )
                 }
             }

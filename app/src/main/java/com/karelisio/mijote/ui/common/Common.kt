@@ -5,8 +5,15 @@ import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.animateDp
+import androidx.compose.foundation.shape.CornerSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -15,7 +22,12 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
@@ -26,6 +38,21 @@ import com.karelisio.mijote.R
 import com.karelisio.mijote.data.DeletedRecipe
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+
+/**
+ * Content padding of a list under a top app bar: its Scaffold's [padding], sides included (system
+ * bars and cutout in landscape, edge-to-edge), plus [horizontal] on each side and [bottom].
+ */
+@Composable
+fun listPadding(padding: PaddingValues, horizontal: Dp = 0.dp, bottom: Dp = 0.dp): PaddingValues {
+    val direction = LocalLayoutDirection.current
+    return PaddingValues(
+        start = padding.calculateStartPadding(direction) + horizontal,
+        end = padding.calculateEndPadding(direction) + horizontal,
+        top = padding.calculateTopPadding(),
+        bottom = padding.calculateBottomPadding() + bottom,
+    )
+}
 
 /** The app's dependency container, from any composable. */
 @Composable
@@ -111,7 +138,7 @@ fun difficultyLabel(difficulty: String): Int = when (difficulty) {
     else -> R.string.difficulty_medium
 }
 
-// --- shared element transitions (card → detail); tuned in milestone 9
+// --- shared element transitions (card → detail → cooking mode)
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
@@ -125,24 +152,41 @@ fun titleKey(recipeId: String) = "title-$recipeId"
 
 /**
  * [content] shared between destinations under [key]: an element (same look, e.g. a photo) or,
- * with [bounds], only its bounds (text whose style changes). Plain [content] outside a transition.
+ * with [bounds], only its bounds (text whose style changes). While it flies, its corners go from
+ * [otherCorner] (the shape it has on the other screen) to [corner] (its shape here), so that a
+ * rounded card photo opens into the full-width one. Plain [content] outside a transition, and when
+ * motion is reduced.
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun SharedElement(key: String, modifier: Modifier = Modifier, bounds: Boolean = false, content: @Composable () -> Unit) {
+fun SharedElement(
+    key: String,
+    modifier: Modifier = Modifier,
+    bounds: Boolean = false,
+    corner: Dp = 0.dp,
+    otherCorner: Dp = 0.dp,
+    content: @Composable () -> Unit,
+) {
     val shared = LocalSharedTransitionScope.current
     val visibility = LocalNavAnimatedVisibilityScope.current
-    if (shared == null || visibility == null) {
+    if (shared == null || visibility == null || LocalReduceMotion.current) {
         Box(modifier, propagateMinConstraints = true) { content() }
         return
     }
     with(shared) {
         val state = rememberSharedContentState(key)
+        val radius = visibility.transition.animateDp(label = "shared-corner") { if (it == EnterExitState.Visible) corner else otherCorner }
+        val clip = remember(radius) { OverlayClip(RoundedCornerShape(lazyCorner { radius.value })) }
         val sharing = if (bounds) {
-            Modifier.sharedBounds(state, visibility)
+            Modifier.sharedBounds(state, visibility, clipInOverlayDuringTransition = clip)
         } else {
-            Modifier.sharedElement(state, visibility)
+            Modifier.sharedElement(state, visibility, clipInOverlayDuringTransition = clip)
         }
         Box(modifier.then(sharing), propagateMinConstraints = true) { content() }
     }
+}
+
+/** A corner size read when the shape is laid out: [radius] may change on every frame. */
+private fun lazyCorner(radius: () -> Dp) = object : CornerSize {
+    override fun toPx(shapeSize: Size, density: Density): Float = with(density) { radius().toPx() }
 }

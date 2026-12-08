@@ -49,7 +49,9 @@ import com.karelisio.mijote.domain.CookTimer
 import com.karelisio.mijote.domain.formatClock
 import com.karelisio.mijote.platform.TimerController
 import com.karelisio.mijote.ui.common.LocalAppSnackbar
+import com.karelisio.mijote.ui.common.AnimatedCount
 import com.karelisio.mijote.ui.common.MIcon
+import com.karelisio.mijote.ui.common.RollingText
 import kotlinx.coroutines.delay
 
 /** The clock, refreshed every [intervalMs] while [active]. */
@@ -121,10 +123,9 @@ fun TimerCard(
                 MIcon(if (ringing) R.drawable.ic_alarm else R.drawable.ic_timer, null, Modifier.size(20.dp))
             }
             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                Text(
+                RollingText(
                     formatClock(timer.remainingMs(now) / 1000.0),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                 )
                 Text(
                     if (title != null) "$title · ${timer.label}" else timer.label,
@@ -182,7 +183,7 @@ fun ActiveTimersPill(timers: TimerController, visible: Boolean, onOpen: () -> Un
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                if (list.size > 1) Text(stringResource(R.string.timers_more, list.size - 1), fontWeight = FontWeight.Bold)
+                if (list.size > 1) AnimatedCount(list.size - 1) { Text(stringResource(R.string.timers_more, it), fontWeight = FontWeight.Bold) }
             }
         }
     }

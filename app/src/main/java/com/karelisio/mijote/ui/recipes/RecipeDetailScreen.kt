@@ -97,7 +97,10 @@ import com.karelisio.mijote.ui.common.RecipeImage
 import com.karelisio.mijote.ui.common.SharedElement
 import com.karelisio.mijote.ui.common.Stepper
 import com.karelisio.mijote.ui.common.categoryLabel
+import com.karelisio.mijote.ui.common.AnimatedCount
 import com.karelisio.mijote.ui.common.countText
+import com.karelisio.mijote.ui.common.rememberPop
+import com.karelisio.mijote.ui.common.scaledBy
 import com.karelisio.mijote.ui.common.currentLang
 import com.karelisio.mijote.ui.common.difficultyLabel
 import com.karelisio.mijote.ui.common.photoKey
@@ -147,13 +150,14 @@ fun RecipeDetailScreen(
     val markedCooked = stringResource(R.string.recipe_marked_cooked)
     val resources = LocalResources.current
     val askNotifications = rememberNotificationPermissionRequest()
+    val haptics = rememberHaptics()
     val onTimer: (Int, String) -> Unit = { seconds, label ->
         vm.startTimer(seconds, label)
+        haptics.confirm()
         snackbar.show(resources.getString(R.string.recipe_start_timer, label))
         askNotifications()
     }
     val copySuffix = stringResource(R.string.recipe_copy_suffix)
-    val haptics = rememberHaptics()
     val sendToMago = rememberSendToMago()
     val scope = rememberCoroutineScope()
     var planOpen by rememberSaveable { mutableStateOf(false) }
@@ -217,7 +221,7 @@ fun RecipeDetailScreen(
                     )
                 },
                 navigationIcon = {
-                    BarButton(R.drawable.ic_arrow_back, stringResource(R.string.common_back), collapse, onBack)
+                    BarButton(R.drawable.ic_arrow_back, stringResource(R.string.common_back), collapse, onClick = onBack)
                 },
                 actions = {
                     if (recipe != null) {
@@ -225,9 +229,12 @@ fun RecipeDetailScreen(
                             if (recipe.favorite) R.drawable.ic_favorite_filled else R.drawable.ic_favorite,
                             stringResource(if (recipe.favorite) R.string.recipe_unfavorite else R.string.recipe_favorite),
                             collapse,
-                            vm::toggleFavorite,
-                        )
-                        BarButton(R.drawable.ic_edit, stringResource(R.string.common_edit), collapse, onEdit)
+                            popKey = recipe.favorite,
+                        ) {
+                            haptics.toggle(!recipe.favorite)
+                            vm.toggleFavorite()
+                        }
+                        BarButton(R.drawable.ic_edit, stringResource(R.string.common_edit), collapse, onClick = onEdit)
                         MoreMenu(
                             collapse = collapse,
                             onShare = { shareText(context, recipe, state.servings, lang) },
@@ -309,6 +316,7 @@ private fun Hero(recipe: Recipe, recipeId: String, scrollOffset: () -> Int) {
         SharedElement(
             photoKey(recipeId),
             Modifier.fillMaxSize().graphicsLayer { translationY = scrollOffset() * 0.45f },
+            otherCorner = 22.dp,
         ) {
             RecipeImage(recipe.photo, recipe.category, iconSize = 72.dp)
         }
@@ -324,15 +332,16 @@ private fun Hero(recipe: Recipe, recipeId: String, scrollOffset: () -> Int) {
     }
 }
 
-/** Bar button: a tonal disc over the photo, a plain icon once the bar is filled. */
+/** Bar button: a tonal disc over the photo, a plain icon once the bar is filled; its icon pops when [popKey] changes. */
 @Composable
-private fun BarButton(@DrawableRes icon: Int, label: String, collapse: Float, onClick: () -> Unit) {
+private fun BarButton(@DrawableRes icon: Int, label: String, collapse: Float, popKey: Any? = null, onClick: () -> Unit) {
+    val pop = rememberPop(popKey, from = 0.5f)
     FilledTonalIconButton(
         onClick = onClick,
         colors = IconButtonDefaults.filledTonalIconButtonColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.85f * (1f - collapse)),
         ),
-    ) { MIcon(icon, label) }
+    ) { MIcon(icon, label, Modifier.scaledBy(pop)) }
 }
 
 @Composable
@@ -371,6 +380,7 @@ private fun MoreMenu(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 private fun LazyListScope.detailContent(
     recipe: Recipe,
     servings: Int,
@@ -408,7 +418,7 @@ private fun LazyListScope.detailContent(
             FlowRow(pad, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 recipe.tags.forEach { tag ->
                     Text(
-                        "#$tag",
+                        stringResource(R.string.common_tag, tag),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier.padding(vertical = 4.dp),
@@ -420,6 +430,7 @@ private fun LazyListScope.detailContent(
     item(key = "cook") {
         Button(
             onClick = { onCook(servings) },
+            shapes = ButtonDefaults.shapes(),
             contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight),
             modifier = pad.fillMaxWidth().padding(top = 16.dp).height(ButtonDefaults.MediumContainerHeight),
         ) {
@@ -441,7 +452,7 @@ private fun LazyListScope.detailContent(
             Stepper(servings, vm::setServings) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     MIcon(R.drawable.ic_group, stringResource(R.string.editor_servings), Modifier.size(18.dp))
-                    Text(servings.toString(), style = MaterialTheme.typography.titleMedium)
+                    AnimatedCount(servings) { Text(it.toString(), style = MaterialTheme.typography.titleMedium) }
                 }
             }
         }

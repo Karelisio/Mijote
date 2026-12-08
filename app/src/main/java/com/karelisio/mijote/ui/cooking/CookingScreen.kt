@@ -6,6 +6,10 @@ import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +48,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -59,11 +62,10 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -73,6 +75,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.graphics.shapes.Morph
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -92,7 +95,17 @@ import com.karelisio.mijote.domain.scaleIngredient
 import com.karelisio.mijote.platform.StepSpeaker
 import com.karelisio.mijote.platform.VoiceListener
 import com.karelisio.mijote.platform.speechRecognitionAvailable
+import com.karelisio.mijote.ui.common.AnimatedCount
 import com.karelisio.mijote.ui.common.LocalAppSnackbar
+import com.karelisio.mijote.ui.common.LocalReduceMotion
+import com.karelisio.mijote.ui.common.SharedElement
+import com.karelisio.mijote.ui.common.SteamPot
+import com.karelisio.mijote.ui.common.StrikeText
+import com.karelisio.mijote.ui.common.morphBackground
+import com.karelisio.mijote.ui.common.rememberHaptics
+import com.karelisio.mijote.ui.common.rememberPop
+import com.karelisio.mijote.ui.common.scaledBy
+import com.karelisio.mijote.ui.common.titleKey
 import com.karelisio.mijote.ui.common.MIcon
 import com.karelisio.mijote.ui.common.currentLang
 import com.karelisio.mijote.ui.recipes.highlighted
@@ -139,7 +152,7 @@ private fun CookingContent(vm: CookingViewModel, state: CookingUiState, recipe: 
     val context = LocalContext.current
     val resources = LocalResources.current
     val snackbar = LocalAppSnackbar.current
-    val haptic = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     val scope = rememberCoroutineScope()
     val timers by vm.recipeTimers.collectAsStateWithLifecycle()
     val ringing by vm.ringing.collectAsStateWithLifecycle()
@@ -153,13 +166,14 @@ private fun CookingContent(vm: CookingViewModel, state: CookingUiState, recipe: 
     var ingredientsOpen by rememberSaveable { mutableStateOf(false) }
     var voiceOn by rememberSaveable { mutableStateOf(false) }
 
-    val haptics by rememberUpdatedState(state.settings.hapticsEnabled)
+    // A light tick at each step reached (swipe, buttons, voice).
     LaunchedEffect(pager) {
-        snapshotFlow { pager.currentPage }.drop(1).collect { if (haptics) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+        snapshotFlow { pager.currentPage }.drop(1).collect { haptics.tick() }
     }
     val go: (Int) -> Unit = { target -> scope.launch { pager.animateScrollToPage(target.coerceIn(0, pager.pageCount - 1)) } }
     val startTimer: (Int, String) -> Unit = { seconds, label ->
         vm.startTimer(seconds, label)
+        haptics.confirm()
         askNotifications()
     }
     val stepLabel: (Int, String) -> String = { n, duration -> resources.getString(R.string.cooking_step_timer, n, duration) }
@@ -188,8 +202,10 @@ private fun CookingContent(vm: CookingViewModel, state: CookingUiState, recipe: 
                             ?: resources.getString(if (total == 0) R.string.cooking_no_steps else R.string.cooking_finished_title),
                     )
                     VoiceCommand.Timer -> if (vm.startStepTimer(pager.currentPage, stepLabel) != null) {
+                        haptics.confirm()
                         askNotifications()
                     } else {
+                        haptics.reject()
                         snackbar.show(resources.getString(R.string.cooking_voice_no_timer))
                     }
                 }
@@ -205,6 +221,7 @@ private fun CookingContent(vm: CookingViewModel, state: CookingUiState, recipe: 
     Scaffold(snackbarHost = { SnackbarHost(snackbar.host) }, contentWindowInsets = WindowInsets(0)) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).safeDrawingPadding()) {
             TopRow(
+                recipeId = recipe.id,
                 title = recipe.title,
                 checked = state.checked.size,
                 ingredientCount = state.ingredientCount,
@@ -226,7 +243,10 @@ private fun CookingContent(vm: CookingViewModel, state: CookingUiState, recipe: 
             HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth()) { p ->
                 when {
                     total == 0 -> Message(stringResource(R.string.cooking_no_steps))
-                    p == total -> FinishedPage(state.counted, vm::markCooked)
+                    p == total -> FinishedPage(state.counted) {
+                        haptics.confirm()
+                        vm.markCooked()
+                    }
                     else -> StepPage(p, total, steps[p].text, onTimer = { t -> startTimer(t.seconds, stepLabel(p + 1, t.label)) })
                 }
             }
@@ -250,13 +270,17 @@ private fun CookingContent(vm: CookingViewModel, state: CookingUiState, recipe: 
 
     if (ingredientsOpen) {
         ModalBottomSheet(onDismissRequest = { ingredientsOpen = false }) {
-            IngredientsChecklist(recipe, state, vm::toggleIngredient)
+            IngredientsChecklist(recipe, state) { id ->
+                haptics.toggle(id !in state.checked)
+                vm.toggleIngredient(id)
+            }
         }
     }
 }
 
 @Composable
 private fun TopRow(
+    recipeId: String,
     title: String,
     checked: Int,
     ingredientCount: Int,
@@ -268,18 +292,15 @@ private fun TopRow(
 ) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onExit) { MIcon(R.drawable.ic_close, stringResource(R.string.cooking_exit)) }
-        Text(
-            title,
-            style = MaterialTheme.typography.titleMedium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
-        )
+        // The recipe title flies here from the detail screen.
+        SharedElement(titleKey(recipeId), Modifier.weight(1f).padding(horizontal = 4.dp), bounds = true) {
+            Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
         val countLabel = stringResource(R.string.cooking_ingredients_count, checked, ingredientCount)
         FilledTonalButton(onClick = onIngredients, contentPadding = ButtonDefaults.SmallContentPadding) {
             MIcon(R.drawable.ic_checklist, countLabel, Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("$checked/$ingredientCount")
+            AnimatedCount(checked) { Text(stringResource(R.string.cooking_ingredients_fraction, it, ingredientCount)) }
         }
         IconToggleButton(checked = voiceOn, onCheckedChange = { onVoice() }) {
             MIcon(
@@ -359,11 +380,19 @@ private fun FinishedPage(counted: Boolean, onMarkCooked: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
+        // The cookie becomes a sun once the recipe is counted as cooked.
+        val morph = remember { Morph(MaterialShapes.Cookie9Sided, MaterialShapes.Sunny) }
+        val reduce = LocalReduceMotion.current
+        val done by animateFloatAsState(
+            if (counted) 1f else 0f,
+            if (reduce) snap() else spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow),
+            label = "finished-shape",
+        )
         Box(
-            Modifier.size(160.dp).background(MaterialTheme.colorScheme.primaryContainer, MaterialShapes.Cookie9Sided.toShape()),
+            Modifier.size(160.dp).morphBackground(morph, { done }, MaterialTheme.colorScheme.primaryContainer),
             contentAlignment = Alignment.Center,
         ) {
-            MIcon(R.drawable.ic_skillet, null, Modifier.size(72.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
+            SteamPot(Modifier.size(120.dp))
         }
         Text(stringResource(R.string.cooking_finished_title), style = MaterialTheme.typography.headlineLarge, textAlign = TextAlign.Center)
         Text(
@@ -375,6 +404,7 @@ private fun FinishedPage(counted: Boolean, onMarkCooked: () -> Unit) {
         Button(
             onClick = onMarkCooked,
             enabled = !counted,
+            shapes = ButtonDefaults.shapes(),
             modifier = Modifier.height(ButtonDefaults.MediumContainerHeight),
             contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight),
         ) {
@@ -445,21 +475,25 @@ private fun IngredientsChecklist(recipe: Recipe, state: CookingUiState, onToggle
                 val amount = formatAmount(scaleIngredient(i.data(), state.factor), lang)
                 Surface(onClick = { onToggle(i.id) }, color = Color.Transparent) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = on, onCheckedChange = { onToggle(i.id) })
-                        val dim = if (on) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f) else MaterialTheme.colorScheme.onSurface
-                        Text(
-                            amount,
+                        Checkbox(checked = on, onCheckedChange = { onToggle(i.id) }, modifier = Modifier.scaledBy(rememberPop(on)))
+                        val dim = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        StrikeText(
+                            AnnotatedString(amount),
+                            struck = on,
                             style = MaterialTheme.typography.titleMedium,
-                            color = if (on) dim else MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.primary,
+                            struckColor = dim,
                             modifier = Modifier.width(96.dp),
                         )
-                        Text(
+                        StrikeText(
                             buildAnnotatedString {
                                 append(i.name)
                                 if (i.note.isNotEmpty()) withStyle(SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)) { append(" · ${i.note}") }
                             },
+                            struck = on,
                             style = MaterialTheme.typography.bodyLarge,
-                            color = dim,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            struckColor = dim,
                             modifier = Modifier.weight(1f),
                         )
                     }

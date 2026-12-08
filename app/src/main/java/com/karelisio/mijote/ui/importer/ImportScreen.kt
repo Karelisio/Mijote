@@ -76,6 +76,7 @@ import com.karelisio.mijote.ui.common.LocalAppSnackbar
 import com.karelisio.mijote.ui.common.MIcon
 import com.karelisio.mijote.ui.common.SheetItem
 import com.karelisio.mijote.ui.common.appContainer
+import com.karelisio.mijote.ui.common.rememberHaptics
 
 /** v1 `ImportPage`: browse recipe sites, a link, a text or a photo; a found recipe goes to review. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -85,13 +86,19 @@ fun ImportScreen(vm: ImportViewModel, onBack: () -> Unit, onBrowse: (url: String
     LaunchedEffect(vm) { vm.review.collect { onReview() } }
     val snackbar = LocalAppSnackbar.current
     val context = LocalContext.current
+    val haptics = rememberHaptics()
+    // An import that failed: a dry double buzz along with the message.
+    LaunchedEffect(state.error) { if (state.error != null) haptics.reject() }
     val pasteFailed = stringResource(R.string.import_paste_failed)
     val clipboardEmpty = stringResource(R.string.import_clipboard_empty)
     /** Pastes the clipboard into a field, or says why nothing was pasted (v1). */
     val paste: ((String) -> Unit) -> Unit = { apply ->
         val text = readClipboard(context)
         when {
-            text == null -> snackbar.show(pasteFailed)
+            text == null -> {
+                haptics.reject()
+                snackbar.show(pasteFailed)
+            }
             text.isBlank() -> snackbar.show(clipboardEmpty)
             else -> apply(text)
         }
@@ -111,7 +118,10 @@ fun ImportScreen(vm: ImportViewModel, onBack: () -> Unit, onBrowse: (url: String
                 ImportMode.entries.forEach { m ->
                     Tab(
                         selected = state.mode == m,
-                        onClick = { vm.setMode(m) },
+                        onClick = {
+                            if (state.mode != m) haptics.tick()
+                            vm.setMode(m)
+                        },
                         text = { Text(stringResource(m.label)) },
                         icon = { MIcon(m.icon, null) },
                     )

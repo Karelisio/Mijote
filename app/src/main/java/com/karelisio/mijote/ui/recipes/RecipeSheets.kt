@@ -90,7 +90,7 @@ fun FiltersSheet(state: RecipesUiState, onApply: (RecipeFilters) -> Unit, onDism
                         FilterChip(
                             selected = tag in draft.tags,
                             onClick = { draft = draft.copy(tags = draft.tags.toggle(tag)) },
-                            label = { Text("#$tag") },
+                            label = { Text(stringResource(R.string.common_tag, tag)) },
                         )
                     }
                 }

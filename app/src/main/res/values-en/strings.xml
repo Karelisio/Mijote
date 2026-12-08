@@ -462,4 +462,22 @@
     <string name="shortcut_new_recipe">New recipe</string>
     <string name="shortcut_shopping">Shopping</string>
     <string name="shortcut_shopping_long">Shopping list</string>
+
+    <!-- Milestone 9: formats and aisles moved to resources -->
+    <string name="cooking_ingredients_fraction">%1$d/%2$d</string>
+    <string name="planner_servings_short">×%1$d</string>
+    <string name="common_tag">#%1$s</string>
+    <string name="card_more_items">+ %1$d…</string>
+    <string name="shopping_aisle_title">%1$s  %2$s</string>
+    <string name="aisle_produce">Fruit &amp; vegetables</string>
+    <string name="aisle_bakery">Bakery</string>
+    <string name="aisle_meat">Meat &amp; deli</string>
+    <string name="aisle_fish">Fish &amp; seafood</string>
+    <string name="aisle_dairy">Dairy &amp; eggs</string>
+    <string name="aisle_frozen">Frozen</string>
+    <string name="aisle_pantry">Pantry</string>
+    <string name="aisle_spices">Spices &amp; condiments</string>
+    <string name="aisle_drinks">Drinks</string>
+    <string name="aisle_household">Household</string>
+    <string name="aisle_other">Other</string>
 </resources>

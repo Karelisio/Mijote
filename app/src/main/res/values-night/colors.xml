@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="splash_background">#1A110D</color>
+    <color name="splash_pot_dark">#EBB08F</color>
+    <color name="splash_pot_body">#C8653A</color>
+    <color name="splash_pot_rim">#E58B5E</color>
 </resources>
