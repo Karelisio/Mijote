@@ -22,8 +22,9 @@ mise à jour par-dessus la v1 Capacitor (même `com.karelisio.mijote`, même key
 - Effort : low = recherche/mécanique (traductions, assets, renommages) ; medium = implémentation
   standard ; high = parseurs d'import, minuteurs, bugs difficiles ; xhigh = migration mijoteSQLite.db,
   compatibilité zip, bug non résolu en high. Jamais max.
-- Modèle : Sonnet = recherche, mécanique, UI standard ; Opus = migration, parseurs, architecture,
-  bugs résistants. L'orchestrateur garde son modèle, relit chaque diff ; effort + modèle dans chaque brief.
+- Modèle : Sonnet = recherche, mécanique (traductions, assets, renommages) ; Opus = tout le reste
+  (écrans, animations, migration, parseurs, architecture, bugs) pour ne pas dégrader la qualité.
+  L'orchestrateur garde son modèle, relit chaque diff ; effort + modèle dans chaque brief.
 
 ## Architecture (`app/src/main/java/com/karelisio/mijote/`)
 - `data/` : Room (driver `BundledSQLiteDriver`, FTS4 unicode61 remove_diacritics=2), DAO, dépôts,
