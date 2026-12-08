@@ -1,5 +1,7 @@
 package com.karelisio.mijote.domain
 
+import java.text.Collator
+
 /* Recipe list filters, as v1 `src/features/recipes/filter.ts`. */
 
 data class RecipeFilters(
@@ -50,3 +52,18 @@ fun filterRecipes(
 
 fun <T> pickRandom(items: List<T>, rnd: () -> Double = Math::random): T? =
     if (items.isEmpty()) null else items.getOrNull((rnd() * items.size).toInt())
+
+/** Order of the recipe list (v2: v1 only had the most recently updated first). */
+enum class RecipeSort { RECENT, TITLE, RATING, TIME }
+
+/**
+ * [RecipeSort.RECENT] keeps the given order (most recent first, or best match while searching);
+ * the others sort by title, rating (best first) or total time (quickest first, unknown last).
+ */
+fun sortRecipes(recipes: List<RecipeSummary>, sort: RecipeSort, collator: Collator = Collator.getInstance()): List<RecipeSummary> =
+    when (sort) {
+        RecipeSort.RECENT -> recipes
+        RecipeSort.TITLE -> recipes.sortedWith { a, b -> collator.compare(a.title, b.title) }
+        RecipeSort.RATING -> recipes.sortedByDescending { it.rating }
+        RecipeSort.TIME -> recipes.sortedBy { totalMinutes(it.prepMinutes, it.cookMinutes) ?: Int.MAX_VALUE }
+    }

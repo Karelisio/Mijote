@@ -8,8 +8,10 @@ import androidx.room3.Upsert
 import com.karelisio.mijote.domain.Collection
 import com.karelisio.mijote.domain.MealPlanEntry
 import com.karelisio.mijote.domain.Recipe
+import com.karelisio.mijote.domain.RecipeSummary
 import com.karelisio.mijote.domain.ShoppingItem
 import com.karelisio.mijote.domain.buildFtsQuery
+import com.karelisio.mijote.domain.normalizeText
 
 /** Raw FTS hit: `matchinfo(recipes_fts, 'pcnalx')` is ranked in Kotlin (FTS4 has no bm25). */
 class FtsMatch(val recipeId: String, val info: ByteArray)
@@ -62,6 +64,20 @@ abstract class MijoteDao {
 
     @Query("SELECT photo FROM recipes WHERE photo IS NOT NULL")
     abstract suspend fun photoPaths(): List<String>
+
+    @Query("SELECT COUNT(*) FROM recipes WHERE photo = :photo")
+    abstract suspend fun photoUseCount(photo: String): Int
+
+    @Query("SELECT * FROM recipes ORDER BY updated_at DESC")
+    protected abstract suspend fun recipeRowsByUpdate(): List<RecipeEntity>
+
+    /** Every recipe without its steps and notes, most recently updated first (v1 `listRecipeSummaries`). */
+    @Transaction
+    open suspend fun listSummaries(): List<RecipeSummary> {
+        val tags = tagNames().groupBy({ it.recipeId }, { it.name })
+        val ingredients = ingredientRows().groupBy({ it.recipeId }, { normalizeText(it.name) })
+        return recipeRowsByUpdate().map { it.toSummary(tags[it.id].orEmpty(), ingredients[it.id].orEmpty()) }
+    }
 
     // --- recipes: full objects
 
@@ -269,6 +285,9 @@ abstract class MijoteDao {
 
     @Insert
     abstract suspend fun insertMeal(row: MealPlanEntity)
+
+    @Query("SELECT * FROM meal_plan WHERE recipe_id = :recipeId")
+    abstract suspend fun mealRowsForRecipe(recipeId: String): List<MealPlanEntity>
 
     // --- shopping list
 

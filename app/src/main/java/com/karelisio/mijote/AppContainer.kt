@@ -4,6 +4,8 @@ import android.content.Context
 import android.util.Log
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
+import com.karelisio.mijote.data.ImageStore
+import com.karelisio.mijote.data.RecipeRepository
 import com.karelisio.mijote.data.backup.BackupManager
 import com.karelisio.mijote.data.db.MijoteDatabase
 import com.karelisio.mijote.data.db.Seeder
@@ -38,6 +40,8 @@ class AppContainer(private val context: Context) {
         SettingsRepository(PreferenceDataStoreFactory.create { context.preferencesDataStoreFile("settings") })
     }
     val backups: BackupManager by lazy { BackupManager(context, database) }
+    val images: ImageStore by lazy { ImageStore(context) }
+    val recipes: RecipeRepository by lazy { RecipeRepository(database, images) }
     private val migrator by lazy { LegacyMigrator(context, database, settings) }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -54,6 +58,8 @@ class AppContainer(private val context: Context) {
             _startup.value = try {
                 val migration = migrator.migrateIfNeeded()
                 seedIfNeeded()
+                // Never on the launch that migrated the v1 data: photos are left alone that time.
+                if (migration == null) collectOrphanPhotos()
                 StartupState.Ready(migration)
             } catch (e: Exception) {
                 Log.e(TAG, "startup failed", e)
@@ -71,6 +77,15 @@ class AppContainer(private val context: Context) {
             Seeder(context, database).seedIfNeeded(resolveLang(settings.current().language.key, Locale.getDefault().language))
         } catch (e: Exception) {
             Log.e(TAG, "sample recipes not added", e)
+        }
+    }
+
+    /** Not fatal either (v1 ignored its errors). */
+    private suspend fun collectOrphanPhotos() {
+        try {
+            recipes.collectOrphanPhotos()
+        } catch (e: Exception) {
+            Log.e(TAG, "orphan photos not collected", e)
         }
     }
 

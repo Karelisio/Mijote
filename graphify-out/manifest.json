@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "app/build.gradle.kts": {
-    "mtime": 1796720492.7757177,
-    "seen": 1796721761.3530507,
-    "ast_hash": "4cea678dbc372e06c8298efed15dc12c",
+    "mtime": 1796729779.3862357,
+    "seen": 1796730014.76363,
+    "ast_hash": "a9cbe0ea07bc2dae3aa1d2a0d6d7d043",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/AppContainer.kt": {
-    "mtime": 1796718912.7720864,
-    "seen": 1796720017.9335864,
-    "ast_hash": "9e1f825f6e47489f36867ed19b99991a",
+    "mtime": 1796730056.953493,
+    "seen": 1796730113.4100509,
+    "ast_hash": "b76821f8b934887f5c65360d5ce919f0",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/MainActivity.kt": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/MijoteNavHost.kt": {
-    "mtime": 1796716886.213756,
-    "seen": 1796717660.5562027,
-    "ast_hash": "60219d925c1a6289cca6b99c5211fad9",
+    "mtime": 1796729176.7654407,
+    "seen": 1796730014.7636945,
+    "ast_hash": "7bbfd21ba02486f291779b48fdecf33a",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/ui/theme/Theme.kt": {
@@ -1008,9 +1008,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796721746.3522549,
-    "seen": 1796721761.3533115,
-    "ast_hash": "cc7c164b652b0604965c328bcb6ed206",
+    "mtime": 1796729815.3271666,
+    "seen": 1796730014.7639155,
+    "ast_hash": "8292bde44448b42b25ec42f938462f19",
     "semantic_hash": ""
   },
   "index.html": {
@@ -1200,9 +1200,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/data/db/MijoteDao.kt": {
-    "mtime": 1796719403.314454,
-    "seen": 1796720017.9335961,
-    "ast_hash": "bd582c04fef987e6d8fba21c08d46681",
+    "mtime": 1796722077.8968167,
+    "seen": 1796730014.7636485,
+    "ast_hash": "d0ab908268f55fe4ba2e977eeaf6e3c4",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/data/db/MijoteDatabase.kt": {
@@ -1212,9 +1212,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/data/db/Recipes.kt": {
-    "mtime": 1796719403.3155236,
-    "seen": 1796720017.9335988,
-    "ast_hash": "9ddb29a43c72716486f09e1d06f340a4",
+    "mtime": 1796722077.8975,
+    "seen": 1796730014.7636516,
+    "ast_hash": "29d1c2b627b4e08afc3a5ad683d667d6",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/data/db/Seeder.kt": {
@@ -1356,9 +1356,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/domain/EditorModel.kt": {
-    "mtime": 1796721070.158794,
-    "seen": 1796721761.3530827,
-    "ast_hash": "6dd208d2cf034802e86aa34c2dab7775",
+    "mtime": 1796722089.2704856,
+    "seen": 1796730014.763665,
+    "ast_hash": "46a3550abff533f87ca7ee987be8398b",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/domain/Format.kt": {
@@ -1434,9 +1434,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/domain/RecipeFilter.kt": {
-    "mtime": 1796720963.0442083,
-    "seen": 1796721761.3530972,
-    "ast_hash": "ecc33603dbb2aa905a180f539e9d10fc",
+    "mtime": 1796722093.2682755,
+    "seen": 1796730014.7636833,
+    "ast_hash": "73cf9b902817357ab37bfbf656790567",
     "semantic_hash": ""
   },
   "app/src/main/java/com/karelisio/mijote/domain/RecipeSites.kt": {
@@ -1605,6 +1605,132 @@
     "mtime": 1796721149.8651462,
     "seen": 1796721761.3533173,
     "ast_hash": "e20638a9e985d9147a92d70fc2402231",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/ImageStore.kt": {
+    "mtime": 1796729779.3880749,
+    "seen": 1796730014.7636387,
+    "ast_hash": "20c95501ff3da7a965955bbfaad6242e",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/data/RecipeRepository.kt": {
+    "mtime": 1796722127.7442775,
+    "seen": 1796730014.7636406,
+    "ast_hash": "c80184dc6c98ace05e7fc8b94439eb2c",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/domain/Images.kt": {
+    "mtime": 1796722089.2704856,
+    "seen": 1796730014.763672,
+    "ast_hash": "853eef4f84520a74bef32de58e900347",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/common/Common.kt": {
+    "mtime": 1796722464.5710068,
+    "seen": 1796730014.7636967,
+    "ast_hash": "754256df1c3e7bfe2b9196d1bb0b3bf1",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/common/Components.kt": {
+    "mtime": 1796729796.1531277,
+    "seen": 1796730014.7636976,
+    "ast_hash": "218a97d4e2cac392ba39b573dab7b3f3",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/recipes/CookWithScreen.kt": {
+    "mtime": 1796729145.873439,
+    "seen": 1796730014.7636986,
+    "ast_hash": "d4761843ea083031baba635cf8837879",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipeCards.kt": {
+    "mtime": 1796722484.1722987,
+    "seen": 1796730014.7636998,
+    "ast_hash": "479051c02d497266326858fdfb1bd180",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipeDetailScreen.kt": {
+    "mtime": 1796729779.3931336,
+    "seen": 1796730014.7637007,
+    "ast_hash": "82e4548951041616a1b931c7af44d21f",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipeDetailViewModel.kt": {
+    "mtime": 1796722533.4683015,
+    "seen": 1796730014.7637014,
+    "ast_hash": "47dc6447b5fd4764e813cec1fa9d227b",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipeEditorScreen.kt": {
+    "mtime": 1796729804.6557357,
+    "seen": 1796730014.7637022,
+    "ast_hash": "2746adfafa8dff754a5f67a50bd7cd3c",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipeEditorViewModel.kt": {
+    "mtime": 1796729048.5534332,
+    "seen": 1796730014.7637033,
+    "ast_hash": "fa7524a45cd5df6702589a9b989c67cb",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipeSheets.kt": {
+    "mtime": 1796729804.6547017,
+    "seen": 1796730014.7637043,
+    "ast_hash": "602465b869c1a5189064896104625b7f",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipesScreen.kt": {
+    "mtime": 1796722464.5695088,
+    "seen": 1796730014.7637053,
+    "ast_hash": "eb6b2c76a6373eb9ec46b8826999222c",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/karelisio/mijote/ui/recipes/RecipesViewModel.kt": {
+    "mtime": 1796722394.5930274,
+    "seen": 1796730014.7637062,
+    "ast_hash": "e556ab329f78091b13b78fefc3442eac",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/RecipesListLaunchTest.kt": {
+    "mtime": 1796729991.8785486,
+    "seen": 1796730014.763711,
+    "ast_hash": "55de74672764ba09148ac83959549ca9",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/domain/EditorModelTest.kt": {
+    "mtime": 1796729366.1675928,
+    "seen": 1796730014.763723,
+    "ast_hash": "af30454f9c8b08ef76c4a3e5ac85821d",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/domain/FormatTest.kt": {
+    "mtime": 1796729366.166048,
+    "seen": 1796730014.763724,
+    "ast_hash": "1be2bfb720cef023ba7958a88b91b7f5",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/domain/ImagesTest.kt": {
+    "mtime": 1796729366.1689057,
+    "seen": 1796730014.7637262,
+    "ast_hash": "702f4a124e31ea70420ebb114e8c32c9",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/ui/recipes/RecipeEditorViewModelTest.kt": {
+    "mtime": 1796729404.2144234,
+    "seen": 1796730014.7637432,
+    "ast_hash": "724f9ee8350268d4baee3e2d8d3a8e6d",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/ui/recipes/RecipesViewModelTest.kt": {
+    "mtime": 1796729537.1833005,
+    "seen": 1796730014.7637444,
+    "ast_hash": "ea6cc9e0cec4fb20187c417224fd1721",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/karelisio/mijote/ui/recipes/ViewModelTest.kt": {
+    "mtime": 1796729404.2094543,
+    "seen": 1796730014.7637453,
+    "ast_hash": "08f0099b335e8715a642f87ccc7fdb8f",
     "semantic_hash": ""
   },
   "package-lock.json": {

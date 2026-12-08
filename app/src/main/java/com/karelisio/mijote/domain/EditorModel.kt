@@ -100,3 +100,15 @@ fun recipeFromState(s: EditState, base: Recipe?, now: Long = System.currentTimeM
         .filterIndexed { idx, sec -> idx == 0 || sec.items.isNotEmpty() || sec.name.isNotEmpty() },
     steps = s.steps.filter { it.text.jsTrim().isNotEmpty() }.map { Step(it.id, it.text.jsTrim()) },
 )
+
+/** A copy with new ids, "(copie)" appended and no cooking history, as v1 `duplicateRecipe`. */
+fun duplicateRecipe(r: Recipe, copySuffix: String, now: Long = System.currentTimeMillis()) = r.copy(
+    id = newId(),
+    title = "${r.title} $copySuffix",
+    cookedCount = 0,
+    lastCookedAt = null,
+    createdAt = now,
+    updatedAt = now,
+    sections = r.sections.map { s -> s.copy(id = newId(), items = s.items.map { it.copy(id = newId()) }) },
+    steps = r.steps.map { it.copy(id = newId()) },
+)

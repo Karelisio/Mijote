@@ -90,7 +90,10 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.coil.compose)
+    implementation(libs.androidx.exifinterface)
     implementation(libs.materialkolor)
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
@@ -103,6 +106,10 @@ dependencies {
     testImplementation(libs.androidx.sqlite.bundled.jvm)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 
 // Robolectric runs on the host JVM: the bundled SQLite must come from its JVM build (natives for

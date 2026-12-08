@@ -3,6 +3,7 @@ package com.karelisio.mijote.data.db
 import com.karelisio.mijote.domain.Ingredient
 import com.karelisio.mijote.domain.IngredientSection
 import com.karelisio.mijote.domain.Recipe
+import com.karelisio.mijote.domain.RecipeSummary
 import com.karelisio.mijote.domain.ShoppingItem
 import com.karelisio.mijote.domain.Step
 import com.karelisio.mijote.domain.normalizeText
@@ -56,6 +57,26 @@ fun assembleRecipe(
         steps = steps.map { Step(it.id, it.text) },
     )
 }
+
+internal fun RecipeEntity.toSummary(tags: List<String>, ingredientNames: List<String>) = RecipeSummary(
+    id = id,
+    title = title,
+    photo = photo,
+    servings = servings,
+    prepMinutes = prepMinutes,
+    cookMinutes = cookMinutes,
+    difficulty = difficulty,
+    category = category,
+    sourceUrl = sourceUrl,
+    rating = rating,
+    favorite = favorite == 1,
+    cookedCount = cookedCount,
+    lastCookedAt = lastCookedAt,
+    createdAt = createdAt,
+    updatedAt = updatedAt,
+    tags = tags,
+    ingredientNames = ingredientNames,
+)
 
 internal fun Recipe.toEntity(createdAt: Long) = RecipeEntity(
     id = id,
